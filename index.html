@@ -2478,7 +2478,8 @@
       document.body.dataset.theme = effectiveTheme;
       document.getElementById('timePeriodBadge').textContent = cfg.badge;
       document.getElementById('greetingTitle').textContent = cfg.greeting;
-      document.getElementById('greetingQuote').textContent = cfg.quote;
+      const quoteEl = document.getElementById('greetingQuote') || document.getElementById('greetingSubtitle');
+      if (quoteEl) quoteEl.textContent = cfg.quote;
 
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute('content', cfg.metaColor);
