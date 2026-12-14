@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <style>
     :root {
       --bg-void: #09070a;
@@ -1323,6 +1324,13 @@
       transform: scale(0.98);
     }
 
+    .import-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+
     .btn-scan {
       width: 100%;
       background: rgba(201, 162, 94, 0.12);
@@ -1330,14 +1338,28 @@
       color: var(--gold);
       border-radius: var(--radius-md);
       padding: 10px 12px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
-      margin-bottom: 13px;
+    }
+
+    .btn-lookup-inline {
+      margin-top: 7px;
+      background: rgba(201, 162, 94, 0.12);
+      border: 1px solid rgba(201, 162, 94, 0.35);
+      color: var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .edition-preview-grid {
@@ -1790,9 +1812,15 @@
         <button type="button" class="close-btn" id="closeFormModal">✕</button>
       </div>
 
-      <button type="button" class="btn-scan" id="openScannerBtn">
-        📷 Сканировать штрихкод через камеру
-      </button>
+      <div class="import-actions-grid">
+        <button type="button" class="btn-scan" id="openScannerBtn" style="margin-bottom:0">
+          📷 Штрихкод ISBN
+        </button>
+        <button type="button" class="btn-scan" id="scanCoverPhotoBtn" style="margin-bottom:0">
+          🖼 Фото обложки
+        </button>
+      </div>
+      <input type="file" id="coverScanFileInput" accept="image/*" capture="environment" style="display:none" />
 
       <div class="edition-preview-grid" id="editionPreviewGrid">
         <div class="edition-slot">
@@ -1814,13 +1842,16 @@
 
         <div class="form-group">
           <label class="form-label" for="titleInput">Название *</label>
-          <input type="text" class="form-input" id="titleInput" required placeholder="Например: Тень ветра" />
+          <input type="text" class="form-input" id="titleInput" required placeholder="Например: Преследуя Аделин" />
+          <button type="button" class="btn-lookup-inline" id="lookupByTitleBtn">
+            🔍 Найти по названию и автору
+          </button>
         </div>
 
         <div class="grid-2">
           <div class="form-group">
             <label class="form-label" for="authorInput">Автор</label>
-            <input type="text" class="form-input" id="authorInput" placeholder="Карлос Руис Сафон" />
+            <input type="text" class="form-input" id="authorInput" placeholder="Х. Д. Карлтон" />
           </div>
           <div class="form-group">
             <label class="form-label" for="genreInput">Жанр</label>
@@ -1838,7 +1869,7 @@
         <div class="grid-2">
           <div class="form-group">
             <label class="form-label" for="pagesInput">Количество страниц</label>
-            <input type="text" inputmode="numeric" class="form-input" id="pagesInput" placeholder="Например: 384" />
+            <input type="text" inputmode="numeric" class="form-input" id="pagesInput" placeholder="Например: 640" />
           </div>
           <div class="form-group">
             <label class="form-label" for="statusInput">Статус</label>
@@ -2671,6 +2702,62 @@
       return '';
     }
 
+    function extractIsbnFromText(text) {
+      const matches = String(text || '').match(/(?:97[89][-\s]?)?\d[-\s]?\d{1,5}[-\s]?\d{1,7}[-\s]?[\dXx]/g) || [];
+      for (const raw of matches) {
+        const norm = normalizeIsbn(raw);
+        if (norm) return norm;
+      }
+      return '';
+    }
+
+    function applyBookInfoToForm(bookInfo, fallbackTitle = '') {
+      if (!bookInfo) return;
+      const titleInput = document.getElementById('titleInput');
+      const authorInput = document.getElementById('authorInput');
+      const genreInput = document.getElementById('genreInput');
+      const pagesInput = document.getElementById('pagesInput');
+      const coverUrlInput = document.getElementById('coverUrlInput');
+      const spineUrlInput = document.getElementById('spineUrlInput');
+      const endpaperUrlInput = document.getElementById('endpaperUrlInput');
+
+      if (bookInfo.title) {
+        titleInput.value = bookInfo.title;
+      } else if (fallbackTitle && !titleInput.value.trim()) {
+        titleInput.value = fallbackTitle;
+      }
+
+      if (bookInfo.author && !authorInput.value.trim()) {
+        authorInput.value = bookInfo.author;
+      }
+
+      if (bookInfo.genre && !genreInput.value.trim()) {
+        genreInput.value = bookInfo.genre;
+      }
+
+      if (bookInfo.pages && !pagesInput.value.trim()) {
+        pagesInput.value = bookInfo.pages;
+      }
+
+      if (bookInfo.coverUrl && !coverUrlInput.value.trim()) {
+        coverUrlInput.value = bookInfo.coverUrl;
+      }
+
+      if (bookInfo.spineUrl && !spineUrlInput.value.trim()) {
+        spineUrlInput.value = bookInfo.spineUrl;
+      }
+
+      if (bookInfo.endpaperUrl && !endpaperUrlInput.value.trim()) {
+        endpaperUrlInput.value = bookInfo.endpaperUrl;
+      }
+
+      if (bookInfo.color) {
+        setFormColor(bookInfo.color);
+      }
+
+      refreshEditionPreview();
+    }
+
     async function verifyCoverExists(url) {
       try {
         const res = await fetch(url, { method: 'HEAD' });
@@ -2834,6 +2921,143 @@
       return null;
     }
 
+    async function searchBookByTitleAndAuthor(titleQuery, authorQuery = '') {
+      const cleanTitle = String(titleQuery || '').trim();
+      const cleanAuthor = String(authorQuery || '').trim();
+      if (!cleanTitle) return null;
+
+      const combinedQuery = cleanAuthor ? `${cleanTitle} ${cleanAuthor}` : cleanTitle;
+      const gbQuery = cleanAuthor
+        ? `intitle:${encodeURIComponent(cleanTitle)}+inauthor:${encodeURIComponent(cleanAuthor)}`
+        : `intitle:${encodeURIComponent(cleanTitle)}`;
+
+      const urls = [
+        `https://www.googleapis.com/books/v1/volumes?q=${gbQuery}&maxResults=3`,
+        `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(combinedQuery)}&maxResults=3`,
+        `https://openlibrary.org/search.json?title=${encodeURIComponent(cleanTitle)}${cleanAuthor ? `&author=${encodeURIComponent(cleanAuthor)}` : ''}&limit=3`
+      ];
+
+      const results = await Promise.allSettled(urls.map(u => fetch(u)));
+
+      let title = '';
+      let author = '';
+      let pages = '';
+      let genre = '';
+      let coverUrl = '';
+
+      for (let i = 0; i < 2; i++) {
+        const res = results[i];
+        if (res.status !== 'fulfilled' || !res.value.ok) continue;
+        const data = await res.value.json();
+        const items = Array.isArray(data.items) ? data.items : [];
+
+        for (const item of items) {
+          const info = item.volumeInfo || {};
+          if (!title && info.title) title = String(info.title).trim();
+          if (!author && Array.isArray(info.authors) && info.authors.length) {
+            author = info.authors.map(a => String(a).trim()).filter(Boolean).join(', ');
+          }
+          if (!pages && typeof info.pageCount === 'number' && info.pageCount > 0) {
+            pages = String(info.pageCount);
+          }
+          if (!genre && Array.isArray(info.categories) && info.categories.length) {
+            genre = String(info.categories[0]).trim();
+          }
+          if (!coverUrl && info.imageLinks) {
+            const rawThumb = info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || '';
+            if (rawThumb) {
+              coverUrl = rawThumb.startsWith('http://') ? 'https://' + rawThumb.slice(7) : rawThumb;
+            }
+          }
+          if (title && author && pages && coverUrl) break;
+        }
+        if (title && author && pages && coverUrl) break;
+      }
+
+      const olRes = results[2];
+      if (olRes.status === 'fulfilled' && olRes.value.ok) {
+        const olData = await olRes.value.json();
+        const docs = Array.isArray(olData.docs) ? olData.docs : [];
+        for (const doc of docs) {
+          if (!title && doc.title) title = String(doc.title).trim();
+          if (!author && Array.isArray(doc.author_name) && doc.author_name.length) {
+            author = doc.author_name.map(a => String(a).trim()).filter(Boolean).join(', ');
+          }
+          if (!pages && typeof doc.number_of_pages_median === 'number' && doc.number_of_pages_median > 0) {
+            pages = String(doc.number_of_pages_median);
+          }
+          if (!genre && Array.isArray(doc.subject) && doc.subject.length) {
+            genre = String(doc.subject[0]).trim();
+          }
+          if (!coverUrl && doc.cover_i) {
+            coverUrl = `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`;
+          }
+          if (title && author && pages && coverUrl) break;
+        }
+      }
+
+      if (!title && !author && !pages && !genre && !coverUrl) return null;
+      return { title, author, pages, genre, coverUrl };
+    }
+
+    async function handleCoverPhotoFile(file) {
+      if (!file) return;
+      showToast('Распознаю текст с фото обложки...');
+
+      const titleInput = document.getElementById('titleInput');
+      const notesInput = document.getElementById('notesInput');
+
+      try {
+        if (!window.Tesseract) {
+          showToast('Модуль распознавания фото не загрузился');
+          return;
+        }
+
+        const { data } = await window.Tesseract.recognize(file, 'rus+eng');
+        const rawText = (data?.text || '').trim();
+        const isbn = extractIsbnFromText(rawText);
+
+        if (isbn) {
+          const line = `ISBN: ${isbn}`;
+          if (!notesInput.value.includes(isbn)) {
+            notesInput.value = notesInput.value.trim() ? `${notesInput.value.trim()}\n${line}` : line;
+          }
+          const byIsbn = await fetchBookByIsbn(isbn);
+          if (byIsbn) {
+            applyBookInfoToForm(byIsbn, `ISBN ${isbn}`);
+            showToast('Книга найдена по ISBN с фото');
+            return;
+          }
+        }
+
+        const lines = rawText
+          .split(/\r?\n/)
+          .map(l => l.replace(/[^А-Яа-яЁёA-Za-z0-9\s\-–—:«»"'.]/g, ' ').replace(/\s+/g, ' ').trim())
+          .filter(l => l.length >= 2);
+
+        const candidateQuery = lines.slice(0, 3).join(' ').trim();
+        if (!candidateQuery) {
+          showToast('Текст на фото не удалось прочитать — введите название вручную');
+          return;
+        }
+
+        if (!titleInput.value.trim()) {
+          titleInput.value = lines[0] || candidateQuery;
+        }
+
+        const byTitle = await searchBookByTitleAndAuthor(candidateQuery, '');
+        if (byTitle) {
+          applyBookInfoToForm(byTitle, lines[0] || candidateQuery);
+          showToast('Данные подставлены по фото обложки');
+        } else {
+          refreshEditionPreview();
+          showToast('Текст распознан — проверьте название и нажмите «Найти»');
+        }
+      } catch {
+        showToast('Ошибка при распознавании фото');
+      }
+    }
+
     async function applyScannedCode(rawCode) {
       if (isHandlingCode) return;
       const trimmedRaw = String(rawCode || '').trim();
@@ -2845,12 +3069,6 @@
       const codeForDisplay = isbn || trimmedRaw;
 
       const titleInput = document.getElementById('titleInput');
-      const authorInput = document.getElementById('authorInput');
-      const genreInput = document.getElementById('genreInput');
-      const pagesInput = document.getElementById('pagesInput');
-      const coverUrlInput = document.getElementById('coverUrlInput');
-      const spineUrlInput = document.getElementById('spineUrlInput');
-      const endpaperUrlInput = document.getElementById('endpaperUrlInput');
       const notesInput = document.getElementById('notesInput');
 
       const line = `ISBN: ${codeForDisplay}`;
@@ -2879,54 +3097,22 @@
       try {
         const bookInfo = await fetchBookByIsbn(isbn);
         if (bookInfo && (bookInfo.title || bookInfo.author || bookInfo.pages || bookInfo.coverUrl)) {
-          if (bookInfo.title) {
-            titleInput.value = bookInfo.title;
-          } else if (!titleInput.value.trim()) {
-            titleInput.value = `ISBN ${isbn}`;
-          }
-
-          if (bookInfo.author && !authorInput.value.trim()) {
-            authorInput.value = bookInfo.author;
-          }
-
-          if (bookInfo.genre && !genreInput.value.trim()) {
-            genreInput.value = bookInfo.genre;
-          }
-
-          if (bookInfo.pages && !pagesInput.value.trim()) {
-            pagesInput.value = bookInfo.pages;
-          }
-
-          if (bookInfo.coverUrl && !coverUrlInput.value.trim()) {
-            coverUrlInput.value = bookInfo.coverUrl;
-          }
-
-          if (bookInfo.spineUrl && !spineUrlInput.value.trim()) {
-            spineUrlInput.value = bookInfo.spineUrl;
-          }
-
-          if (bookInfo.endpaperUrl && !endpaperUrlInput.value.trim()) {
-            endpaperUrlInput.value = bookInfo.endpaperUrl;
-          }
-
-          if (bookInfo.color) {
-            setFormColor(bookInfo.color);
-          }
-
+          applyBookInfoToForm(bookInfo, `ISBN ${isbn}`);
           showToast(bookInfo._fromCache ? 'Найдено в сохранённой памяти' : 'Данные книги подставлены');
         } else {
           if (!titleInput.value.trim()) {
             titleInput.value = `ISBN ${isbn}`;
           }
-          showToast('В открытых базах не найдено — заполните данные вручную');
+          refreshEditionPreview();
+          showToast('По ISBN не найдено — попробуйте поиск по названию или фото');
         }
       } catch {
         if (!titleInput.value.trim()) {
           titleInput.value = `ISBN ${isbn}`;
         }
+        refreshEditionPreview();
         showToast('Ошибка при поиске по ISBN');
       } finally {
-        refreshEditionPreview();
         isHandlingCode = false;
       }
     }
@@ -3108,6 +3294,38 @@
     document.getElementById('openAddBookBtn').addEventListener('click', () => openBookForm(null));
     document.getElementById('closeFormModal').addEventListener('click', closeBookForm);
     document.getElementById('openScannerBtn').addEventListener('click', startScanner);
+
+    const coverScanFileInput = document.getElementById('coverScanFileInput');
+    document.getElementById('scanCoverPhotoBtn').addEventListener('click', () => {
+      coverScanFileInput.value = '';
+      coverScanFileInput.click();
+    });
+    coverScanFileInput.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleCoverPhotoFile(file);
+    });
+
+    document.getElementById('lookupByTitleBtn').addEventListener('click', async () => {
+      const t = document.getElementById('titleInput').value.trim();
+      const a = document.getElementById('authorInput').value.trim();
+      if (!t) {
+        showToast('Сначала введите название книги');
+        return;
+      }
+      showToast('Ищу информацию о книге...');
+      try {
+        const found = await searchBookByTitleAndAuthor(t, a);
+        if (found && (found.title || found.author || found.pages || found.genre || found.coverUrl)) {
+          applyBookInfoToForm(found);
+          showToast('Данные книги подставлены');
+        } else {
+          showToast('Ничего не найдено — заполните поля вручную');
+        }
+      } catch {
+        showToast('Ошибка при поиске по названию');
+      }
+    });
+
     document.getElementById('closeScannerModal').addEventListener('click', async () => {
       await stopScanner();
       document.getElementById('scannerModal').classList.remove('open');
