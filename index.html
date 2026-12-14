@@ -19,6 +19,9 @@
       --wood-dark: #160d0c;
       --wood-mid: #241412;
       --wood-edge: #3a1f1b;
+      --shelf-bg: linear-gradient(180deg, rgba(14, 9, 10, 0.95) 0%, rgba(24, 14, 13, 0.95) 100%);
+      --shelf-label-color: #c9a25e;
+      --shelf-glow: rgba(201, 162, 94, 0.06);
       --crimson: #7a1c2b;
       --crimson-bright: #a6263b;
       --crimson-glow: rgba(166, 38, 59, 0.28);
@@ -131,7 +134,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 22px);
+      padding: calc(var(--safe-top) + 18px) 20px calc(var(--safe-bottom) + 20px);
       background: var(--ambient-bg);
       overflow-y: auto;
       transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
@@ -190,10 +193,11 @@
     .welcome-hero {
       position: relative;
       z-index: 2;
-      max-width: 520px;
-      margin: auto;
+      max-width: 560px;
+      width: 100%;
+      margin: 14px auto;
       text-align: center;
-      padding: 20px 6px;
+      padding: 10px 4px;
     }
 
     .welcome-ornament {
@@ -201,12 +205,12 @@
       font-size: 13px;
       letter-spacing: 0.35em;
       opacity: 0.75;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .welcome-greeting {
-      margin: 0 0 8px;
-      font-size: clamp(36px, 9vw, 52px);
+      margin: 0 0 6px;
+      font-size: clamp(32px, 8vw, 46px);
       font-weight: 600;
       line-height: 1.04;
       color: var(--text-main);
@@ -220,46 +224,192 @@
     }
 
     .welcome-subtitle {
-      margin: 0 auto 18px;
-      font-size: 14px;
-      line-height: 1.55;
+      margin: 0 auto 14px;
+      font-size: 13px;
+      line-height: 1.5;
       color: var(--text-muted);
-      max-width: 380px;
+      max-width: 420px;
     }
 
-    .welcome-quote {
-      margin: 0 auto 22px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: rgba(20, 14, 22, 0.68);
-      border: 1px solid rgba(201, 162, 94, 0.2);
+    .cabinet-picker-card {
+      text-align: left;
+      background: rgba(20, 14, 22, 0.78);
+      border: 1px solid rgba(201, 162, 94, 0.24);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 14px;
       backdrop-filter: blur(10px);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 18px;
-      line-height: 1.35;
-      color: #efe4dc;
+    }
+
+    .picker-section-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .shape-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .shape-option {
+      border: 1px solid var(--border-subtle);
+      background: rgba(25, 19, 28, 0.85);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.18s;
+    }
+
+    .shape-option.active {
+      border-color: var(--gold);
+      background: rgba(201, 162, 94, 0.14);
+      color: var(--text-main);
+      box-shadow: 0 0 0 1px rgba(201, 162, 94, 0.25);
+    }
+
+    .shape-thumb {
+      height: 44px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(201, 162, 94, 0.18);
+      overflow: hidden;
+      font-size: 16px;
+    }
+
+    .shape-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .shape-desc {
+      display: block;
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .wood-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .wood-row {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .wood-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(25, 19, 28, 0.85);
+      color: var(--text-muted);
+      font-size: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s;
+    }
+
+    .wood-option.active {
+      border-color: var(--gold);
+      background: rgba(201, 162, 94, 0.14);
+      color: var(--text-main);
+    }
+
+    .wood-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .mini-cabinet-live {
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      border: 1px solid rgba(201, 162, 94, 0.28);
+      background: var(--shelf-bg);
+      transition: all 0.25s ease;
+    }
+
+    .mini-cabinet-live-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--shelf-label-color);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mini-cabinet-live-books {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 34px;
+      padding: 0 4px 4px;
+    }
+
+    .mini-demo-book {
+      width: 11px;
+      border-radius: 2px 3px 3px 2px;
+      border: 1px solid rgba(201, 162, 94, 0.28);
+    }
+
+    .mini-cabinet-live-plank {
+      height: 7px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--wood-edge), var(--wood-mid), var(--wood-dark));
+      border-top: 1px solid rgba(201, 162, 94, 0.25);
     }
 
     .welcome-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
 
     .w-stat {
       background: rgba(25, 19, 28, 0.72);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 10px 8px;
+      padding: 8px;
       backdrop-filter: blur(8px);
     }
 
     .w-stat strong {
       display: block;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
+      font-size: 22px;
       color: var(--gold);
       line-height: 1.1;
     }
@@ -272,12 +422,12 @@
     .welcome-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn-enter {
       width: 100%;
-      padding: 15px 18px;
+      padding: 14px 18px;
       border-radius: 15px;
       border: 1px solid rgba(201, 162, 94, 0.55);
       background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
@@ -301,12 +451,12 @@
     }
 
     .btn-ghost-gold {
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 13px;
       border: 1px solid rgba(201, 162, 94, 0.28);
       background: rgba(25, 19, 28, 0.78);
       color: var(--gold);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       backdrop-filter: blur(8px);
@@ -315,7 +465,7 @@
     .welcome-bottom {
       position: relative;
       z-index: 2;
-      max-width: 520px;
+      max-width: 560px;
       width: 100%;
       margin: 0 auto;
     }
@@ -326,7 +476,7 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-dim);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .theme-pills {
@@ -562,14 +712,70 @@
       display: none;
     }
 
+    /* Базовый книжный шкаф + стили формы */
     .bookcase {
       background: linear-gradient(180deg, rgba(17, 10, 11, 0.92) 0%, rgba(11, 7, 8, 0.95) 100%);
-      border: 1px solid rgba(201, 162, 94, 0.2);
+      border: 2px solid var(--wood-edge);
       border-radius: var(--radius-lg);
       padding: 14px 10px 18px;
       box-shadow:
-        inset 0 0 50px rgba(0, 0, 0, 0.9),
+        inset 0 0 50px rgba(0, 0, 0, 0.85),
         0 20px 50px rgba(0, 0, 0, 0.75);
+      transition: all 0.3s ease;
+    }
+
+    .bookcase.shape-geo .shelf-unit {
+      position: relative;
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(201, 162, 94, 0.24);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .bookcase.shape-geo .shelf-unit:nth-child(odd) {
+      clip-path: polygon(0 6px, 100% 0, 100% calc(100% - 6px), 0 100%);
+    }
+    .bookcase.shape-geo .shelf-unit:nth-child(even) {
+      clip-path: polygon(0 0, 100% 6px, 100% 100%, 0 calc(100% - 6px));
+    }
+
+    .bookcase.shape-classic .shelf-row {
+      position: relative;
+    }
+    .bookcase.shape-classic .shelf-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 6px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--wood-dark), var(--wood-edge), var(--wood-dark));
+      border-radius: 3px;
+      opacity: 0.72;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bookcase.shape-home .shelf-row {
+      gap: 6px 5px;
+      padding: 12px 8px 8px;
+    }
+    .bookcase.shape-home .pose-stand .book-visual {
+      width: 50px;
+      height: 142px;
+    }
+
+    .bookcase.shape-arch .shelf-unit {
+      position: relative;
+      padding-top: 18px;
+      border-radius: 90px 90px 14px 14px;
+      border-top: 3px solid var(--wood-edge);
+      background: radial-gradient(circle at 50% 0%, rgba(255, 224, 170, 0.14), transparent 65%);
+    }
+    .bookcase.shape-arch .shelf-row {
+      box-shadow:
+        inset 0 18px 28px rgba(255, 215, 155, 0.11),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.65);
     }
 
     .shelf-unit {
@@ -586,7 +792,7 @@
       justify-content: space-between;
       padding: 0 6px 8px;
       font-size: 12px;
-      color: var(--gold);
+      color: var(--shelf-label-color);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -607,8 +813,8 @@
       align-items: flex-end;
       gap: 10px 8px;
       background:
-        radial-gradient(circle at 50% 15%, rgba(201, 162, 94, 0.06), transparent 65%),
-        linear-gradient(180deg, rgba(14, 9, 10, 0.95) 0%, rgba(24, 14, 13, 0.95) 100%);
+        radial-gradient(circle at 50% 15%, var(--shelf-glow), transparent 65%),
+        var(--shelf-bg);
       border-radius: 10px 10px 2px 2px;
       box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.75);
     }
@@ -616,7 +822,7 @@
     .shelf-plank {
       height: 16px;
       background:
-        linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(201,162,94,0.12) 50%, rgba(255,255,255,0.03) 100%),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(201,162,94,0.14) 50%, rgba(255,255,255,0.04) 100%),
         linear-gradient(180deg, var(--wood-edge) 0%, var(--wood-mid) 35%, var(--wood-dark) 100%);
       border-radius: 3px 3px 8px 8px;
       box-shadow:
@@ -1691,7 +1897,7 @@
   </style>
 </head>
 <body data-theme="night">
-  <section class="welcome-screen" id="welcomeScreen" aria-label="Главное меню">
+  <section class="welcome-screen" id="welcomeScreen" aria-label="Главное меню и выбор шкафа">
     <div class="welcome-top">
       <div class="time-badge" id="timePeriodBadge">✦ Ночь в поместье</div>
       <div class="clock-pill" id="liveClock">00:00</div>
@@ -1704,12 +1910,75 @@
         в Nocturne Shelf
       </h1>
       <p class="welcome-subtitle" id="greetingSubtitle">
-        Твой закрытый кабинет запретных историй, тёмных тайн и бархатных переплётов.
+        Выберите форму шкафа и оттенок дерева — так шкаф будет выглядеть при входе и в вашем кабинете.
       </p>
 
-      <blockquote class="welcome-quote" id="greetingQuote">
-        «Некоторые истории созданы не для дневного света — они оживают, когда гаснут свечи».
-      </blockquote>
+      <div class="cabinet-picker-card">
+        <div class="picker-section-title">
+          <span>1. Выберите форму шкафа</span>
+          <span id="selectedShapeLabel">Геометрия</span>
+        </div>
+        <div class="shape-grid" id="shapeGrid">
+          <button type="button" class="shape-option active" data-shape="geo">
+            <div class="shape-thumb">⬡</div>
+            <span class="shape-name">Геометрия</span>
+            <span class="shape-desc">Косые ячейки</span>
+          </button>
+          <button type="button" class="shape-option" data-shape="classic">
+            <div class="shape-thumb">▥</div>
+            <span class="shape-name">Классика</span>
+            <span class="shape-desc">Две секции</span>
+          </button>
+          <button type="button" class="shape-option" data-shape="home">
+            <div class="shape-thumb">▤</div>
+            <span class="shape-name">Домашний</span>
+            <span class="shape-desc">Плотный ряд</span>
+          </button>
+          <button type="button" class="shape-option" data-shape="arch">
+            <div class="shape-thumb">◠</div>
+            <span class="shape-name">Арочный</span>
+            <span class="shape-desc">Тёплый свет</span>
+          </button>
+        </div>
+
+        <div class="picker-section-title">
+          <span>2. Выберите цвет дерева</span>
+          <span id="selectedWoodLabel">Тёмный орех</span>
+        </div>
+        <div class="wood-row" id="woodRow">
+          <button type="button" class="wood-option active" data-wood="walnut">
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#3a1f1b,#160d0c)"></span>
+            <span>Тёмный орех</span>
+          </button>
+          <button type="button" class="wood-option" data-wood="ebony">
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#262129,#100e12)"></span>
+            <span>Эбеновое дерево</span>
+          </button>
+          <button type="button" class="wood-option" data-wood="oak">
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#6e4326,#382011)"></span>
+            <span>Тёплый дуб</span>
+          </button>
+          <button type="button" class="wood-option" data-wood="ash">
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#efeae1,#c8c0b2)"></span>
+            <span>Светлый ясень</span>
+          </button>
+        </div>
+
+        <div class="mini-cabinet-live" id="miniCabinetPreview">
+          <div class="mini-cabinet-live-label">
+            <span>Предпросмотр полки</span>
+            <span id="previewComboText">Геометрия • Тёмный орех</span>
+          </div>
+          <div class="mini-cabinet-live-books">
+            <span class="mini-demo-book" style="height:30px;background:#4a121d"></span>
+            <span class="mini-demo-book" style="height:26px;background:#22152b"></span>
+            <span class="mini-demo-book" style="height:32px;background:#6b1d2f"></span>
+            <span class="mini-demo-book" style="height:24px;background:#382214"></span>
+            <span class="mini-demo-book" style="height:29px;background:#1b1b24"></span>
+          </div>
+          <div class="mini-cabinet-live-plank"></div>
+        </div>
+      </div>
 
       <div class="welcome-stats">
         <div class="w-stat">
@@ -1752,7 +2021,7 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand-wrap">
-        <button type="button" class="menu-back-btn" id="openMenuBtn" title="В главное меню">⌂</button>
+        <button type="button" class="menu-back-btn" id="openMenuBtn" title="Выбрать шкаф и тему">⌂</button>
         <div class="brand">
           <span class="brand-eyebrow">Private Cabinet</span>
           <h2 class="brand-title">Nocturne <span>Shelf</span></h2>
@@ -1787,7 +2056,7 @@
 
   <main class="main-content">
     <section class="tab-panel" id="shelfPanel">
-      <div class="bookcase" id="bookcase"></div>
+      <div class="bookcase shape-geo" id="bookcase"></div>
     </section>
 
     <section class="tab-panel hidden" id="trackersPanel">
@@ -1977,7 +2246,54 @@
   <script>
     const STORAGE_KEY = 'nocturne_shelf_v1';
     const THEME_MODE_KEY = 'nocturne_theme_mode_v1';
+    const CABINET_STYLE_KEY = 'nocturne_cabinet_style_v1';
     const ISBN_CACHE_KEY = 'nocturne_isbn_cache_v1';
+
+    const SHAPE_META = {
+      geo: { name: 'Геометрия', cls: 'shape-geo' },
+      classic: { name: 'Классика', cls: 'shape-classic' },
+      home: { name: 'Домашний', cls: 'shape-home' },
+      arch: { name: 'Арочный', cls: 'shape-arch' }
+    };
+
+    const WOOD_PALETTES = {
+      walnut: {
+        name: 'Тёмный орех',
+        dark: '#160d0c',
+        mid: '#241412',
+        edge: '#3a1f1b',
+        shelfBg: 'linear-gradient(180deg, rgba(14, 9, 10, 0.95) 0%, rgba(24, 14, 13, 0.95) 100%)',
+        labelColor: '#c9a25e',
+        glow: 'rgba(201, 162, 94, 0.06)'
+      },
+      ebony: {
+        name: 'Эбеновое дерево',
+        dark: '#0e0c10',
+        mid: '#19161c',
+        edge: '#2b2530',
+        shelfBg: 'linear-gradient(180deg, rgba(10, 9, 12, 0.96) 0%, rgba(18, 15, 21, 0.96) 100%)',
+        labelColor: '#d4c8b8',
+        glow: 'rgba(212, 200, 184, 0.05)'
+      },
+      oak: {
+        name: 'Тёплый дуб',
+        dark: '#2e190c',
+        mid: '#4a2915',
+        edge: '#6e4326',
+        shelfBg: 'linear-gradient(180deg, rgba(28, 16, 9, 0.94) 0%, rgba(45, 25, 13, 0.94) 100%)',
+        labelColor: '#e6be83',
+        glow: 'rgba(230, 190, 131, 0.09)'
+      },
+      ash: {
+        name: 'Светлый ясень',
+        dark: '#c2bab0',
+        mid: '#dcd5cb',
+        edge: '#efeae1',
+        shelfBg: 'linear-gradient(180deg, rgba(235, 230, 222, 0.95) 0%, rgba(218, 211, 201, 0.95) 100%)',
+        labelColor: '#3b2c24',
+        glow: 'rgba(130, 96, 60, 0.08)'
+      }
+    };
 
     const KNOWN_ISBN_BOOKS = {
       '9785171511166': {
@@ -2090,6 +2406,7 @@
 
     let state = loadState();
     let themeMode = localStorage.getItem(THEME_MODE_KEY) || 'auto';
+    let cabinetStyle = loadCabinetStyle();
     let activeTab = 'shelf';
     let activeStatusFilter = 'all';
     let searchQuery = '';
@@ -2101,6 +2418,59 @@
     let scanRafId = null;
     let zxingReader = null;
     let isHandlingCode = false;
+
+    function loadCabinetStyle() {
+      try {
+        const raw = localStorage.getItem(CABINET_STYLE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          shape: SHAPE_META[parsed.shape] ? parsed.shape : 'geo',
+          wood: WOOD_PALETTES[parsed.wood] ? parsed.wood : 'walnut'
+        };
+      } catch {
+        return { shape: 'geo', wood: 'walnut' };
+      }
+    }
+
+    function saveCabinetStyle() {
+      try {
+        localStorage.setItem(CABINET_STYLE_KEY, JSON.stringify(cabinetStyle));
+      } catch {}
+    }
+
+    function applyCabinetStyle() {
+      const shapeCfg = SHAPE_META[cabinetStyle.shape] || SHAPE_META.geo;
+      const woodCfg = WOOD_PALETTES[cabinetStyle.wood] || WOOD_PALETTES.walnut;
+
+      const root = document.documentElement;
+      root.style.setProperty('--wood-dark', woodCfg.dark);
+      root.style.setProperty('--wood-mid', woodCfg.mid);
+      root.style.setProperty('--wood-edge', woodCfg.edge);
+      root.style.setProperty('--shelf-bg', woodCfg.shelfBg);
+      root.style.setProperty('--shelf-label-color', woodCfg.labelColor);
+      root.style.setProperty('--shelf-glow', woodCfg.glow);
+
+      const bookcase = document.getElementById('bookcase');
+      if (bookcase) {
+        bookcase.classList.remove('shape-geo', 'shape-classic', 'shape-home', 'shape-arch');
+        bookcase.classList.add(shapeCfg.cls);
+      }
+
+      document.querySelectorAll('#shapeGrid .shape-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.shape === cabinetStyle.shape);
+      });
+
+      document.querySelectorAll('#woodRow .wood-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.wood === cabinetStyle.wood);
+      });
+
+      const shapeLabel = document.getElementById('selectedShapeLabel');
+      const woodLabel = document.getElementById('selectedWoodLabel');
+      const comboText = document.getElementById('previewComboText');
+      if (shapeLabel) shapeLabel.textContent = shapeCfg.name;
+      if (woodLabel) woodLabel.textContent = woodCfg.name;
+      if (comboText) comboText.textContent = `${shapeCfg.name} • ${woodCfg.name}`;
+    }
 
     function detectTimePeriod(date = new Date()) {
       const hour = date.getHours();
@@ -2122,7 +2492,6 @@
       document.body.dataset.theme = effectiveTheme;
       document.getElementById('timePeriodBadge').textContent = cfg.badge;
       document.getElementById('greetingTitle').textContent = cfg.greeting;
-      document.getElementById('greetingSubtitle').textContent = cfg.subtitle;
       document.getElementById('greetingQuote').textContent = cfg.quote;
 
       const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -2135,6 +2504,7 @@
 
     function openWelcomeMenu() {
       applyTimeAtmosphere();
+      applyCabinetStyle();
       updateStats();
       document.getElementById('welcomeScreen').classList.remove('hidden');
     }
@@ -2264,6 +2634,7 @@
     }
 
     function renderBookcase() {
+      applyCabinetStyle();
       const bookcase = document.getElementById('bookcase');
       bookcase.classList.toggle('reorder-mode', reorderMode);
       const filteredBooks = getFilteredBooks();
@@ -3174,319 +3545,4 @@
             scanRafId = requestAnimationFrame(tick);
           };
           scanRafId = requestAnimationFrame(tick);
-        } else if (window.ZXing && window.ZXing.BrowserMultiFormatReader) {
-          zxingReader = new window.ZXing.BrowserMultiFormatReader();
-          zxingReader.decodeFromVideoDevice(null, video, async (result) => {
-            if (!isHandlingCode && result && result.getText) {
-              await applyScannedCode(result.getText());
-            }
-          });
-        } else {
-          statusEl.textContent = 'Камера открыта. Введите ISBN ниже, если авто-сканирование не запустилось.';
         }
-      } catch (err) {
-        statusEl.textContent = `Не удалось открыть камеру (${err.name || 'ошибка'}). Введите ISBN вручную.`;
-      }
-    }
-
-    function openBookDetail(bookId) {
-      const book = state.books.find(b => b.id === bookId);
-      if (!book) return;
-
-      const shelf = state.shelves.find(s => s.id === book.shelfId);
-      const hasCover = isValidHttpUrl(book.coverUrl);
-      const safeColor = escapeHtml(book.color || '#4a121d');
-
-      const coverHtml = hasCover
-        ? `<img src="${escapeHtml(book.coverUrl.trim())}" alt="${escapeHtml(book.title)}" onerror="this.parentElement.style.background='${safeColor}'" />`
-        : `<div style="width:100%;height:100%;background:${safeColor};display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:16px;">${escapeHtml(book.title)}</div>`;
-
-      const extraVisualsHtml = (isValidHttpUrl(book.spineUrl) || isValidHttpUrl(book.endpaperUrl) || book.pages)
-        ? `
-          <div class="edition-preview-grid">
-            <div class="edition-slot">
-              <div class="edition-slot-title">Корешок</div>
-              <div class="edition-slot-box">${isValidHttpUrl(book.spineUrl) ? `<img src="${escapeHtml(book.spineUrl.trim())}" alt="Корешок" />` : 'По умолчанию'}</div>
-            </div>
-            <div class="edition-slot">
-              <div class="edition-slot-title">Форзац</div>
-              <div class="edition-slot-box">${isValidHttpUrl(book.endpaperUrl) ? `<img src="${escapeHtml(book.endpaperUrl.trim())}" alt="Форзац" />` : 'По умолчанию'}</div>
-            </div>
-            <div class="edition-slot">
-              <div class="edition-slot-title">Объём</div>
-              <div class="edition-slot-box">${book.pages ? `${escapeHtml(book.pages)} стр.` : '—'}</div>
-            </div>
-          </div>
-        `
-        : '';
-
-      document.getElementById('detailSheetTitle').textContent = 'О книге';
-      document.getElementById('detailContent').innerHTML = `
-        <div class="detail-hero">
-          <div class="detail-cover">${coverHtml}</div>
-          <div class="detail-meta">
-            <h3>${escapeHtml(book.title)}</h3>
-            <div class="detail-author">${escapeHtml(book.author || 'Автор не указан')}</div>
-            <div class="badge-row">
-              <span class="meta-tag">${STATUS_LABELS[book.status] || book.status}</span>
-              ${book.genre ? `<span class="meta-tag">${escapeHtml(book.genre)}</span>` : ''}
-              ${book.pages ? `<span class="meta-tag">${escapeHtml(book.pages)} стр.</span>` : ''}
-              <span class="meta-tag">${POSE_LABELS[book.pose] || 'Стоит'}</span>
-              ${shelf ? `<span class="meta-tag">${escapeHtml(shelf.title)}</span>` : ''}
-            </div>
-          </div>
-        </div>
-        ${extraVisualsHtml}
-        <div class="detail-notes">${book.notes ? escapeHtml(book.notes) : 'Заметок пока нет.'}</div>
-        <div class="detail-actions">
-          <button type="button" class="btn-primary" id="editFromDetailBtn">Изменить</button>
-          <button type="button" class="btn-danger" id="deleteBookBtn">Удалить</button>
-        </div>
-      `;
-
-      document.getElementById('editFromDetailBtn').onclick = () => {
-        document.getElementById('bookDetailModal').classList.remove('open');
-        openBookForm(book);
-      };
-
-      document.getElementById('deleteBookBtn').onclick = () => {
-        state.books = state.books.filter(b => b.id !== book.id);
-        saveState();
-        renderBookcase();
-        document.getElementById('bookDetailModal').classList.remove('open');
-        showToast('Книга убрана с полки');
-      };
-
-      document.getElementById('bookDetailModal').classList.add('open');
-    }
-
-    document.getElementById('enterShelfBtn').addEventListener('click', () => {
-      switchTab('shelf');
-      closeWelcomeMenu();
-    });
-
-    document.getElementById('openMenuBtn').addEventListener('click', openWelcomeMenu);
-
-    document.getElementById('menuTrackersBtn').addEventListener('click', () => {
-      switchTab('trackers');
-      closeWelcomeMenu();
-    });
-
-    document.getElementById('menuQuickScanBtn').addEventListener('click', () => {
-      switchTab('shelf');
-      closeWelcomeMenu();
-      openBookForm(null);
-      startScanner();
-    });
-
-    document.querySelectorAll('.view-tab').forEach(tabBtn => {
-      tabBtn.addEventListener('click', () => switchTab(tabBtn.dataset.tab));
-    });
-
-    document.getElementById('themePills').addEventListener('click', e => {
-      const pill = e.target.closest('.theme-pill');
-      if (!pill) return;
-      themeMode = pill.dataset.mode;
-      localStorage.setItem(THEME_MODE_KEY, themeMode);
-      applyTimeAtmosphere();
-    });
-
-    document.getElementById('openAddBookBtn').addEventListener('click', () => openBookForm(null));
-    document.getElementById('closeFormModal').addEventListener('click', closeBookForm);
-    document.getElementById('openScannerBtn').addEventListener('click', startScanner);
-
-    const coverScanFileInput = document.getElementById('coverScanFileInput');
-    document.getElementById('scanCoverPhotoBtn').addEventListener('click', () => {
-      coverScanFileInput.value = '';
-      coverScanFileInput.click();
-    });
-    coverScanFileInput.addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (file) handleCoverPhotoFile(file);
-    });
-
-    document.getElementById('lookupByTitleBtn').addEventListener('click', async () => {
-      const t = document.getElementById('titleInput').value.trim();
-      const a = document.getElementById('authorInput').value.trim();
-      if (!t) {
-        showToast('Сначала введите название книги');
-        return;
-      }
-      showToast('Ищу информацию о книге...');
-      try {
-        const found = await searchBookByTitleAndAuthor(t, a);
-        if (found && (found.title || found.author || found.pages || found.genre || found.coverUrl)) {
-          applyBookInfoToForm(found);
-          showToast('Данные книги подставлены');
-        } else {
-          showToast('Ничего не найдено — заполните поля вручную');
-        }
-      } catch {
-        showToast('Ошибка при поиске по названию');
-      }
-    });
-
-    document.getElementById('closeScannerModal').addEventListener('click', async () => {
-      await stopScanner();
-      document.getElementById('scannerModal').classList.remove('open');
-    });
-    document.getElementById('applyManualBarcodeBtn').addEventListener('click', () => {
-      applyScannedCode(document.getElementById('manualBarcodeInput').value);
-    });
-    document.getElementById('manualBarcodeInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        applyScannedCode(e.target.value);
-      }
-    });
-
-    document.getElementById('closeDetailModal').addEventListener('click', () => {
-      document.getElementById('bookDetailModal').classList.remove('open');
-    });
-
-    document.getElementById('bookFormModal').addEventListener('click', e => {
-      if (e.target.id === 'bookFormModal') closeBookForm();
-    });
-
-    document.getElementById('scannerModal').addEventListener('click', async e => {
-      if (e.target.id === 'scannerModal') {
-        await stopScanner();
-        document.getElementById('scannerModal').classList.remove('open');
-      }
-    });
-
-    document.getElementById('bookDetailModal').addEventListener('click', e => {
-      if (e.target.id === 'bookDetailModal') {
-        document.getElementById('bookDetailModal').classList.remove('open');
-      }
-    });
-
-    document.querySelectorAll('#posePicker .pose-option').forEach(btn => {
-      btn.addEventListener('click', () => setFormPose(btn.dataset.pose));
-    });
-
-    document.querySelectorAll('#colorSwatches .swatch').forEach(sw => {
-      sw.addEventListener('click', () => setFormColor(sw.dataset.color));
-    });
-
-    const pagesInputEl = document.getElementById('pagesInput');
-    if (pagesInputEl) {
-      pagesInputEl.addEventListener('change', () => {
-        const cleaned = extractPagesCount(pagesInputEl.value);
-        if (cleaned) {
-          pagesInputEl.value = cleaned;
-          refreshEditionPreview();
-        }
-      });
-    }
-
-    ['titleInput', 'authorInput', 'pagesInput', 'coverUrlInput', 'spineUrlInput', 'endpaperUrlInput'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('input', refreshEditionPreview);
-    });
-
-    document.getElementById('bookForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const title = document.getElementById('titleInput').value.trim();
-      if (!title) return;
-
-      const existingId = document.getElementById('bookIdInput').value;
-      const pagesCleaned = extractPagesCount(document.getElementById('pagesInput').value);
-      const pagesNum = pagesCleaned ? parseInt(pagesCleaned, 10) : '';
-      const notesVal = document.getElementById('notesInput').value.trim();
-
-      const payload = {
-        id: existingId || ('b-' + Date.now()),
-        title,
-        author: document.getElementById('authorInput').value.trim(),
-        genre: document.getElementById('genreInput').value.trim(),
-        pages: pagesNum,
-        status: document.getElementById('statusInput').value,
-        shelfId: document.getElementById('shelfSelect').value || state.shelves[0]?.id,
-        pose: selectedPose,
-        color: selectedColor,
-        coverUrl: document.getElementById('coverUrlInput').value.trim(),
-        spineUrl: document.getElementById('spineUrlInput').value.trim(),
-        endpaperUrl: document.getElementById('endpaperUrlInput').value.trim(),
-        notes: notesVal
-      };
-
-      const isbnMatch = notesVal.match(/\b(?:97[89]\d{10}|\d{9}[0-9Xx])\b/);
-      if (isbnMatch) {
-        saveToIsbnCache(isbnMatch[0].toUpperCase(), payload);
-      }
-
-      if (existingId) {
-        const idx = state.books.findIndex(b => b.id === existingId);
-        if (idx !== -1) state.books[idx] = payload;
-        showToast('Изменения сохранены');
-      } else {
-        state.books.push(payload);
-        showToast('Книга добавлена');
-      }
-
-      saveState();
-      renderBookcase();
-      closeBookForm();
-    });
-
-    document.getElementById('addShelfBtn').addEventListener('click', () => {
-      const name = prompt('Название новой полки:');
-      if (!name || !name.trim()) return;
-      state.shelves.push({
-        id: 'shelf-' + Date.now(),
-        title: name.trim()
-      });
-      saveState();
-      renderBookcase();
-      showToast('Полка добавлена');
-    });
-
-    document.getElementById('reorderToggleBtn').addEventListener('click', () => {
-      reorderMode = !reorderMode;
-      const btn = document.getElementById('reorderToggleBtn');
-      btn.classList.toggle('active', reorderMode);
-      document.getElementById('reorderLabel').textContent = reorderMode ? 'Готово' : 'Порядок';
-      renderBookcase();
-      showToast(reorderMode ? 'Используйте стрелки ‹ › для перестановки' : 'Режим порядка выключен');
-    });
-
-    document.getElementById('bookcase').addEventListener('click', e => {
-      const moveBtn = e.target.closest('.reorder-mini-btn');
-      if (moveBtn) {
-        e.stopPropagation();
-        moveBook(moveBtn.dataset.id, moveBtn.dataset.move);
-        return;
-      }
-
-      if (reorderMode) return;
-
-      const bookEl = e.target.closest('.shelf-book');
-      if (bookEl && bookEl.dataset.bookId) {
-        openBookDetail(bookEl.dataset.bookId);
-      }
-    });
-
-    document.getElementById('searchInput').addEventListener('input', e => {
-      searchQuery = e.target.value;
-      renderBookcase();
-    });
-
-    document.getElementById('statusChips').addEventListener('click', e => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      activeStatusFilter = chip.dataset.status;
-      document.querySelectorAll('#statusChips .chip').forEach(c => {
-        c.classList.toggle('active', c === chip);
-      });
-      renderBookcase();
-    });
-
-    window.addEventListener('beforeunload', stopScanner);
-    applyTimeAtmosphere();
-    setInterval(applyTimeAtmosphere, 30000);
-    renderBookcase();
-    renderTrackers();
-  </script>
-</body>
-</html>
