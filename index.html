@@ -16,12 +16,13 @@
       --bg-velvet: #120e14;
       --bg-card: #19131c;
       --bg-elevated: #221926;
-      --wood-dark: #160d0c;
-      --wood-mid: #241412;
-      --wood-edge: #3a1f1b;
-      --shelf-bg: linear-gradient(180deg, rgba(14, 9, 10, 0.95) 0%, rgba(24, 14, 13, 0.95) 100%);
+      --wood-dark: #140b0a;
+      --wood-mid: #261411;
+      --wood-edge: #42231e;
+      --wood-highlight: rgba(255, 224, 185, 0.14);
+      --shelf-bg: linear-gradient(180deg, rgba(8, 5, 6, 0.96) 0%, rgba(19, 11, 10, 0.94) 65%, rgba(28, 16, 14, 0.96) 100%);
       --shelf-label-color: #c9a25e;
-      --shelf-glow: rgba(201, 162, 94, 0.06);
+      --shelf-glow: rgba(201, 162, 94, 0.07);
       --crimson: #7a1c2b;
       --crimson-bright: #a6263b;
       --crimson-glow: rgba(166, 38, 59, 0.28);
@@ -227,17 +228,21 @@
       font-size: 13px;
       line-height: 1.5;
       color: var(--text-muted);
-      max-width: 400px;
+      max-width: 410px;
     }
 
     .cabinet-picker-card {
       text-align: left;
-      background: rgba(20, 14, 22, 0.78);
+      background: rgba(20, 14, 22, 0.8);
       border: 1px solid rgba(201, 162, 94, 0.24);
       border-radius: var(--radius-lg);
       padding: 14px;
       margin-bottom: 16px;
       backdrop-filter: blur(10px);
+    }
+
+    .cabinet-picker-card.hidden {
+      display: none;
     }
 
     .picker-section-title {
@@ -249,56 +254,6 @@
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 8px;
-    }
-
-    .shape-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 480px) {
-      .shape-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .shape-option {
-      background: rgba(29, 21, 33, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 9px 8px;
-      color: var(--text-main);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      text-align: center;
-      transition: all 0.18s ease;
-    }
-
-    .shape-option.active {
-      border-color: var(--gold);
-      background: rgba(201, 162, 94, 0.15);
-      box-shadow: 0 0 0 1px rgba(201, 162, 94, 0.25);
-    }
-
-    .shape-thumb {
-      font-size: 17px;
-      line-height: 1;
-      color: var(--gold);
-    }
-
-    .shape-name {
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .shape-desc {
-      font-size: 10px;
-      color: var(--text-muted);
     }
 
     .wood-row {
@@ -318,7 +273,7 @@
       background: rgba(29, 21, 33, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
-      padding: 8px;
+      padding: 9px 8px;
       color: var(--text-main);
       cursor: pointer;
       display: flex;
@@ -330,22 +285,27 @@
 
     .wood-option.active {
       border-color: var(--gold);
-      background: rgba(201, 162, 94, 0.15);
+      background: rgba(201, 162, 94, 0.16);
+      box-shadow: 0 0 0 1px rgba(201, 162, 94, 0.24);
     }
 
     .wood-swatch {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25), 0 3px 8px rgba(0, 0, 0, 0.5);
     }
 
     .mini-cabinet-live {
       border-radius: 12px;
       padding: 10px 12px 0;
       background: var(--shelf-bg);
-      border: 1px solid var(--wood-edge);
+      border-left: 6px solid var(--wood-edge);
+      border-right: 6px solid var(--wood-edge);
+      border-top: 4px solid var(--wood-mid);
+      box-shadow: inset 0 10px 18px rgba(0, 0, 0, 0.65);
       overflow: hidden;
     }
 
@@ -360,21 +320,25 @@
     .mini-cabinet-live-books {
       display: flex;
       align-items: flex-end;
-      gap: 5px;
-      height: 36px;
-      padding-bottom: 4px;
+      gap: 6px;
+      height: 38px;
+      padding-bottom: 3px;
     }
 
     .mini-demo-book {
-      width: 14px;
+      width: 15px;
       border-radius: 2px 3px 0 0;
       border: 1px solid rgba(201, 162, 94, 0.25);
+      box-shadow: 2px 0 4px rgba(0, 0, 0, 0.55), inset 1px 0 2px rgba(255, 255, 255, 0.16);
     }
 
     .mini-cabinet-live-plank {
-      height: 8px;
+      height: 10px;
       margin: 0 -12px;
-      background: linear-gradient(180deg, var(--wood-edge), var(--wood-mid), var(--wood-dark));
+      background:
+        linear-gradient(180deg, var(--wood-highlight), transparent 45%),
+        linear-gradient(180deg, var(--wood-edge) 0%, var(--wood-mid) 45%, var(--wood-dark) 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
     }
 
     .welcome-stats {
@@ -503,6 +467,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .brand-wrap {
@@ -567,13 +532,13 @@
       color: var(--text-muted);
       font-size: 12px;
       font-weight: 500;
-      padding: 7px 11px;
+      padding: 7px 10px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
     }
 
@@ -698,22 +663,28 @@
       display: none;
     }
 
+    /* Объёмный книжный шкаф с полками */
     .bookcase {
+      position: relative;
       background:
-        linear-gradient(90deg, var(--wood-edge), var(--wood-mid), var(--wood-edge)) left / 8px 100% no-repeat,
-        linear-gradient(90deg, var(--wood-edge), var(--wood-mid), var(--wood-edge)) right / 8px 100% no-repeat,
-        linear-gradient(180deg, var(--wood-mid) 0%, var(--wood-dark) 100%);
+        linear-gradient(90deg, var(--wood-dark) 0%, var(--wood-mid) 6px, var(--wood-edge) 12px, var(--wood-dark) 16px) left / 16px 100% no-repeat,
+        linear-gradient(270deg, var(--wood-dark) 0%, var(--wood-mid) 6px, var(--wood-edge) 12px, var(--wood-dark) 16px) right / 16px 100% no-repeat,
+        linear-gradient(180deg, var(--wood-edge) 0%, var(--wood-mid) 14px, var(--wood-dark) 18px) top / 100% 18px no-repeat,
+        linear-gradient(180deg, var(--wood-edge) 0%, var(--wood-mid) 10px, var(--wood-dark) 18px) bottom / 100% 18px no-repeat,
+        linear-gradient(180deg, #0b0708 0%, #150d0c 100%);
       border: 1px solid var(--wood-edge);
-      border-radius: var(--radius-lg);
-      padding: 16px 14px 20px;
+      border-radius: 20px;
+      padding: 24px 20px 26px;
       box-shadow:
-        inset 0 0 40px rgba(0, 0, 0, 0.65),
-        0 20px 50px rgba(0, 0, 0, 0.75);
+        inset 0 0 55px rgba(0, 0, 0, 0.85),
+        inset 16px 0 24px rgba(0, 0, 0, 0.45),
+        inset -16px 0 24px rgba(0, 0, 0, 0.45),
+        0 24px 55px rgba(0, 0, 0, 0.82);
       transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .shelf-unit {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .shelf-unit:last-child {
@@ -724,15 +695,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 6px 8px;
-      font-size: 12px;
+      padding: 2px 8px 7px;
+      font-size: 11px;
       color: var(--shelf-label-color);
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
 
     .shelf-label span.count {
-      opacity: 0.72;
+      opacity: 0.78;
       font-size: 11px;
       letter-spacing: 0.02em;
       text-transform: none;
@@ -740,97 +712,53 @@
 
     .shelf-row {
       position: relative;
-      min-height: 176px;
-      padding: 14px 10px 10px;
+      min-height: 178px;
+      padding: 18px 12px 8px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       gap: 10px 8px;
       background:
-        radial-gradient(circle at 50% 15%, var(--shelf-glow), transparent 65%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.12) 28px, transparent 58%),
+        radial-gradient(circle at 50% 25%, var(--shelf-glow), transparent 68%),
         var(--shelf-bg);
-      border-radius: 10px 10px 2px 2px;
-      box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .shelf-plank {
-      height: 16px;
-      background:
-        linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0.04) 100%),
-        linear-gradient(180deg, var(--wood-edge) 0%, var(--wood-mid) 35%, var(--wood-dark) 100%);
-      border-radius: 3px 3px 8px 8px;
+      border-radius: 6px 6px 0 0;
       box-shadow:
-        0 8px 18px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-      position: relative;
+        inset 0 14px 22px rgba(0, 0, 0, 0.72),
+        inset 8px 0 14px rgba(0, 0, 0, 0.42),
+        inset -8px 0 14px rgba(0, 0, 0, 0.42);
     }
 
+    /* Объёмная деревянная полка с фаской и тенью снизу */
+    .shelf-plank {
+      position: relative;
+      height: 20px;
+      margin: 0 -2px;
+      background:
+        linear-gradient(180deg, var(--wood-highlight) 0%, rgba(255,255,255,0.03) 35%, rgba(0,0,0,0.45) 100%),
+        linear-gradient(90deg, var(--wood-dark) 0%, var(--wood-edge) 12%, var(--wood-mid) 50%, var(--wood-edge) 88%, var(--wood-dark) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.75);
+      border-radius: 2px 2px 7px 7px;
+      box-shadow:
+        0 10px 18px rgba(0, 0, 0, 0.78),
+        0 2px 0 rgba(0, 0, 0, 0.65);
+    }
+
+    /* Опорные держатели полки по краям */
+    .shelf-plank::before,
     .shelf-plank::after {
       content: "";
       position: absolute;
-      left: 10px;
-      right: 10px;
       bottom: -4px;
-      height: 4px;
-      background: rgba(0, 0, 0, 0.55);
-      filter: blur(3px);
+      width: 10px;
+      height: 6px;
+      background: linear-gradient(180deg, var(--wood-edge), var(--wood-dark));
+      border-radius: 0 0 3px 3px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
     }
-
-    .bookcase.shape-geo .shelf-unit:nth-child(odd) .shelf-row {
-      clip-path: polygon(0 0, 100% 6px, 100% 100%, 0 100%);
-    }
-    .bookcase.shape-geo .shelf-unit:nth-child(even) .shelf-row {
-      clip-path: polygon(0 6px, 100% 0, 100% 100%, 0 100%);
-    }
-    .bookcase.shape-geo .shelf-unit:nth-child(odd) .shelf-plank {
-      transform: skewY(0.9deg);
-    }
-    .bookcase.shape-geo .shelf-unit:nth-child(even) .shelf-plank {
-      transform: skewY(-0.9deg);
-    }
-
-    .bookcase.shape-classic .shelf-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      align-content: end;
-      position: relative;
-    }
-    .bookcase.shape-classic .shelf-row::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 6px;
-      transform: translateX(-50%);
-      background: linear-gradient(180deg, var(--wood-edge), var(--wood-mid), var(--wood-dark));
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
-      z-index: 2;
-    }
-    .bookcase.shape-classic .shelf-row > .shelf-book {
-      justify-self: start;
-    }
-
-    .bookcase.shape-home .shelf-row {
-      gap: 6px 5px;
-      padding: 12px 8px 8px;
-    }
-    .bookcase.shape-home .pose-stand .book-visual {
-      width: 50px;
-      height: 142px;
-    }
-
-    .bookcase.shape-arch .shelf-row {
-      border-radius: 44px 44px 2px 2px;
-      padding-top: 22px;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 206, 138, 0.24), transparent 68%),
-        var(--shelf-bg);
-      box-shadow:
-        inset 0 14px 28px rgba(255, 198, 122, 0.12),
-        inset 0 -8px 18px rgba(0, 0, 0, 0.45);
-    }
+    .shelf-plank::before { left: 8px; }
+    .shelf-plank::after { right: 8px; }
 
     .shelf-book {
       position: relative;
@@ -838,21 +766,23 @@
       user-select: none;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s;
       flex-shrink: 0;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.7));
     }
 
     .shelf-book:active {
-      filter: brightness(1.12);
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.85)) brightness(1.1);
     }
 
     .book-visual {
       position: relative;
-      border-radius: 3px 6px 6px 3px;
+      border-radius: 2px 6px 6px 2px;
       overflow: hidden;
       box-shadow:
-        4px 6px 14px rgba(0, 0, 0, 0.8),
-        inset 2px 0 4px rgba(255, 255, 255, 0.14),
-        inset -2px 0 5px rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(201, 162, 94, 0.22);
+        5px 6px 14px rgba(0, 0, 0, 0.85),
+        inset 3px 0 5px rgba(255, 255, 255, 0.16),
+        inset -2px 0 6px rgba(0, 0, 0, 0.68),
+        inset 0 2px 2px rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(201, 162, 94, 0.24);
       background: linear-gradient(145deg, #2a1218, #120b12);
       display: flex;
       flex-direction: column;
@@ -876,7 +806,7 @@
       align-items: center;
       text-align: center;
       background:
-        linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(255,255,255,0.06) 22%, rgba(0,0,0,0.45) 100%),
+        linear-gradient(90deg, rgba(0,0,0,0.62) 0%, rgba(255,255,255,0.08) 24%, rgba(0,0,0,0.52) 100%),
         var(--book-accent, #3b111a);
     }
 
@@ -907,6 +837,16 @@
       transform: rotate(180deg);
       max-height: 42px;
       overflow: hidden;
+    }
+
+    .hide-spines .book-spine-title,
+    .hide-spines .book-spine-author,
+    .hide-spines .book-spine-gold {
+      opacity: 0;
+    }
+
+    .hide-pose-badges .pose-badge {
+      display: none !important;
     }
 
     .pose-stand .book-visual {
@@ -1032,7 +972,8 @@
       border-radius: var(--radius-md);
     }
 
-    .trackers-wrap {
+    .trackers-wrap,
+    .settings-wrap {
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1465,6 +1406,50 @@
       white-space: nowrap;
     }
 
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .settings-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .settings-row-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .settings-row-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toggle-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toggle-pill.on {
+      border-color: var(--gold);
+      background: rgba(201, 162, 94, 0.16);
+      color: var(--gold);
+    }
+
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -1887,7 +1872,7 @@
   </style>
 </head>
 <body data-theme="night">
-  <section class="welcome-screen" id="welcomeScreen" aria-label="Главное меню и выбор шкафа">
+  <section class="welcome-screen" id="welcomeScreen" aria-label="Главное меню">
     <div class="welcome-top">
       <div class="time-badge" id="timePeriodBadge">✦ Ночь в поместье</div>
       <div class="clock-pill" id="liveClock">00:00</div>
@@ -1900,69 +1885,42 @@
         в Nocturne Shelf
       </h1>
       <p class="welcome-subtitle" id="greetingSubtitle">
-        Выберите форму шкафа и оттенок дерева — так шкаф будет выглядеть при входе и в вашем кабинете.
+        Выберите оттенок дерева для книжного шкафа — далее поменять его можно во вкладке «Настройки».
       </p>
 
-      <div class="cabinet-picker-card">
+      <div class="cabinet-picker-card" id="firstTimeWoodCard">
         <div class="picker-section-title">
-          <span>1. Выберите форму шкафа</span>
-          <span id="selectedShapeLabel">Геометрия</span>
-        </div>
-        <div class="shape-grid" id="shapeGrid">
-          <button type="button" class="shape-option active" data-shape="geo">
-            <div class="shape-thumb">⬡</div>
-            <span class="shape-name">Геометрия</span>
-            <span class="shape-desc">Косые ячейки</span>
-          </button>
-          <button type="button" class="shape-option" data-shape="classic">
-            <div class="shape-thumb">▥</div>
-            <span class="shape-name">Классика</span>
-            <span class="shape-desc">Две секции</span>
-          </button>
-          <button type="button" class="shape-option" data-shape="home">
-            <div class="shape-thumb">▤</div>
-            <span class="shape-name">Домашний</span>
-            <span class="shape-desc">Плотный ряд</span>
-          </button>
-          <button type="button" class="shape-option" data-shape="arch">
-            <div class="shape-thumb">◠</div>
-            <span class="shape-name">Арочный</span>
-            <span class="shape-desc">Тёплый свет</span>
-          </button>
-        </div>
-
-        <div class="picker-section-title">
-          <span>2. Выберите цвет дерева</span>
+          <span>Выберите цвет дерева шкафа</span>
           <span id="selectedWoodLabel">Тёмный орех</span>
         </div>
-        <div class="wood-row" id="woodRow">
+        <div class="wood-row" id="welcomeWoodRow">
           <button type="button" class="wood-option active" data-wood="walnut">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#3a1f1b,#160d0c)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#42231e,#140b0a)"></span>
             <span>Тёмный орех</span>
           </button>
           <button type="button" class="wood-option" data-wood="ebony">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#262129,#100e12)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#2b2530,#0e0c10)"></span>
             <span>Эбеновое дерево</span>
           </button>
           <button type="button" class="wood-option" data-wood="oak">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#6e4326,#382011)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#6e4326,#2e190c)"></span>
             <span>Тёплый дуб</span>
           </button>
           <button type="button" class="wood-option" data-wood="ash">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#efeae1,#c8c0b2)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#efeae1,#c2bab0)"></span>
             <span>Светлый ясень</span>
           </button>
         </div>
 
         <div class="mini-cabinet-live" id="miniCabinetPreview">
           <div class="mini-cabinet-live-label">
-            <span>Предпросмотр полки</span>
-            <span id="previewComboText">Геометрия • Тёмный орех</span>
+            <span>Объёмная полка</span>
+            <span id="previewComboText">Тёмный орех</span>
           </div>
           <div class="mini-cabinet-live-books">
-            <span class="mini-demo-book" style="height:30px;background:#4a121d"></span>
+            <span class="mini-demo-book" style="height:31px;background:#4a121d"></span>
             <span class="mini-demo-book" style="height:26px;background:#22152b"></span>
-            <span class="mini-demo-book" style="height:32px;background:#6b1d2f"></span>
+            <span class="mini-demo-book" style="height:33px;background:#6b1d2f"></span>
             <span class="mini-demo-book" style="height:24px;background:#382214"></span>
             <span class="mini-demo-book" style="height:29px;background:#1b1b24"></span>
           </div>
@@ -2011,7 +1969,7 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand-wrap">
-        <button type="button" class="menu-back-btn" id="openMenuBtn" title="Выбрать шкаф и тему">⌂</button>
+        <button type="button" class="menu-back-btn" id="openMenuBtn" title="Главное меню">⌂</button>
         <div class="brand">
           <span class="brand-eyebrow">Private Cabinet</span>
           <h2 class="brand-title">Nocturne <span>Shelf</span></h2>
@@ -2021,6 +1979,7 @@
       <nav class="view-tabs" aria-label="Разделы кабинета">
         <button type="button" class="view-tab active" data-tab="shelf">Шкаф</button>
         <button type="button" class="view-tab" data-tab="trackers">✦ Трекеры</button>
+        <button type="button" class="view-tab" data-tab="settings">⚙ Настройки</button>
       </nav>
     </div>
 
@@ -2046,11 +2005,15 @@
 
   <main class="main-content">
     <section class="tab-panel" id="shelfPanel">
-      <div class="bookcase shape-geo" id="bookcase"></div>
+      <div class="bookcase" id="bookcase"></div>
     </section>
 
     <section class="tab-panel hidden" id="trackersPanel">
       <div class="trackers-wrap" id="trackersContainer"></div>
+    </section>
+
+    <section class="tab-panel hidden" id="settingsPanel">
+      <div class="settings-wrap" id="settingsContainer"></div>
     </section>
   </main>
 
@@ -2236,50 +2199,49 @@
   <script>
     const STORAGE_KEY = 'nocturne_shelf_v1';
     const THEME_MODE_KEY = 'nocturne_theme_mode_v1';
-    const CABINET_STYLE_KEY = 'nocturne_cabinet_style_v1';
+    const CABINET_WOOD_KEY = 'nocturne_cabinet_wood_v1';
+    const WOOD_CHOSEN_KEY = 'nocturne_wood_chosen_v1';
+    const SETTINGS_KEY = 'nocturne_settings_v1';
     const ISBN_CACHE_KEY = 'nocturne_isbn_cache_v1';
-
-    const SHAPE_META = {
-      geo: { name: 'Геометрия', cls: 'shape-geo' },
-      classic: { name: 'Классика', cls: 'shape-classic' },
-      home: { name: 'Домашний', cls: 'shape-home' },
-      arch: { name: 'Арочный', cls: 'shape-arch' }
-    };
 
     const WOOD_PALETTES = {
       walnut: {
         name: 'Тёмный орех',
-        dark: '#160d0c',
-        mid: '#241412',
-        edge: '#3a1f1b',
-        shelfBg: 'linear-gradient(180deg, rgba(14, 9, 10, 0.95) 0%, rgba(24, 14, 13, 0.95) 100%)',
+        dark: '#140b0a',
+        mid: '#261411',
+        edge: '#42231e',
+        highlight: 'rgba(255, 224, 185, 0.14)',
+        shelfBg: 'linear-gradient(180deg, rgba(8, 5, 6, 0.96) 0%, rgba(19, 11, 10, 0.94) 65%, rgba(28, 16, 14, 0.96) 100%)',
         labelColor: '#c9a25e',
-        glow: 'rgba(201, 162, 94, 0.06)'
+        glow: 'rgba(201, 162, 94, 0.07)'
       },
       ebony: {
         name: 'Эбеновое дерево',
-        dark: '#0e0c10',
-        mid: '#19161c',
-        edge: '#2b2530',
-        shelfBg: 'linear-gradient(180deg, rgba(10, 9, 12, 0.96) 0%, rgba(18, 15, 21, 0.96) 100%)',
+        dark: '#0c0a0e',
+        mid: '#19151d',
+        edge: '#2d2633',
+        highlight: 'rgba(235, 225, 250, 0.11)',
+        shelfBg: 'linear-gradient(180deg, rgba(7, 6, 9, 0.97) 0%, rgba(15, 12, 18, 0.95) 65%, rgba(22, 18, 27, 0.97) 100%)',
         labelColor: '#d4c8b8',
         glow: 'rgba(212, 200, 184, 0.05)'
       },
       oak: {
         name: 'Тёплый дуб',
-        dark: '#2e190c',
+        dark: '#2b170b',
         mid: '#4a2915',
-        edge: '#6e4326',
-        shelfBg: 'linear-gradient(180deg, rgba(28, 16, 9, 0.94) 0%, rgba(45, 25, 13, 0.94) 100%)',
+        edge: '#734527',
+        highlight: 'rgba(255, 226, 175, 0.18)',
+        shelfBg: 'linear-gradient(180deg, rgba(22, 12, 6, 0.95) 0%, rgba(38, 21, 11, 0.94) 65%, rgba(52, 29, 15, 0.96) 100%)',
         labelColor: '#e6be83',
         glow: 'rgba(230, 190, 131, 0.09)'
       },
       ash: {
         name: 'Светлый ясень',
-        dark: '#c2bab0',
-        mid: '#dcd5cb',
-        edge: '#efeae1',
-        shelfBg: 'linear-gradient(180deg, rgba(235, 230, 222, 0.95) 0%, rgba(218, 211, 201, 0.95) 100%)',
+        dark: '#bfb6ab',
+        mid: '#dad2c7',
+        edge: '#efe9e0',
+        highlight: 'rgba(255, 255, 255, 0.45)',
+        shelfBg: 'linear-gradient(180deg, rgba(186, 177, 166, 0.95) 0%, rgba(218, 210, 199, 0.94) 65%, rgba(232, 225, 216, 0.96) 100%)',
         labelColor: '#3b2c24',
         glow: 'rgba(130, 96, 60, 0.08)'
       }
@@ -2392,7 +2354,10 @@
 
     let state = loadState();
     let themeMode = localStorage.getItem(THEME_MODE_KEY) || 'auto';
-    let cabinetStyle = loadCabinetStyle();
+    let woodKey = WOOD_PALETTES[localStorage.getItem(CABINET_WOOD_KEY)] ? localStorage.getItem(CABINET_WOOD_KEY) : 'walnut';
+    let woodChosenOnce = localStorage.getItem(WOOD_CHOSEN_KEY) === '1';
+    let appSettings = loadSettings();
+
     let activeTab = 'shelf';
     let activeStatusFilter = 'all';
     let searchQuery = '';
@@ -2405,57 +2370,63 @@
     let zxingReader = null;
     let isHandlingCode = false;
 
-    function loadCabinetStyle() {
+    function loadSettings() {
       try {
-        const raw = localStorage.getItem(CABINET_STYLE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
+        const parsed = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
         return {
-          shape: SHAPE_META[parsed.shape] ? parsed.shape : 'geo',
-          wood: WOOD_PALETTES[parsed.wood] ? parsed.wood : 'walnut'
+          showSpineText: parsed.showSpineText !== false,
+          showPoseBadges: parsed.showPoseBadges !== false
         };
       } catch {
-        return { shape: 'geo', wood: 'walnut' };
+        return { showSpineText: true, showPoseBadges: true };
       }
     }
 
-    function saveCabinetStyle() {
+    function saveSettings() {
       try {
-        localStorage.setItem(CABINET_STYLE_KEY, JSON.stringify(cabinetStyle));
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
       } catch {}
     }
 
-    function applyCabinetStyle() {
-      const shapeCfg = SHAPE_META[cabinetStyle.shape] || SHAPE_META.geo;
-      const woodCfg = WOOD_PALETTES[cabinetStyle.wood] || WOOD_PALETTES.walnut;
-
+    function applyWoodStyle() {
+      const woodCfg = WOOD_PALETTES[woodKey] || WOOD_PALETTES.walnut;
       const root = document.documentElement;
       root.style.setProperty('--wood-dark', woodCfg.dark);
       root.style.setProperty('--wood-mid', woodCfg.mid);
       root.style.setProperty('--wood-edge', woodCfg.edge);
+      root.style.setProperty('--wood-highlight', woodCfg.highlight);
       root.style.setProperty('--shelf-bg', woodCfg.shelfBg);
       root.style.setProperty('--shelf-label-color', woodCfg.labelColor);
       root.style.setProperty('--shelf-glow', woodCfg.glow);
 
-      const bookcase = document.getElementById('bookcase');
-      if (bookcase) {
-        bookcase.classList.remove('shape-geo', 'shape-classic', 'shape-home', 'shape-arch');
-        bookcase.classList.add(shapeCfg.cls);
-      }
-
-      document.querySelectorAll('#shapeGrid .shape-option').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.shape === cabinetStyle.shape);
+      document.querySelectorAll('#welcomeWoodRow .wood-option').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.wood === woodKey);
       });
 
-      document.querySelectorAll('#woodRow .wood-option').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.wood === cabinetStyle.wood);
-      });
-
-      const shapeLabel = document.getElementById('selectedShapeLabel');
       const woodLabel = document.getElementById('selectedWoodLabel');
       const comboText = document.getElementById('previewComboText');
-      if (shapeLabel) shapeLabel.textContent = shapeCfg.name;
       if (woodLabel) woodLabel.textContent = woodCfg.name;
-      if (comboText) comboText.textContent = `${shapeCfg.name} • ${woodCfg.name}`;
+      if (comboText) comboText.textContent = woodCfg.name;
+
+      const firstCard = document.getElementById('firstTimeWoodCard');
+      if (firstCard) {
+        firstCard.classList.toggle('hidden', woodChosenOnce);
+      }
+    }
+
+    function setWoodColor(newWood, markAsChosen = false) {
+      if (!WOOD_PALETTES[newWood]) return;
+      woodKey = newWood;
+      localStorage.setItem(CABINET_WOOD_KEY, woodKey);
+      if (markAsChosen) {
+        woodChosenOnce = true;
+        localStorage.setItem(WOOD_CHOSEN_KEY, '1');
+      }
+      applyWoodStyle();
+      renderBookcase();
+      if (activeTab === 'settings') {
+        renderSettings();
+      }
     }
 
     function detectTimePeriod(date = new Date()) {
@@ -2478,8 +2449,12 @@
       document.body.dataset.theme = effectiveTheme;
       document.getElementById('timePeriodBadge').textContent = cfg.badge;
       document.getElementById('greetingTitle').textContent = cfg.greeting;
-      const quoteEl = document.getElementById('greetingQuote') || document.getElementById('greetingSubtitle');
-      if (quoteEl) quoteEl.textContent = cfg.quote;
+      const quoteEl = document.getElementById('greetingSubtitle');
+      if (quoteEl) {
+        quoteEl.textContent = woodChosenOnce
+          ? `${cfg.quote} Цвет дерева «${WOOD_PALETTES[woodKey].name}» можно изменить в настройках.`
+          : 'Выберите оттенок дерева для шкафа — после входа этот выбор перейдёт в настройки.';
+      }
 
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute('content', cfg.metaColor);
@@ -2491,7 +2466,7 @@
 
     function openWelcomeMenu() {
       applyTimeAtmosphere();
-      applyCabinetStyle();
+      applyWoodStyle();
       updateStats();
       document.getElementById('welcomeScreen').classList.remove('hidden');
     }
@@ -2507,13 +2482,16 @@
       });
 
       const isShelf = tabName === 'shelf';
+      const isTrackers = tabName === 'trackers';
+      const isSettings = tabName === 'settings';
+
       document.getElementById('shelfPanel').classList.toggle('hidden', !isShelf);
-      document.getElementById('trackersPanel').classList.toggle('hidden', isShelf);
+      document.getElementById('trackersPanel').classList.toggle('hidden', !isTrackers);
+      document.getElementById('settingsPanel').classList.toggle('hidden', !isSettings);
       document.getElementById('shelfSubcontrols').classList.toggle('hidden', !isShelf);
 
-      if (!isShelf) {
-        renderTrackers();
-      }
+      if (isTrackers) renderTrackers();
+      if (isSettings) renderSettings();
     }
 
     function loadState() {
@@ -2533,9 +2511,7 @@
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateStats();
-      if (activeTab === 'trackers') {
-        renderTrackers();
-      }
+      if (activeTab === 'trackers') renderTrackers();
     }
 
     function loadIsbnCache() {
@@ -2621,9 +2597,12 @@
     }
 
     function renderBookcase() {
-      applyCabinetStyle();
+      applyWoodStyle();
       const bookcase = document.getElementById('bookcase');
       bookcase.classList.toggle('reorder-mode', reorderMode);
+      bookcase.classList.toggle('hide-spines', !appSettings.showSpineText);
+      bookcase.classList.toggle('hide-pose-badges', !appSettings.showPoseBadges);
+
       const filteredBooks = getFilteredBooks();
 
       bookcase.innerHTML = state.shelves.map(shelf => {
@@ -2680,6 +2659,151 @@
       updateStats();
       if (activeTab === 'trackers') {
         renderTrackers();
+      }
+    }
+
+    function renderSettings() {
+      const container = document.getElementById('settingsContainer');
+      if (!container) return;
+
+      const woodButtonsHtml = Object.entries(WOOD_PALETTES).map(([key, cfg]) => {
+        const gradMap = {
+          walnut: 'linear-gradient(135deg,#42231e,#140b0a)',
+          ebony: 'linear-gradient(135deg,#2d2633,#0c0a0e)',
+          oak: 'linear-gradient(135deg,#734527,#2b170b)',
+          ash: 'linear-gradient(135deg,#efe9e0,#bfb6ab)'
+        };
+        return `
+          <button type="button" class="wood-option ${woodKey === key ? 'active' : ''}" data-set-wood="${key}">
+            <span class="wood-swatch" style="background:${gradMap[key]}"></span>
+            <span>${escapeHtml(cfg.name)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const themeModes = [
+        ['auto', 'Авто'],
+        ['morning', 'Утро'],
+        ['day', 'День'],
+        ['evening', 'Вечер'],
+        ['night', 'Ночь']
+      ];
+
+      container.innerHTML = `
+        <div class="tracker-hero-banner">
+          <div class="tracker-eyebrow">Персонализация кабинета</div>
+          <h2 class="tracker-hero-title">Настройки <span>Nocturne Shelf</span></h2>
+          <p class="tracker-mood-text">Оттенок дерева шкафа, освещение, вид корешков и управление полками.</p>
+        </div>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Цвет дерева шкафа</h3>
+            <span class="chart-badge">${escapeHtml(WOOD_PALETTES[woodKey].name)}</span>
+          </div>
+          <div class="wood-row" style="margin-bottom:0">${woodButtonsHtml}</div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Атмосфера времени суток</h3>
+            <span class="chart-badge">${themeMode === 'auto' ? 'Авто' : TIME_THEMES[themeMode].badge}</span>
+          </div>
+          <div class="theme-pills" style="justify-content:flex-start">
+            ${themeModes.map(([mode, label]) => `
+              <button type="button" class="theme-pill ${themeMode === mode ? 'active' : ''}" data-set-theme="${mode}">${label}</button>
+            `).join('')}
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Отображение на полке</h3>
+            <span class="chart-badge">Вид</span>
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <div class="settings-row-title">Подписи на корешках</div>
+              <div class="settings-row-desc">Показывать название и автора на корешках без обложки</div>
+            </div>
+            <button type="button" class="toggle-pill ${appSettings.showSpineText ? 'on' : ''}" id="toggleSpineTextBtn">
+              ${appSettings.showSpineText ? 'Вкл' : 'Выкл'}
+            </button>
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <div class="settings-row-title">Метки положения книг</div>
+              <div class="settings-row-desc">Показывать метку «Наклон», «Лежит» или «Боком»</div>
+            </div>
+            <button type="button" class="toggle-pill ${appSettings.showPoseBadges ? 'on' : ''}" id="togglePoseBadgesBtn">
+              ${appSettings.showPoseBadges ? 'Вкл' : 'Выкл'}
+            </button>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Данные шкафа</h3>
+            <span class="chart-badge">${state.books.length} книг</span>
+          </div>
+          <div class="settings-row">
+            <div>
+              <div class="settings-row-title">Сбросить библиотеку к примерам</div>
+              <div class="settings-row-desc">Вернёт исходные полки и книги по умолчанию</div>
+            </div>
+            <button type="button" class="btn-danger" id="resetLibraryBtn">Сбросить</button>
+          </div>
+        </article>
+      `;
+
+      container.querySelectorAll('[data-set-wood]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setWoodColor(btn.dataset.setWood, true);
+          showToast(`Цвет шкафа: ${WOOD_PALETTES[btn.dataset.setWood].name}`);
+        });
+      });
+
+      container.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          themeMode = btn.dataset.setTheme;
+          localStorage.setItem(THEME_MODE_KEY, themeMode);
+          applyTimeAtmosphere();
+          renderSettings();
+          showToast('Атмосфера обновлена');
+        });
+      });
+
+      const spineBtn = document.getElementById('toggleSpineTextBtn');
+      if (spineBtn) {
+        spineBtn.addEventListener('click', () => {
+          appSettings.showSpineText = !appSettings.showSpineText;
+          saveSettings();
+          renderBookcase();
+          renderSettings();
+        });
+      }
+
+      const poseBtn = document.getElementById('togglePoseBadgesBtn');
+      if (poseBtn) {
+        poseBtn.addEventListener('click', () => {
+          appSettings.showPoseBadges = !appSettings.showPoseBadges;
+          saveSettings();
+          renderBookcase();
+          renderSettings();
+        });
+      }
+
+      const resetBtn = document.getElementById('resetLibraryBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state = structuredClone(DEFAULT_STATE);
+          saveState();
+          renderBookcase();
+          renderSettings();
+          showToast('Библиотека сброшена');
+        });
       }
     }
 
@@ -3618,25 +3742,18 @@
       document.getElementById('bookDetailModal').classList.add('open');
     }
 
-    document.getElementById('shapeGrid').addEventListener('click', e => {
-      const btn = e.target.closest('.shape-option');
-      if (!btn || !SHAPE_META[btn.dataset.shape]) return;
-      cabinetStyle.shape = btn.dataset.shape;
-      saveCabinetStyle();
-      applyCabinetStyle();
-      renderBookcase();
-    });
-
-    document.getElementById('woodRow').addEventListener('click', e => {
+    document.getElementById('welcomeWoodRow').addEventListener('click', e => {
       const btn = e.target.closest('.wood-option');
       if (!btn || !WOOD_PALETTES[btn.dataset.wood]) return;
-      cabinetStyle.wood = btn.dataset.wood;
-      saveCabinetStyle();
-      applyCabinetStyle();
-      renderBookcase();
+      setWoodColor(btn.dataset.wood, false);
     });
 
     document.getElementById('enterShelfBtn').addEventListener('click', () => {
+      if (!woodChosenOnce) {
+        woodChosenOnce = true;
+        localStorage.setItem(WOOD_CHOSEN_KEY, '1');
+        localStorage.setItem(CABINET_WOOD_KEY, woodKey);
+      }
       switchTab('shelf');
       closeWelcomeMenu();
       renderBookcase();
@@ -3861,10 +3978,11 @@
 
     window.addEventListener('beforeunload', stopScanner);
     applyTimeAtmosphere();
-    applyCabinetStyle();
+    applyWoodStyle();
     setInterval(applyTimeAtmosphere, 30000);
     renderBookcase();
     renderTrackers();
+    renderSettings();
   </script>
 </body>
 </html>
