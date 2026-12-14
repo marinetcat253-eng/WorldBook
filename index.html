@@ -835,7 +835,6 @@
       border-radius: var(--radius-md);
     }
 
-    /* Trackers & Statistics View */
     .trackers-wrap {
       display: flex;
       flex-direction: column;
@@ -1341,6 +1340,50 @@
       margin-bottom: 13px;
     }
 
+    .edition-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .edition-slot {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .edition-slot-title {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .edition-slot-box {
+      height: 92px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 7, 10, 0.75);
+      border: 1px solid rgba(201, 162, 94, 0.2);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 4px;
+    }
+
+    .edition-slot-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1751,6 +1794,21 @@
         📷 Сканировать штрихкод через камеру
       </button>
 
+      <div class="edition-preview-grid" id="editionPreviewGrid">
+        <div class="edition-slot">
+          <div class="edition-slot-title">Обложка</div>
+          <div class="edition-slot-box" id="previewCoverBox">Нет фото</div>
+        </div>
+        <div class="edition-slot">
+          <div class="edition-slot-title">Корешок</div>
+          <div class="edition-slot-box" id="previewSpineBox">Корешок</div>
+        </div>
+        <div class="edition-slot">
+          <div class="edition-slot-title">Форзац</div>
+          <div class="edition-slot-box" id="previewEndpaperBox">Форзац</div>
+        </div>
+      </div>
+
       <form id="bookForm">
         <input type="hidden" id="bookIdInput" />
 
@@ -1779,6 +1837,10 @@
 
         <div class="grid-2">
           <div class="form-group">
+            <label class="form-label" for="pagesInput">Количество страниц</label>
+            <input type="number" min="1" class="form-input" id="pagesInput" placeholder="Например: 384" />
+          </div>
+          <div class="form-group">
             <label class="form-label" for="statusInput">Статус</label>
             <select class="form-select" id="statusInput">
               <option value="reading">Читаю сейчас</option>
@@ -1786,19 +1848,31 @@
               <option value="finished">Прочитано</option>
             </select>
           </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="shelfSelect">Полка</label>
+          <select class="form-select" id="shelfSelect"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="coverUrlInput">Фото обложки (URL)</label>
+          <input type="url" class="form-input" id="coverUrlInput" placeholder="https://..." />
+        </div>
+
+        <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="shelfSelect">Полка</label>
-            <select class="form-select" id="shelfSelect"></select>
+            <label class="form-label" for="spineUrlInput">Фото корешка (URL)</label>
+            <input type="url" class="form-input" id="spineUrlInput" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="endpaperUrlInput">Фото форзаца (URL)</label>
+            <input type="url" class="form-input" id="endpaperUrlInput" placeholder="https://..." />
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="coverUrlInput">Обложка (URL, опционально)</label>
-          <input type="url" class="form-input" id="coverUrlInput" placeholder="https://..." />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Положение на полке</label>
+          <label class="form-label">Положение в шкафу</label>
           <div class="pose-picker" id="posePicker">
             <button type="button" class="pose-option active" data-pose="stand">▯ Стоит ровно</button>
             <button type="button" class="pose-option" data-pose="lean">⟋ Наклонена</button>
@@ -1824,7 +1898,7 @@
           <textarea class="form-textarea" id="notesInput" placeholder="Впечатления, цитата, ISBN..."></textarea>
         </div>
 
-        <button type="submit" class="btn-primary" style="width:100%">Сохранить на полке</button>
+        <button type="submit" class="btn-primary" style="width:100%">Сохранить</button>
       </form>
     </div>
   </div>
@@ -1843,7 +1917,7 @@
       </div>
 
       <div class="scanner-status" id="scannerStatus">
-        Наведите камеру на штрихкод (ISBN / EAN) на задней обложке книги — данные подтянутся из Open Library.
+        Наведите камеру на штрихкод (ISBN / EAN) — подтянем данные из Open Library и Google Books.
       </div>
 
       <div class="form-group">
@@ -1929,11 +2003,14 @@
           title: 'Имя розы',
           author: 'Умберто Эко',
           genre: 'Дарк-романтика',
+          pages: 512,
           status: 'reading',
           shelfId: 'shelf-1',
           pose: 'stand',
           color: '#4a121d',
           coverUrl: '',
+          spineUrl: '',
+          endpaperUrl: '',
           notes: 'Аббатство, скриптории и запах старых манускриптов.'
         },
         {
@@ -1941,11 +2018,14 @@
           title: 'Мастер и Маргарита',
           author: 'М. А. Булгаков',
           genre: 'Классика',
+          pages: 480,
           status: 'finished',
           shelfId: 'shelf-1',
           pose: 'lean',
           color: '#22152b',
           coverUrl: '',
+          spineUrl: '',
+          endpaperUrl: '',
           notes: 'Рукописи не горят.'
         },
         {
@@ -1953,48 +2033,15 @@
           title: 'Портрет Дориана Грея',
           author: 'Оскар Уайльд',
           genre: 'Классика',
+          pages: 320,
           status: 'finished',
           shelfId: 'shelf-1',
           pose: 'sideways',
           color: '#6b1d2f',
           coverUrl: '',
+          spineUrl: '',
+          endpaperUrl: '',
           notes: 'Любое искусство совершенно бесполезно.'
-        },
-        {
-          id: 'b-4',
-          title: 'Тень ветра',
-          author: 'Карлос Руис Сафон',
-          genre: 'Триллер',
-          status: 'reading',
-          shelfId: 'shelf-2',
-          pose: 'stand',
-          color: '#142621',
-          coverUrl: '',
-          notes: 'Кладбище забытых книг в Барселоне.'
-        },
-        {
-          id: 'b-5',
-          title: 'Ночной дозор',
-          author: 'Сергей Лукьяненко',
-          genre: 'Тёмное фэнтези',
-          status: 'finished',
-          shelfId: 'shelf-2',
-          pose: 'lie',
-          color: '#382214',
-          coverUrl: '',
-          notes: 'Лежит горизонтально на стыке томов.'
-        },
-        {
-          id: 'b-6',
-          title: 'Пикник на обочине',
-          author: 'А. и Б. Стругацкие',
-          genre: 'Тёмное фэнтези',
-          status: 'want',
-          shelfId: 'shelf-3',
-          pose: 'stand',
-          color: '#1b1b24',
-          coverUrl: '',
-          notes: 'Следующий в списке.'
         }
       ]
     };
@@ -2118,6 +2165,10 @@
         .replace(/"/g, '&quot;');
     }
 
+    function isValidHttpUrl(url) {
+      return /^https?:\/\//i.test(String(url || '').trim());
+    }
+
     function getFilteredBooks() {
       const q = searchQuery.trim().toLowerCase();
       return state.books.filter(book => {
@@ -2148,10 +2199,12 @@
               const safeColor = escapeHtml(book.color || '#4a121d');
               const safeTitle = escapeHtml(book.title);
               const safeAuthor = escapeHtml(book.author || '');
-              const hasCover = Boolean(book.coverUrl && /^https?:\/\//i.test(book.coverUrl.trim()));
+              const visualUrl = isValidHttpUrl(book.spineUrl)
+                ? book.spineUrl.trim()
+                : (isValidHttpUrl(book.coverUrl) ? book.coverUrl.trim() : '');
 
-              const innerHtml = hasCover
-                ? `<img src="${escapeHtml(book.coverUrl.trim())}" alt="${safeTitle}" loading="lazy" onerror="this.remove()" />`
+              const innerHtml = visualUrl
+                ? `<img src="${escapeHtml(visualUrl)}" alt="${safeTitle}" loading="lazy" onerror="this.remove()" />`
                 : `
                   <div class="book-spine-fallback" style="--book-accent:${safeColor}">
                     <span class="book-spine-title">${safeTitle}</span>
@@ -2456,6 +2509,41 @@
       });
     }
 
+    function refreshEditionPreview() {
+      const title = (document.getElementById('titleInput')?.value || 'Том').trim();
+      const author = (document.getElementById('authorInput')?.value || '').trim();
+      const pages = (document.getElementById('pagesInput')?.value || '').trim();
+      const coverUrl = (document.getElementById('coverUrlInput')?.value || '').trim();
+      const spineUrl = (document.getElementById('spineUrlInput')?.value || '').trim();
+      const endpaperUrl = (document.getElementById('endpaperUrlInput')?.value || '').trim();
+
+      const coverBox = document.getElementById('previewCoverBox');
+      const spineBox = document.getElementById('previewSpineBox');
+      const endpaperBox = document.getElementById('previewEndpaperBox');
+
+      if (coverBox) {
+        coverBox.innerHTML = isValidHttpUrl(coverUrl)
+          ? `<img src="${escapeHtml(coverUrl)}" alt="Обложка" onerror="this.parentElement.textContent='Нет фото'" />`
+          : 'Нет фото';
+      }
+
+      if (spineBox) {
+        if (isValidHttpUrl(spineUrl)) {
+          spineBox.style.background = 'rgba(9, 7, 10, 0.75)';
+          spineBox.innerHTML = `<img src="${escapeHtml(spineUrl)}" alt="Корешок" onerror="this.parentElement.textContent='Корешок'" />`;
+        } else {
+          spineBox.style.background = selectedColor;
+          spineBox.innerHTML = `<div style="color:#f6ede8;line-height:1.25;"><strong>${escapeHtml(title)}</strong>${author ? `<br><span style="font-size:10px;opacity:0.85">${escapeHtml(author)}</span>` : ''}${pages ? `<br><span style="font-size:10px;color:var(--gold)">${escapeHtml(pages)} стр.</span>` : ''}</div>`;
+        }
+      }
+
+      if (endpaperBox) {
+        endpaperBox.innerHTML = isValidHttpUrl(endpaperUrl)
+          ? `<img src="${escapeHtml(endpaperUrl)}" alt="Форзац" onerror="this.parentElement.textContent='Форзац'" />`
+          : `<span style="font-style:italic;font-family:'Cormorant Garamond',serif;font-size:13px;">${pages ? `${escapeHtml(pages)} стр.` : 'Форзац'}</span>`;
+      }
+    }
+
     function moveBook(bookId, direction) {
       const idx = state.books.findIndex(b => b.id === bookId);
       if (idx === -1) return;
@@ -2494,6 +2582,7 @@
       document.querySelectorAll('#colorSwatches .swatch').forEach(sw => {
         sw.classList.toggle('active', sw.dataset.color.toLowerCase() === selectedColor.toLowerCase());
       });
+      refreshEditionPreview();
     }
 
     function openBookForm(bookToEdit = null) {
@@ -2503,14 +2592,18 @@
       document.getElementById('titleInput').value = bookToEdit ? bookToEdit.title : '';
       document.getElementById('authorInput').value = bookToEdit ? (bookToEdit.author || '') : '';
       document.getElementById('genreInput').value = bookToEdit ? (bookToEdit.genre || '') : '';
+      document.getElementById('pagesInput').value = bookToEdit && bookToEdit.pages ? bookToEdit.pages : '';
       document.getElementById('statusInput').value = bookToEdit ? (bookToEdit.status || 'reading') : 'reading';
       document.getElementById('coverUrlInput').value = bookToEdit ? (bookToEdit.coverUrl || '') : '';
+      document.getElementById('spineUrlInput').value = bookToEdit ? (bookToEdit.spineUrl || '') : '';
+      document.getElementById('endpaperUrlInput').value = bookToEdit ? (bookToEdit.endpaperUrl || '') : '';
       document.getElementById('notesInput').value = bookToEdit ? (bookToEdit.notes || '') : '';
 
       const defaultShelf = bookToEdit ? bookToEdit.shelfId : (state.shelves[0]?.id || '');
       populateShelfSelect(defaultShelf);
       setFormPose(bookToEdit ? bookToEdit.pose : 'stand');
       setFormColor(bookToEdit ? bookToEdit.color : '#4a121d');
+      refreshEditionPreview();
 
       modal.classList.add('open');
       setTimeout(() => document.getElementById('titleInput').focus(), 50);
@@ -2539,37 +2632,82 @@
       }
     }
 
-    async function fetchBookByIsbn(isbn) {
+    async function fetchFromOpenLibrary(isbn) {
       const bibKey = `ISBN:${isbn}`;
       const apiUrl = `https://openlibrary.org/api/books?bibkeys=${encodeURIComponent(bibKey)}&format=json&jscmd=data`;
       const response = await fetch(apiUrl);
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
+      if (!response.ok) return null;
       const data = await response.json();
       const entry = data[bibKey];
       if (!entry) return null;
 
       const title = (entry.title || '').trim();
-      const authors = Array.isArray(entry.authors)
+      const author = Array.isArray(entry.authors)
         ? entry.authors.map(a => (a && a.name ? a.name.trim() : '')).filter(Boolean).join(', ')
         : '';
-
+      const pages = typeof entry.number_of_pages === 'number' && entry.number_of_pages > 0
+        ? String(entry.number_of_pages)
+        : '';
       const genre = Array.isArray(entry.subjects) && entry.subjects[0] && entry.subjects[0].name
         ? entry.subjects[0].name.trim()
         : '';
 
       let coverUrl = '';
-      if (entry.cover && (entry.cover.large || entry.cover.medium || entry.cover.small)) {
-        coverUrl = entry.cover.large || entry.cover.medium || entry.cover.small;
-      } else {
+      if (entry.cover) {
+        coverUrl = entry.cover.large || entry.cover.medium || entry.cover.small || '';
+      }
+      if (!coverUrl) {
         const fallbackCover = `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(isbn)}-L.jpg?default=false`;
         if (await verifyCoverExists(fallbackCover)) {
           coverUrl = fallbackCover;
         }
       }
 
-      return { title, author: authors, genre, coverUrl };
+      return { title, author, pages, genre, coverUrl };
+    }
+
+    async function fetchFromGoogleBooks(isbn) {
+      const url = `https://www.googleapis.com/books/v1/volumes?q=isbn:${encodeURIComponent(isbn)}`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+      const data = await res.json();
+      const item = Array.isArray(data.items) && data.items[0];
+      const info = item && item.volumeInfo;
+      if (!info) return null;
+
+      const title = (info.title || '').trim();
+      const author = Array.isArray(info.authors) ? info.authors.join(', ').trim() : '';
+      const pages = typeof info.pageCount === 'number' && info.pageCount > 0 ? String(info.pageCount) : '';
+      const genre = Array.isArray(info.categories) && info.categories[0] ? info.categories[0].trim() : '';
+
+      const imgs = info.imageLinks || {};
+      let coverUrl = imgs.thumbnail || imgs.smallThumbnail || '';
+      if (coverUrl.startsWith('http://')) {
+        coverUrl = 'https://' + coverUrl.slice(7);
+      }
+
+      return { title, author, pages, genre, coverUrl };
+    }
+
+    async function fetchBookByIsbn(isbn) {
+      const [ol, gb] = await Promise.allSettled([
+        fetchFromOpenLibrary(isbn),
+        fetchFromGoogleBooks(isbn)
+      ]);
+
+      const olData = ol.status === 'fulfilled' && ol.value ? ol.value : {};
+      const gbData = gb.status === 'fulfilled' && gb.value ? gb.value : {};
+
+      const merged = {
+        title: olData.title || gbData.title || '',
+        author: olData.author || gbData.author || '',
+        pages: olData.pages || gbData.pages || '',
+        genre: olData.genre || gbData.genre || '',
+        coverUrl: olData.coverUrl || gbData.coverUrl || ''
+      };
+
+      const hasAny = merged.title || merged.author || merged.pages || merged.genre || merged.coverUrl;
+      return hasAny ? merged : null;
     }
 
     async function applyScannedCode(rawCode) {
@@ -2585,6 +2723,7 @@
       const titleInput = document.getElementById('titleInput');
       const authorInput = document.getElementById('authorInput');
       const genreInput = document.getElementById('genreInput');
+      const pagesInput = document.getElementById('pagesInput');
       const coverUrlInput = document.getElementById('coverUrlInput');
       const notesInput = document.getElementById('notesInput');
 
@@ -2602,17 +2741,18 @@
         if (!titleInput.value.trim()) {
           titleInput.value = `Код ${codeForDisplay}`;
         }
+        refreshEditionPreview();
         showToast(`Код подставлен: ${codeForDisplay}`);
         isHandlingCode = false;
         return;
       }
 
-      showToast(`Ищу в Open Library по ISBN ${isbn}...`);
+      showToast(`Ищу книгу по ISBN ${isbn}...`);
       if (statusEl) statusEl.textContent = `Поиск книги по ISBN ${isbn}...`;
 
       try {
         const bookInfo = await fetchBookByIsbn(isbn);
-        if (bookInfo && (bookInfo.title || bookInfo.author || bookInfo.coverUrl)) {
+        if (bookInfo && (bookInfo.title || bookInfo.author || bookInfo.pages || bookInfo.coverUrl)) {
           if (bookInfo.title) {
             titleInput.value = bookInfo.title;
           } else if (!titleInput.value.trim()) {
@@ -2627,23 +2767,28 @@
             genreInput.value = bookInfo.genre;
           }
 
+          if (bookInfo.pages && !pagesInput.value.trim()) {
+            pagesInput.value = bookInfo.pages;
+          }
+
           if (bookInfo.coverUrl && !coverUrlInput.value.trim()) {
             coverUrlInput.value = bookInfo.coverUrl;
           }
 
-          showToast('Данные книги найдены в Open Library');
+          showToast('Данные книги подставлены');
         } else {
           if (!titleInput.value.trim()) {
             titleInput.value = `ISBN ${isbn}`;
           }
-          showToast('В Open Library не найдено — код добавлен в заметки');
+          showToast('В базах не найдено — код добавлен в заметки');
         }
       } catch {
         if (!titleInput.value.trim()) {
           titleInput.value = `ISBN ${isbn}`;
         }
-        showToast('Не удалось связаться с Open Library');
+        showToast('Ошибка при поиске по ISBN');
       } finally {
+        refreshEditionPreview();
         isHandlingCode = false;
       }
     }
@@ -2686,7 +2831,7 @@
         });
         video.srcObject = scanStream;
         await video.play();
-        statusEl.textContent = 'Наведите на штрихкод книги для поиска в Open Library...';
+        statusEl.textContent = 'Наведите на штрихкод книги...';
 
         if ('BarcodeDetector' in window) {
           const detector = new BarcodeDetector({
@@ -2716,7 +2861,7 @@
           statusEl.textContent = 'Камера открыта. Введите ISBN ниже, если авто-сканирование не запустилось.';
         }
       } catch (err) {
-        statusEl.textContent = `Не удалось открыть камеру (${err.name || 'ошибка'}). Введите ISBN вручную для поиска через Open Library.`;
+        statusEl.textContent = `Не удалось открыть камеру (${err.name || 'ошибка'}). Введите ISBN вручную.`;
       }
     }
 
@@ -2725,12 +2870,31 @@
       if (!book) return;
 
       const shelf = state.shelves.find(s => s.id === book.shelfId);
-      const hasCover = Boolean(book.coverUrl && /^https?:\/\//i.test(book.coverUrl.trim()));
+      const hasCover = isValidHttpUrl(book.coverUrl);
       const safeColor = escapeHtml(book.color || '#4a121d');
 
       const coverHtml = hasCover
         ? `<img src="${escapeHtml(book.coverUrl.trim())}" alt="${escapeHtml(book.title)}" onerror="this.parentElement.style.background='${safeColor}'" />`
         : `<div style="width:100%;height:100%;background:${safeColor};display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:16px;">${escapeHtml(book.title)}</div>`;
+
+      const extraVisualsHtml = (isValidHttpUrl(book.spineUrl) || isValidHttpUrl(book.endpaperUrl))
+        ? `
+          <div class="edition-preview-grid">
+            <div class="edition-slot">
+              <div class="edition-slot-title">Корешок</div>
+              <div class="edition-slot-box">${isValidHttpUrl(book.spineUrl) ? `<img src="${escapeHtml(book.spineUrl.trim())}" alt="Корешок" />` : 'По умолчанию'}</div>
+            </div>
+            <div class="edition-slot">
+              <div class="edition-slot-title">Форзац</div>
+              <div class="edition-slot-box">${isValidHttpUrl(book.endpaperUrl) ? `<img src="${escapeHtml(book.endpaperUrl.trim())}" alt="Форзац" />` : 'По умолчанию'}</div>
+            </div>
+            <div class="edition-slot">
+              <div class="edition-slot-title">Объём</div>
+              <div class="edition-slot-box">${book.pages ? `${escapeHtml(book.pages)} стр.` : '—'}</div>
+            </div>
+          </div>
+        `
+        : '';
 
       document.getElementById('detailSheetTitle').textContent = 'О книге';
       document.getElementById('detailContent').innerHTML = `
@@ -2742,11 +2906,13 @@
             <div class="badge-row">
               <span class="meta-tag">${STATUS_LABELS[book.status] || book.status}</span>
               ${book.genre ? `<span class="meta-tag">${escapeHtml(book.genre)}</span>` : ''}
+              ${book.pages ? `<span class="meta-tag">${escapeHtml(book.pages)} стр.</span>` : ''}
               <span class="meta-tag">${POSE_LABELS[book.pose] || 'Стоит'}</span>
               ${shelf ? `<span class="meta-tag">${escapeHtml(shelf.title)}</span>` : ''}
             </div>
           </div>
         </div>
+        ${extraVisualsHtml}
         <div class="detail-notes">${book.notes ? escapeHtml(book.notes) : 'Заметок пока нет.'}</div>
         <div class="detail-actions">
           <button type="button" class="btn-primary" id="editFromDetailBtn">Изменить</button>
@@ -2847,22 +3013,31 @@
       sw.addEventListener('click', () => setFormColor(sw.dataset.color));
     });
 
+    ['titleInput', 'authorInput', 'pagesInput', 'coverUrlInput', 'spineUrlInput', 'endpaperUrlInput'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', refreshEditionPreview);
+    });
+
     document.getElementById('bookForm').addEventListener('submit', e => {
       e.preventDefault();
       const title = document.getElementById('titleInput').value.trim();
       if (!title) return;
 
       const existingId = document.getElementById('bookIdInput').value;
+      const pagesRaw = parseInt(document.getElementById('pagesInput').value, 10);
       const payload = {
         id: existingId || ('b-' + Date.now()),
         title,
         author: document.getElementById('authorInput').value.trim(),
         genre: document.getElementById('genreInput').value.trim(),
+        pages: Number.isFinite(pagesRaw) && pagesRaw > 0 ? pagesRaw : '',
         status: document.getElementById('statusInput').value,
         shelfId: document.getElementById('shelfSelect').value || state.shelves[0]?.id,
         pose: selectedPose,
         color: selectedColor,
         coverUrl: document.getElementById('coverUrlInput').value.trim(),
+        spineUrl: document.getElementById('spineUrlInput').value.trim(),
+        endpaperUrl: document.getElementById('endpaperUrlInput').value.trim(),
         notes: document.getElementById('notesInput').value.trim()
       };
 
