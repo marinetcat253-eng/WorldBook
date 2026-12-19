@@ -316,36 +316,25 @@
       margin: 0 6px;
     }
 
-    .pose-lie-pages {
+    .pose-lean {
       align-self: flex-end;
+      transform-origin: bottom left;
     }
-    .pose-lie-pages .book-visual {
-      width: 120px;
-      height: 90px;
-      border-radius: 4px;
+    .pose-lean .book-visual {
+      width: 38px;
+      height: 140px;
+      transform: rotate(90deg) translateX(50px) translateY(-50px);
     }
-    .pose-lie-pages .book-spine-fallback {
-      padding: 8px;
+    .pose-lean .book-spine-fallback {
+      padding: 6px 4px;
     }
-    .pose-lie-pages .book-spine-title {
-      writing-mode: horizontal-tb;
-      transform: none;
-      max-height: none;
+    .pose-lean .book-spine-title {
       font-size: 10px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      max-height: 90px;
     }
-    .pose-lie-pages .book-spine-author {
-      writing-mode: horizontal-tb;
-      transform: none;
-      max-height: none;
-      font-size: 8px;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .pose-lean .book-spine-author {
+      font-size: 7px;
+      max-height: 35px;
     }
 
     .empty-shelf {
@@ -413,6 +402,12 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       color: var(--gold); border-radius: 14px;
+      padding: 13px 14px; font-size: 14px; font-weight: 500;
+    }
+    .btn-danger {
+      background: rgba(166, 38, 59, 0.16);
+      border: 1px solid rgba(166, 38, 59, 0.45);
+      color: #ff9eb0; border-radius: 14px;
       padding: 13px 14px; font-size: 14px; font-weight: 500;
     }
     .btn-lookup-inline {
@@ -512,6 +507,12 @@
       color: var(--gold);
     }
 
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -606,11 +607,27 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="bookActionModal">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="actionModalTitle">Действия с книгой</h2>
+        <button type="button" class="close-btn" id="closeActionModal">✕</button>
+      </div>
+      <div id="actionModalContent">
+        <div class="action-buttons">
+          <button type="button" class="btn-primary" id="editBookBtn">Редактировать</button>
+          <button type="button" class="btn-danger" id="deleteBookBtn">Удалить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'nocturne_shelf_v3';
-    const SETTINGS_KEY = 'nocturne_settings_v3';
+    const STORAGE_KEY = 'nocturne_shelf_v4';
+    const SETTINGS_KEY = 'nocturne_settings_v4';
     
     const DEFAULT_STATE = {
       shelves: [
@@ -620,7 +637,7 @@
       books: [
         { id: 'b-1', title: 'Мастер и Маргарита', author: 'М. А. Булгаков', genre: 'Классика', pages: 480, status: 'finished', shelfId: 'shelf-1', color: '#22152b', coverUrl: '', notes: 'Рукописи не горят.', pose: 'stand' },
         { id: 'b-2', title: 'Дюна', author: 'Фрэнк Герберт', genre: 'Фантастика', pages: 704, status: 'reading', shelfId: 'shelf-2', color: '#4a121d', coverUrl: '', notes: '', pose: 'pages' },
-        { id: 'b-3', title: 'Имя розы', author: 'Умберто Эко', genre: 'Дарк-романтика', pages: 512, status: 'finished', shelfId: 'shelf-1', color: '#6b1d2f', coverUrl: '', notes: 'Аббатство, скриптории.', pose: 'lie-spine' }
+        { id: 'b-3', title: 'Имя розы', author: 'Умберто Эко', genre: 'Дарк-романтика', pages: 512, status: 'finished', shelfId: 'shelf-1', color: '#6b1d2f', coverUrl: '', notes: 'Аббатство, скриптории.', pose: 'lean' }
       ]
     };
 
@@ -641,6 +658,7 @@
     let activeTab = 'shelf';
     let longPressTimer = null;
     let isLongPress = false;
+    let currentBookId = null;
 
     function loadState() {
       try {
@@ -738,7 +756,9 @@
               el.style.height = randomHeight + 'px';
             }
             
-            el.style.transform = `rotate(${randomTilt}deg)`;
+            if (book.pose !== 'lean') {
+              el.style.transform = `rotate(${randomTilt}deg)`;
+            }
             
             const safeColor = escapeHtml(book.color || '#3b111a');
             const visualUrl = book.coverUrl && book.coverUrl.startsWith('http') ? book.coverUrl : '';
@@ -816,7 +836,7 @@
               <div class="settings-row-label">Сбросить библиотеку</div>
               <div class="settings-row-desc">Вернуть исходные книги и полки</div>
             </div>
-            <button type="button" class="btn-secondary" id="resetBtn" style="padding: 8px 14px; font-size: 12px; color: #ff9eb0; border-color: rgba(166, 38, 59, 0.45);">Сбросить</button>
+            <button type="button" class="btn-danger" id="resetBtn" style="padding: 8px 14px; font-size: 12px;">Сбросить</button>
           </div>
         </div>
       `;
@@ -933,11 +953,20 @@
       document.getElementById('bookFormModal').classList.add('open');
     }
 
+    function openBookActionModal(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+      
+      currentBookId = bookId;
+      document.getElementById('actionModalTitle').textContent = book.title;
+      document.getElementById('bookActionModal').classList.add('open');
+    }
+
     function cyclePose(bookId) {
       const book = state.books.find(b => b.id === bookId);
       if (!book) return;
       
-      const poses = ['stand', 'pages', 'lie-spine', 'lie-pages'];
+      const poses = ['stand', 'pages', 'lie-spine', 'lean'];
       const currentIdx = poses.indexOf(book.pose || 'stand');
       const nextIdx = (currentIdx + 1) % poses.length;
       book.pose = poses[nextIdx];
@@ -945,7 +974,7 @@
       saveState();
       renderBookcase();
       
-      const poseLabels = { stand: 'Корешком', pages: 'Обложкой', 'lie-spine': 'Лежит корешком', 'lie-pages': 'Лежит обложкой' };
+      const poseLabels = { stand: 'Корешком', pages: 'Обложкой', 'lie-spine': 'Лежит', lean: 'Опирается' };
       showToast(`Поза: ${poseLabels[book.pose]}`);
     }
 
@@ -972,6 +1001,28 @@
     document.getElementById('openAddBookBtn').addEventListener('click', () => openBookForm(null));
     document.getElementById('closeFormModal').addEventListener('click', () => {
       document.getElementById('bookFormModal').classList.remove('open');
+    });
+
+    document.getElementById('closeActionModal').addEventListener('click', () => {
+      document.getElementById('bookActionModal').classList.remove('open');
+    });
+
+    document.getElementById('editBookBtn').addEventListener('click', () => {
+      const book = state.books.find(b => b.id === currentBookId);
+      if (book) {
+        document.getElementById('bookActionModal').classList.remove('open');
+        openBookForm(book);
+      }
+    });
+
+    document.getElementById('deleteBookBtn').addEventListener('click', () => {
+      if (confirm('Удалить эту книгу?')) {
+        state.books = state.books.filter(b => b.id !== currentBookId);
+        saveState();
+        renderBookcase();
+        document.getElementById('bookActionModal').classList.remove('open');
+        showToast('Книга удалена');
+      }
     });
 
     document.getElementById('lookupByTitleBtn').addEventListener('click', async () => {
@@ -1057,19 +1108,7 @@
       const bookEl = e.target.closest('.shelf-book');
       if (!bookEl) return;
       
-      const bookId = bookEl.dataset.bookId;
-      const book = state.books.find(b => b.id === bookId);
-      if (!book) return;
-
-      const action = confirm(`📖 "${book.title}"\n\n[OK] - Редактировать\n[Отмена] - Удалить`);
-      if (action) {
-        openBookForm(book);
-      } else {
-        state.books = state.books.filter(b => b.id !== bookId);
-        saveState();
-        renderBookcase();
-        showToast('Книга удалена');
-      }
+      openBookActionModal(bookEl.dataset.bookId);
     });
 
     document.getElementById('bookcase').addEventListener('mouseleave', () => {
@@ -1100,19 +1139,7 @@
       const bookEl = e.target.closest('.shelf-book');
       if (!bookEl) return;
       
-      const bookId = bookEl.dataset.bookId;
-      const book = state.books.find(b => b.id === bookId);
-      if (!book) return;
-
-      const action = confirm(`📖 "${book.title}"\n\n[OK] - Редактировать\n[Отмена] - Удалить`);
-      if (action) {
-        openBookForm(book);
-      } else {
-        state.books = state.books.filter(b => b.id !== bookId);
-        saveState();
-        renderBookcase();
-        showToast('Книга удалена');
-      }
+      openBookActionModal(bookEl.dataset.bookId);
     });
 
     document.getElementById('bookcase').addEventListener('touchcancel', () => {
