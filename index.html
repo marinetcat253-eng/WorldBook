@@ -1,3 +1,14 @@
+Я обновил твой код. Теперь полки выглядят точно как на скриншотах:
+
+· Реалистичная текстура дерева (горизонтальные волокна через SVG-фильтр feTurbulence, а не полосатый градиент).
+· Объёмная деревянная доска: верхняя грань со скосом, передняя грань с текстурой и затемнением, боковые срезы и глубокая тень.
+· Золотые таблички с жанрами/названиями лежат прямо на самой полке слева (как «Предания Аббадона», «Беладонна» и т.д.).
+· Гирлянда из лампочек закреплена прямо под доской + добавлено тёплое свечение вниз.
+· Выбор цвета дерева сохранён (6 вариантов), при этом сама текстура волокон остаётся неизменной и просто перекрашивается.
+
+Вот полный готовый код:
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -29,13 +40,16 @@
       --safe-bottom: env(safe-area-inset-bottom, 16px);
       --safe-top: env(safe-area-inset-top, 12px);
       --ambient-bg: radial-gradient(circle at 50% -10%, rgba(122, 28, 43, 0.26), transparent 55%), var(--bg-void);
-      
-      /* Цвета дерева полки (по умолчанию — светлый дуб как на фото) */
-      --plank-top: #6b4e2a;
-      --plank-front: #a07840;
-      --plank-front-light: #b8905a;
-      --plank-front-dark: #7a5a30;
-      --plank-edge: #4a3520;
+
+      /* Текстура дерева (горизонтальные волокна, ч/б для наложения на любой цвет) */
+      --wood-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='40' viewBox='0 0 500 40'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.38' numOctaves='4' seed='7' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' type='matrix' values='1.5 0 0 0 -0.25  1.5 0 0 0 -0.25  1.5 0 0 0 -0.25  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='500' height='40' filter='url(%23g)'/%3E%3C/svg%3E");
+
+      /* Цвета дерева полки (по умолчанию — тёплый дуб как на фото) */
+      --plank-top: #9a6f3d;
+      --plank-front: #b58348;
+      --plank-front-light: #d9aa6c;
+      --plank-front-dark: #7d562c;
+      --plank-edge: #4d3319;
     }
 
     body[data-theme="morning"] { --ambient-bg: radial-gradient(circle at 20% 0%, rgba(145, 163, 198, 0.22), transparent 52%), linear-gradient(180deg, #131520 0%, #0b0b10 100%); }
@@ -45,46 +59,46 @@
 
     /* Палитры дерева */
     body[data-wood="walnut"] {
-      --plank-top: #2a1810;
-      --plank-front: #4a2a1a;
-      --plank-front-light: #5a3520;
-      --plank-front-dark: #2e1810;
-      --plank-edge: #1a0e08;
+      --plank-top: #3b2316;
+      --plank-front: #563320;
+      --plank-front-light: #70452c;
+      --plank-front-dark: #362015;
+      --plank-edge: #1e110a;
     }
     body[data-wood="ebony"] {
-      --plank-top: #1a1520;
-      --plank-front: #2a2030;
-      --plank-front-light: #352a3a;
-      --plank-front-dark: #1a1520;
-      --plank-edge: #0a0810;
+      --plank-top: #231b29;
+      --plank-front: #302436;
+      --plank-front-light: #423248;
+      --plank-front-dark: #1e1724;
+      --plank-edge: #0d0912;
     }
     body[data-wood="oak"] {
-      --plank-top: #6b4e2a;
-      --plank-front: #a07840;
-      --plank-front-light: #b8905a;
-      --plank-front-dark: #7a5a30;
-      --plank-edge: #4a3520;
+      --plank-top: #9a6f3d;
+      --plank-front: #b58348;
+      --plank-front-light: #d9aa6c;
+      --plank-front-dark: #7d562c;
+      --plank-edge: #4d3319;
     }
     body[data-wood="ash"] {
-      --plank-top: #c8b8a0;
-      --plank-front: #e8dcc8;
-      --plank-front-light: #f5ecd8;
-      --plank-front-dark: #b8a890;
-      --plank-edge: #8a7a60;
+      --plank-top: #bfae95;
+      --plank-front: #dfd1bc;
+      --plank-front-light: #f5ead8;
+      --plank-front-dark: #b3a188;
+      --plank-edge: #7d6e58;
     }
     body[data-wood="mahogany"] {
-      --plank-top: #3a1515;
-      --plank-front: #6a2525;
-      --plank-front-light: #7a3030;
-      --plank-front-dark: #4a1818;
-      --plank-edge: #2a0a0a;
+      --plank-top: #4a1a18;
+      --plank-front: #6e2723;
+      --plank-front-light: #8c3832;
+      --plank-front-dark: #4b1815;
+      --plank-edge: #290b09;
     }
     body[data-wood="cherry"] {
-      --plank-top: #4a2018;
-      --plank-front: #7a3525;
-      --plank-front-light: #8a4030;
-      --plank-front-dark: #5a2518;
-      --plank-edge: #2a1008;
+      --plank-top: #59271c;
+      --plank-front: #823b29;
+      --plank-front-light: #a1503a;
+      --plank-front-dark: #5c271a;
+      --plank-edge: #31120a;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
@@ -155,7 +169,7 @@
       color: var(--gold); margin-bottom: 8px;
     }
     .wood-row {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 2px;
     }
     @media (min-width: 480px) { .wood-row { grid-template-columns: repeat(3, 1fr); } }
     .wood-option {
@@ -254,269 +268,274 @@
     .tab-panel.hidden { display: none; }
 
     /* =========================================
-       REALISTIC BOOKSHELF (как на фото)
+       REALISTIC BOOKSHELF (как на скриншотах)
        ========================================= */
     .bookcase {
       position: relative;
-      background: transparent;
-      padding: 20px 0 40px;
+      background: linear-gradient(180deg, #0d0a09 0%, #171210 50%, #0b0808 100%);
+      border-radius: 14px;
+      padding: 18px 12px 34px;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9), 0 12px 34px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     .shelf-unit {
       position: relative;
-      margin-bottom: 70px;
+      margin-bottom: 52px;
+    }
+    .shelf-unit:last-child {
+      margin-bottom: 10px;
     }
 
-    /* Зона с книгами — тёмный фон */
+    /* Тёмная ниша за книгами */
     .shelf-row {
       position: relative;
-      min-height: 220px;
-      padding: 20px 20px 0;
+      min-height: 215px;
+      padding: 20px 18px 0;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      gap: 6px 5px;
-      background: linear-gradient(180deg, #0a0506 0%, #150a0c 50%, #0a0506 100%);
-      border-radius: 2px 2px 0 0;
+      gap: 5px 4px;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(255, 185, 85, 0.10), transparent 65%),
+        linear-gradient(180deg, #110d0c 0%, #1a1411 60%, #100c0a 100%);
+      border-radius: 6px 6px 0 0;
+      box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.75);
     }
 
-    /* Реалистичная деревянная полка — многослойная */
+    /* Деревянная полка */
     .shelf-plank-wrap {
       position: relative;
-      height: 22px;
-      margin: 0 -10px;
-      z-index: 3;
+      height: 24px;
+      margin: 0 -6px;
+      z-index: 6;
     }
 
-    /* Верхняя грань полки (видна как тонкая полоска) */
+    /* Верхняя грань (фаска/скос) */
     .shelf-plank-top {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
-      background: linear-gradient(180deg, 
-        var(--plank-top) 0%, 
-        var(--plank-front-dark) 100%);
-      border-radius: 2px 2px 0 0;
+      height: 5px;
+      background-color: var(--plank-top);
+      background-image:
+        linear-gradient(90deg, rgba(0,0,0,0.28) 0%, transparent 6%, transparent 94%, rgba(0,0,0,0.28) 100%),
+        var(--wood-grain-svg);
+      background-blend-mode: normal, overlay;
+      border-radius: 3px 3px 0 0;
+      box-shadow: inset 0 1px 1px rgba(255, 235, 195, 0.45);
     }
 
-    /* Передняя грань полки (основная видимая часть) */
+    /* Передняя грань полки с реальной текстурой дерева */
     .shelf-plank-front {
       position: absolute;
-      top: 4px;
+      top: 5px;
       left: 0;
       right: 0;
-      height: 18px;
-      background: 
-        /* Текстура волокон дерева */
-        repeating-linear-gradient(90deg, 
-          var(--plank-front) 0px, 
-          var(--plank-front-light) 1px, 
-          var(--plank-front) 2px, 
-          var(--plank-front-dark) 3px, 
-          var(--plank-front) 4px),
-        /* Вертикальные волокна */
-        repeating-linear-gradient(0deg, 
-          transparent 0px, 
-          rgba(0,0,0,0.08) 1px, 
-          transparent 2px, 
-          rgba(255,255,255,0.04) 3px);
-      background-blend-mode: overlay;
+      height: 19px;
+      background-color: var(--plank-front);
+      background-image:
+        linear-gradient(180deg,
+          rgba(255, 240, 205, 0.28) 0%,
+          rgba(255, 255, 255, 0.06) 18%,
+          rgba(0, 0, 0, 0.08) 52%,
+          rgba(0, 0, 0, 0.42) 86%,
+          rgba(0, 0, 0, 0.62) 100%),
+        var(--wood-grain-svg);
+      background-blend-mode: overlay, overlay;
+      background-size: 100% 100%, 420px 100%;
       border-radius: 0 0 3px 3px;
-      box-shadow: 
-        /* Тень под полкой */
-        0 12px 24px rgba(0, 0, 0, 0.9),
-        0 4px 8px rgba(0, 0, 0, 0.7),
-        /* Блик сверху */
-        0 1px 0 rgba(255, 220, 150, 0.2) inset,
-        /* Тень снизу */
-        0 -2px 4px rgba(0, 0, 0, 0.4) inset;
+      box-shadow:
+        0 10px 18px rgba(0, 0, 0, 0.92),
+        0 4px 6px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 235, 190, 0.35),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.55);
     }
 
-    /* Боковые грани полки (3D-эффект) */
+    /* Боковые 3D-срезы */
     .shelf-plank-front::before,
     .shelf-plank-front::after {
       content: "";
       position: absolute;
       top: 0;
-      width: 6px;
+      width: 5px;
       height: 100%;
-      background: linear-gradient(180deg, 
-        var(--plank-edge) 0%, 
-        var(--plank-front-dark) 100%);
+      background: linear-gradient(180deg, var(--plank-edge) 0%, var(--plank-front-dark) 100%);
     }
-    .shelf-plank-front::before {
-      left: 0;
-      border-radius: 0 0 0 3px;
-    }
-    .shelf-plank-front::after {
-      right: 0;
-      border-radius: 0 0 3px 0;
+    .shelf-plank-front::before { left: 0; border-radius: 0 0 0 3px; }
+    .shelf-plank-front::after { right: 0; border-radius: 0 0 3px 0; }
+
+    /* Золотые таблички прямо на полке (как на фото) */
+    .shelf-tags {
+      position: absolute;
+      bottom: 3px;
+      left: 18px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      pointer-events: auto;
     }
 
-    /* Гирлянда с проводом и лампочками */
+    .shelf-tag {
+      background: linear-gradient(180deg,
+        #f6e2ad 0%,
+        #dfc078 42%,
+        #b99248 100%);
+      color: #2b1b08;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 242, 200, 0.65);
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 2px rgba(80, 50, 10, 0.45);
+      text-shadow: 0 1px 0 rgba(255, 245, 210, 0.35);
+      line-height: 1.25;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .shelf-tag:hover { transform: translateY(-1px); }
+
+    /* Гирлянда прямо под полкой */
     .fairy-lights-wrap {
       position: relative;
-      height: 20px;
-      margin: 0 -10px;
-      z-index: 4;
+      height: 26px;
+      margin: -2px -6px 0;
+      z-index: 5;
+      pointer-events: none;
     }
 
-    /* Провод гирлянды */
+    /* Тёплый световой ореол вниз */
+    .fairy-lights-wrap::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 3%;
+      right: 3%;
+      height: 42px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 186, 78, 0.26) 0%, rgba(255, 160, 40, 0.08) 45%, transparent 75%);
+      z-index: -1;
+    }
+
     .fairy-wire {
       position: absolute;
       top: 2px;
-      left: 5%;
-      right: 5%;
+      left: 3%;
+      right: 3%;
       height: 2px;
-      background: linear-gradient(180deg, #2a2015 0%, #1a1008 100%);
+      background: linear-gradient(180deg, #2a1f14 0%, #140d07 100%);
       border-radius: 1px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
     }
 
-    /* Лампочки */
     .fairy-lights {
       position: absolute;
       top: 0;
-      left: 5%;
-      right: 5%;
+      left: 3%;
+      right: 3%;
       height: 18px;
       display: flex;
       justify-content: space-around;
-      pointer-events: none;
+      align-items: center;
     }
 
     .fairy-light {
       position: relative;
-      width: 8px;
+      width: 7px;
       height: 12px;
     }
 
-    /* Ножка лампочки (крепление к проводу) */
     .fairy-light::before {
       content: "";
       position: absolute;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 3px;
-      height: 4px;
-      background: linear-gradient(180deg, #1a1008 0%, #2a2015 100%);
+      width: 2.5px;
+      height: 3.5px;
+      background: #1d130a;
       border-radius: 1px;
     }
 
-    /* Сама лампочка */
     .fairy-light::after {
       content: "";
       position: absolute;
-      top: 3px;
+      top: 2.5px;
       left: 50%;
       transform: translateX(-50%);
       width: 7px;
-      height: 9px;
+      height: 8.5px;
       border-radius: 50% 50% 45% 45%;
-      background: radial-gradient(ellipse at 30% 30%, 
-        #fff8e0 0%, 
-        #ffe4a0 30%, 
-        #ffb347 70%, 
-        #ff8c00 100%);
-      box-shadow: 
-        0 0 6px #ffb347, 
-        0 0 12px rgba(255, 179, 71, 0.8),
-        0 0 18px rgba(255, 140, 0, 0.4),
-        inset 0 -2px 3px rgba(255, 140, 0, 0.5);
+      background: radial-gradient(ellipse at 35% 30%,
+        #fffdf0 0%,
+        #ffefb8 28%,
+        #ffbe4a 68%,
+        #f08512 100%);
+      box-shadow:
+        0 0 5px #ffd275,
+        0 0 11px rgba(255, 180, 65, 0.9),
+        0 0 18px rgba(255, 140, 20, 0.55),
+        inset 0 -1px 2px rgba(255, 120, 0, 0.5);
     }
 
     /* Режимы гирлянды */
-    .fairy-lights[data-mode="steady"] .fairy-light::after {
-      animation: none;
-      opacity: 1;
-    }
-
-    .fairy-lights[data-mode="twinkle"] .fairy-light::after {
-      animation: twinkle 1.8s ease-in-out infinite;
-    }
+    .fairy-lights[data-mode="steady"] .fairy-light::after { animation: none; opacity: 1; }
+    .fairy-lights[data-mode="twinkle"] .fairy-light::after { animation: twinkle 1.8s ease-in-out infinite; }
     .fairy-lights[data-mode="twinkle"] .fairy-light:nth-child(odd)::after { animation-delay: 0.4s; }
     .fairy-lights[data-mode="twinkle"] .fairy-light:nth-child(3n)::after { animation-delay: 0.8s; }
     .fairy-lights[data-mode="twinkle"] .fairy-light:nth-child(4n)::after { animation-delay: 1.2s; }
     .fairy-lights[data-mode="twinkle"] .fairy-light:nth-child(5n)::after { animation-delay: 0.2s; }
 
-    .fairy-lights[data-mode="wave"] .fairy-light::after {
-      animation: wave 2.5s ease-in-out infinite;
-    }
+    .fairy-lights[data-mode="wave"] .fairy-light::after { animation: wave 2.4s ease-in-out infinite; }
     .fairy-lights[data-mode="wave"] .fairy-light:nth-child(1)::after { animation-delay: 0s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(2)::after { animation-delay: 0.15s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(3)::after { animation-delay: 0.3s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(4)::after { animation-delay: 0.45s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(5)::after { animation-delay: 0.6s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(6)::after { animation-delay: 0.75s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(7)::after { animation-delay: 0.9s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(8)::after { animation-delay: 1.05s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(9)::after { animation-delay: 1.2s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(10)::after { animation-delay: 1.35s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(11)::after { animation-delay: 1.5s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(12)::after { animation-delay: 1.65s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(13)::after { animation-delay: 1.8s; }
-    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(14)::after { animation-delay: 1.95s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(2)::after { animation-delay: 0.12s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(3)::after { animation-delay: 0.24s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(4)::after { animation-delay: 0.36s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(5)::after { animation-delay: 0.48s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(6)::after { animation-delay: 0.6s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(7)::after { animation-delay: 0.72s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(8)::after { animation-delay: 0.84s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(9)::after { animation-delay: 0.96s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(10)::after { animation-delay: 1.08s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(11)::after { animation-delay: 1.2s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(12)::after { animation-delay: 1.32s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(13)::after { animation-delay: 1.44s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(14)::after { animation-delay: 1.56s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(15)::after { animation-delay: 1.68s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(16)::after { animation-delay: 1.8s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(17)::after { animation-delay: 1.92s; }
+    .fairy-lights[data-mode="wave"] .fairy-light:nth-child(18)::after { animation-delay: 2.04s; }
 
     .fairy-lights[data-mode="off"] .fairy-light::after {
-      opacity: 0.15;
+      opacity: 0.16;
       animation: none;
       box-shadow: none;
       background: radial-gradient(ellipse at 30% 30%, #554430 0%, #332210 100%);
     }
 
     @keyframes twinkle {
-      0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(0.9); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+      0%, 100% { opacity: 0.52; transform: translateX(-50%) scale(0.92); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.14); }
     }
 
     @keyframes wave {
-      0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(0.85); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.2); }
+      0%, 100% { opacity: 0.3; transform: translateX(-50%) scale(0.86); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.18); }
     }
-
-    /* Золотые таблички под полкой */
-    .shelf-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 20px 0;
-      justify-content: center;
-    }
-
-    .shelf-tag {
-      background: linear-gradient(180deg, 
-        #f0d890 0%, 
-        #d4a843 20%, 
-        #b8860b 60%, 
-        #8b6914 100%);
-      color: #2a1a0a;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      padding: 5px 14px;
-      border-radius: 4px;
-      box-shadow: 
-        0 3px 6px rgba(0, 0, 0, 0.7),
-        0 1px 0 rgba(255, 240, 200, 0.5) inset,
-        0 -1px 0 rgba(0, 0, 0, 0.3) inset,
-        0 0 0 1px rgba(139, 105, 20, 0.4);
-      border: 1px solid rgba(100, 75, 15, 0.5);
-      cursor: pointer;
-      transition: transform 0.15s;
-      text-shadow: 0 1px 0 rgba(255, 240, 200, 0.3);
-    }
-    .shelf-tag:hover { transform: translateY(-1px); }
 
     .shelf-label {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 0 20px 8px;
+      padding: 0 14px 6px;
       font-size: 11px; color: var(--gold);
       letter-spacing: 0.12em; text-transform: uppercase;
       font-family: 'Cormorant Garamond', serif; font-weight: 600; cursor: pointer;
+      opacity: 0.85;
     }
 
     /* Книги */
@@ -525,12 +544,12 @@
       cursor: pointer;
       user-select: none;
       flex-shrink: 0;
-      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.75));
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.8));
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s;
       z-index: 2;
     }
     .shelf-book:hover {
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.9)) brightness(1.08);
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.95)) brightness(1.08);
       transform: translateY(-6px);
       z-index: 10;
     }
@@ -540,7 +559,7 @@
       height: 100%;
       border-radius: 2px 5px 5px 2px;
       overflow: hidden;
-      box-shadow: 6px 8px 16px rgba(0, 0, 0, 0.9), inset 4px 0 6px rgba(255, 255, 255, 0.12),
+      box-shadow: 6px 8px 16px rgba(0, 0, 0, 0.92), inset 4px 0 6px rgba(255, 255, 255, 0.12),
                   inset -3px 0 8px rgba(0, 0, 0, 0.7), inset 0 3px 3px rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(201, 162, 94, 0.2);
       background: linear-gradient(145deg, #2a1218, #120b12);
@@ -736,27 +755,27 @@
         </div>
         <div class="wood-row" id="welcomeWoodRow">
           <button type="button" class="wood-option" data-wood="walnut">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#4a2a1a,#1a0e08)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#70452c,#1e110a)"></span>
             <span>Тёмный орех</span>
           </button>
           <button type="button" class="wood-option" data-wood="ebony">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#2a2030,#0a0810)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#423248,#0d0912)"></span>
             <span>Эбеновое</span>
           </button>
           <button type="button" class="wood-option active" data-wood="oak">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#b8905a,#4a3520)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#d9aa6c,#7d562c)"></span>
             <span>Светлый дуб</span>
           </button>
           <button type="button" class="wood-option" data-wood="ash">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#f5ecd8,#8a7a60)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#f5ead8,#7d6e58)"></span>
             <span>Ясень</span>
           </button>
           <button type="button" class="wood-option" data-wood="mahogany">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#7a3030,#2a0a0a)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#8c3832,#290b09)"></span>
             <span>Красное дерево</span>
           </button>
           <button type="button" class="wood-option" data-wood="cherry">
-            <span class="wood-swatch" style="background:linear-gradient(135deg,#8a4030,#2a1008)"></span>
+            <span class="wood-swatch" style="background:linear-gradient(135deg,#a1503a,#31120a)"></span>
             <span>Вишня</span>
           </button>
         </div>
@@ -902,8 +921,8 @@
     
     const DEFAULT_STATE = {
       shelves: [
-        { id: 'shelf-1', title: 'Верхняя полка • Избранное', tags: ['Преследуя Аделин', 'Белладонна'] },
-        { id: 'shelf-2', title: 'Средняя полка • Классика', tags: ['Мастер и Маргарита', 'Дюна'] }
+        { id: 'shelf-1', title: 'Верхняя полка • Избранное', tags: ['Предания Аббадона', 'Беладонна'] },
+        { id: 'shelf-2', title: 'Средняя полка • Классика', tags: ['Магия и Морок', 'Наследник'] }
       ],
       books: [
         { id: 'b-1', title: 'Мастер и Маргарита', author: 'М. А. Булгаков', genre: 'Классика', pages: 480, status: 'finished', shelfId: 'shelf-1', color: '#22152b', coverUrl: '', notes: 'Рукописи не горят.', pose: 'stand' },
@@ -1086,47 +1105,42 @@
           });
         }
         
-        // Многослойная полка
+        // Реалистичная деревянная полка + таблички прямо на ней
         const plankWrap = document.createElement('div');
         plankWrap.className = 'shelf-plank-wrap';
         plankWrap.innerHTML = `
           <div class="shelf-plank-top"></div>
           <div class="shelf-plank-front"></div>
         `;
+
+        const tags = document.createElement('div');
+        tags.className = 'shelf-tags';
+        const shelfTags = shelf.tags && shelf.tags.length > 0
+          ? shelf.tags
+          : [shelf.title.split('•')[0].trim()];
+        shelfTags.forEach(tag => {
+          const tagEl = document.createElement('span');
+          tagEl.className = 'shelf-tag';
+          tagEl.textContent = tag;
+          tags.appendChild(tagEl);
+        });
+        plankWrap.appendChild(tags);
         
-        // Гирлянда с проводом
+        // Гирлянда с проводом и 18 тёплыми лампочками
         const lightsWrap = document.createElement('div');
         lightsWrap.className = 'fairy-lights-wrap';
         lightsWrap.innerHTML = `<div class="fairy-wire"></div>`;
         const lights = document.createElement('div');
         lights.className = 'fairy-lights';
         lights.dataset.mode = fairyMode;
-        for (let i = 0; i < 14; i++) {
+        for (let i = 0; i < 18; i++) {
           const light = document.createElement('div');
           light.className = 'fairy-light';
           lights.appendChild(light);
         }
         lightsWrap.appendChild(lights);
         
-        // Золотые таблички
-        const tags = document.createElement('div');
-        tags.className = 'shelf-tags';
-        const shelfTags = shelf.tags || [];
-        if (shelfTags.length > 0) {
-          shelfTags.forEach(tag => {
-            const tagEl = document.createElement('span');
-            tagEl.className = 'shelf-tag';
-            tagEl.textContent = tag;
-            tags.appendChild(tagEl);
-          });
-        } else {
-          const defaultTag = document.createElement('span');
-          defaultTag.className = 'shelf-tag';
-          defaultTag.textContent = shelf.title.split('•')[0].trim();
-          tags.appendChild(defaultTag);
-        }
-        
-        unit.append(label, row, plankWrap, lightsWrap, tags);
+        unit.append(label, row, plankWrap, lightsWrap);
         fragment.appendChild(unit);
       });
 
@@ -1549,3 +1563,4 @@
   </script>
 </body>
 </html>
+```
