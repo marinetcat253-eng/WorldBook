@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
 <style>
 :root{
   --bg-void:#0b0908; --bg-velvet:#120e10; --bg-card:#181315; --bg-elevated:#211a1d;
@@ -72,7 +75,6 @@ input,select,textarea{font-family:inherit;}
 .icon-btn.active{border-color:var(--crimson-bright);background:rgba(122,28,43,0.25);color:#ffd6de;}
 .main-content{padding:8px 12px calc(104px + var(--safe-bottom));max-width:900px;margin:0 auto;}
 .tab-panel.hidden{display:none;}
-/* БИБЛИОТЕКА */
 .library-container{padding:16px 0;}
 .library-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
 .library-title{font-size:22px;font-weight:600;color:var(--text-main);}
@@ -82,15 +84,15 @@ input,select,textarea{font-family:inherit;}
 .library-search input:focus{border-color:var(--gold);}
 .library-search::before{content:"🔍";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.7;}
 .library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;}
-.library-book{cursor:pointer;transition:transform .2s ease;}
+.library-book{cursor:grab;transition:transform .2s ease;position:relative;}
 .library-book:hover{transform:translateY(-4px);}
+.library-book.dragging{opacity:0.5;transform:scale(0.95);}
 .library-book-cover{width:100%;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#241a20,#140d12);border:1px solid var(--border-subtle);box-shadow:0 6px 14px rgba(0,0,0,.6);}
 .library-book-cover img{width:100%;height:100%;object-fit:cover;display:block;}
 .no-cover{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--text-dim);}
 .library-book-title{margin-top:7px;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--text-main);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .library-book-author{font-size:11px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .library-empty{grid-column:1/-1;text-align:center;color:var(--text-dim);font-style:italic;padding:40px 16px;border:1px dashed rgba(201,162,94,0.18);border-radius:var(--radius-md);}
-/* КАРТОЧКА КНИГИ */
 .book-detail-modal{position:fixed;inset:0;z-index:70;background:rgba(4,3,6,0.9);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px;}
 .book-detail-modal.open{display:flex;}
 .book-detail-content{background:var(--bg-velvet);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);max-width:560px;width:100%;max-height:92dvh;overflow-y:auto;padding:22px;position:relative;}
@@ -105,7 +107,6 @@ input,select,textarea{font-family:inherit;}
 .book-detail-meta strong{color:var(--text-main);font-weight:600;}
 .book-detail-genre{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:rgba(201,162,94,0.14);border:1px solid rgba(201,162,94,0.3);color:var(--gold);font-size:11px;}
 .book-detail-rating{margin-top:8px;color:var(--gold);font-size:13px;letter-spacing:.05em;}
-/* ШКАФ */
 .bookcase{position:relative;background:linear-gradient(180deg,#15100d 0%,#1a1410 45%,#120d0a 100%);border-radius:12px;padding:18px 10px 30px;box-shadow:inset 0 0 60px rgba(0,0,0,0.85),0 14px 36px rgba(0,0,0,0.65);border:1px solid rgba(255,255,255,0.04);}
 .shelf-unit{position:relative;margin-bottom:52px;}
 .shelf-unit:last-child{margin-bottom:6px;}
@@ -375,7 +376,8 @@ input,select,textarea{font-family:inherit;}
       </div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <button type="button" class="btn-secondary" id="detailDeleteBtn" style="flex:1;min-width:140px;color:#ff9eb0;border-color:rgba(166,38,59,0.45);">Удалить из библиотеки</button>
+      <button type="button" class="btn-secondary" id="addToShelfBtn" style="flex:1;min-width:140px;">📚 На полку</button>
+      <button type="button" class="btn-danger" id="detailDeleteBtn" style="flex:1;min-width:140px;">Удалить</button>
     </div>
   </div>
 </div>
@@ -383,9 +385,9 @@ input,select,textarea{font-family:inherit;}
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY='nocturne_shelf_v17';
-const SETTINGS_KEY='nocturne_settings_v17';
-const LIBRARY_KEY='nocturne_library_v2';
+const STORAGE_KEY='nocturne_shelf_v18';
+const SETTINGS_KEY='nocturne_settings_v18';
+const LIBRARY_KEY='nocturne_library_v3';
 const DEFAULT_STATE={
   shelves:[
     {id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},
@@ -427,22 +429,20 @@ function standSize(id){const s=seedOf(id);return{width:28+(s%14),height:142+((s*
 function coverSize(id){const s=seedOf(id);const h=118+(s%22);return{width:Math.round(h*0.68)+(s%6-3),height:h};}
 function pileSize(id){const s=seedOf(id);return{width:128+(s%24),height:26+(s%8)};}
 
-/* ===== CSV-парсер (кавычки, "" внутри, переносы строк) ===== */
+/* ===== CSV-парсер ===== */
 function parseCSV(text){
   text=text.replace(/^\uFEFF/,'');
   const rows=[];let row=[];let field='';let inQuotes=false;
   for(let i=0;i<text.length;i++){
     const c=text[i];
     if(inQuotes){
-      if(c==='"'){
-        if(text[i+1]==='"'){field+='"';i++;}
-        else inQuotes=false;
-      } else field+=c;
+      if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else inQuotes=false;}
+      else field+=c;
     } else {
       if(c==='"') inQuotes=true;
       else if(c===','){row.push(field);field='';}
       else if(c==='\n'){row.push(field);rows.push(row);row=[];field='';}
-      else if(c==='\r'){/* пропускаем */}
+      else if(c==='\r'){}
       else field+=c;
     }
   }
@@ -450,13 +450,11 @@ function parseCSV(text){
   return rows.filter(r=>r.length>1||r[0]!=='');
 }
 
-/* ===== маппинг строки Bookmory в нашу книгу ===== */
 function findCol(headers,names){
   for(const n of names){
     const idx=headers.findIndex(h=>h.trim().toLowerCase()===n.toLowerCase());
     if(idx!==-1)return idx;
   }
-  // частичное совпадение
   for(const n of names){
     const idx=headers.findIndex(h=>h.toLowerCase().includes(n.toLowerCase()));
     if(idx!==-1)return idx;
@@ -500,7 +498,6 @@ function mergeBooks(newBooks){
     const k=dedupeKey(nb);
     if(map.has(k)){
       const old=map.get(k);
-      // дополняем пустые поля
       ['author','publisher','year','pages','genre','rating','readTime'].forEach(f=>{if(!old[f]&&nb[f])old[f]=nb[f];});
       if(!old.coverUrl&&nb.coverUrl)old.coverUrl=nb.coverUrl;
       updated++;
@@ -512,41 +509,8 @@ function mergeBooks(newBooks){
   });
   return {added,updated};
 }
-function handleLibraryFile(file){
-  const r=new FileReader();
-  r.onload=ev=>{
-    try{
-      const text=String(ev.target.result);
-      let newBooks=[];
-      const isJson=file.name.toLowerCase().endsWith('.json')||/^\s*[\[{]/.test(text);
-      if(isJson){
-        const data=JSON.parse(text);
-        const arr=Array.isArray(data)?data:(data.library||data.books||[]);
-        newBooks=arr.map(b=>({
-          id:b.id||('lib-'+(b.isbn||b.title||Math.random().toString(36).slice(2))),
-          title:b.title||'Без названия',author:b.author||'',publisher:b.publisher||'',year:b.year||'',
-          pages:b.pages||'',isbn:b.isbn||'',genre:b.genre||'',rating:b.rating||'',readTime:b.readTime||'',coverUrl:b.coverUrl||''
-        }));
-      }else{
-        const rows=parseCSV(text);
-        if(rows.length<2)throw new Error('empty');
-        const headers=rows[0];
-        newBooks=rows.slice(1).map(row=>mapRowToBook(row,headers)).filter(b=>b.title&&b.title!=='Без названия');
-      }
-      if(!newBooks.length){showToast('Файл пуст или не распознан');return;}
-      const res=mergeBooks(newBooks);
-      saveLibrary();
-      renderLibrary();
-      showToast('Библиотека: +'+res.added+' новых, '+res.updated+' дополнено');
-    }catch(e){
-      showToast('Не удалось прочитать файл');
-      console.error(e);
-    }
-  };
-  r.readAsText(file,'utf-8');
-}
 
-/* ===== обложки по ISBN через Google Books ===== */
+/* ===== Обложки через Google Books ===== */
 async function fetchCoverByIsbn(isbn){
   try{
     const res=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(isbn)+'&maxResults=1');
@@ -580,7 +544,43 @@ async function loadCovers(){
   showToast('Готово: '+found+' обложек из '+targets.length);
 }
 
-/* ===== рендер библиотеки ===== */
+/* ===== Обработка файла ===== */
+function handleLibraryFile(file){
+  const r=new FileReader();
+  r.onload=async ev=>{
+    try{
+      const text=String(ev.target.result);
+      let newBooks=[];
+      const isJson=file.name.toLowerCase().endsWith('.json')||/^\s*[\[{]/.test(text);
+      if(isJson){
+        const data=JSON.parse(text);
+        const arr=Array.isArray(data)?data:(data.library||data.books||[]);
+        newBooks=arr.map(b=>({
+          id:b.id||('lib-'+(b.isbn||b.title||Math.random().toString(36).slice(2))),
+          title:b.title||'Без названия',author:b.author||'',publisher:b.publisher||'',year:b.year||'',
+          pages:b.pages||'',isbn:b.isbn||'',genre:b.genre||'',rating:b.rating||'',readTime:b.readTime||'',coverUrl:b.coverUrl||''
+        }));
+      }else{
+        const rows=parseCSV(text);
+        if(rows.length<2)throw new Error('empty');
+        const headers=rows[0];
+        newBooks=rows.slice(1).map(row=>mapRowToBook(row,headers)).filter(b=>b.title&&b.title!=='Без названия');
+      }
+      if(!newBooks.length){showToast('Файл пуст или не распознан');return;}
+      const res=mergeBooks(newBooks);
+      saveLibrary();
+      renderLibrary();
+      showToast('Библиотека: +'+res.added+' новых, '+res.updated+' дополнено. Подтягиваю обложки...');
+      await loadCovers();
+    }catch(e){
+      showToast('Не удалось прочитать файл');
+      console.error(e);
+    }
+  };
+  r.readAsText(file,'utf-8');
+}
+
+/* ===== Рендер библиотеки ===== */
 function renderLibrary(){
   const grid=document.getElementById('libraryGrid');
   const q=librarySearchQuery.toLowerCase().trim();
@@ -592,14 +592,22 @@ function renderLibrary(){
   }
   grid.innerHTML=list.map(b=>{
     const cover=b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="no-cover" style="display:none">📖</div>`:'<div class="no-cover">📖</div>';
-    return `<div class="library-book" data-id="${escapeHtml(b.id)}">
+    return `<div class="library-book" draggable="true" data-id="${escapeHtml(b.id)}">
       <div class="library-book-cover">${cover}</div>
       <div class="library-book-title">${escapeHtml(b.title)}</div>
       <div class="library-book-author">${escapeHtml(b.author||'—')}</div>
     </div>`;
   }).join('');
-  grid.querySelectorAll('.library-book').forEach(el=>el.addEventListener('click',()=>openBookDetail(el.dataset.id)));
+  grid.querySelectorAll('.library-book').forEach(el=>{
+    el.addEventListener('click',()=>openBookDetail(el.dataset.id));
+    el.addEventListener('dragstart',e=>{
+      e.dataTransfer.setData('text/plain',el.dataset.id);
+      el.classList.add('dragging');
+    });
+    el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+  });
 }
+
 function openBookDetail(id){
   const b=library.find(x=>x.id===id);if(!b)return;
   currentBookId=id;
@@ -622,7 +630,7 @@ function openBookDetail(id){
   document.getElementById('bookDetailModal').classList.add('open');
 }
 
-/* ===== настройки ===== */
+/* ===== Настройки ===== */
 function renderSettings(){
   const c=document.getElementById('settingsContainer');
   const woodHtml=Object.keys(WOOD_PALETTES).map(k=>'<button type="button" class="wood-option-s '+(settings.wood===k?'active':'')+'" data-wood="'+k+'">'+WOOD_PALETTES[k]+'</button>').join('');
@@ -635,9 +643,10 @@ function renderSettings(){
   '<div class="settings-section"><h3>Режим мигания</h3><div class="theme-options">'+modeHtml+'</div></div>'+
   '<div class="settings-section"><h3>Атмосфера времени суток</h3><div class="theme-options">'+themeHtml+'</div></div>'+
   '<div class="settings-section"><h3>Библиотека</h3>'+
-    '<div class="settings-row"><div><div class="settings-row-label">Импорт из CSV / JSON</div><div class="settings-row-desc">Экспорт Bookmory (CSV) или наш JSON. Дубли склеиваются по ISBN.</div></div><button type="button" class="btn-secondary" id="importLibBtn" style="padding:8px 14px;font-size:12px;">Импорт</button></div>'+
-    '<div class="settings-row"><div><div class="settings-row-label">Подтянуть обложки по ISBN</div><div class="settings-row-desc">Загрузка через Google Books, по одной книге.</div></div><button type="button" class="btn-secondary" id="coversBtn" style="padding:8px 14px;font-size:12px;">Обложки</button></div>'+
-    '<div class="settings-row"><div><div class="settings-row-label">Экспорт библиотеки</div><div class="settings-row-desc">Сохранить каталог в JSON.</div></div><button type="button" class="btn-secondary" id="exportLibBtn" style="padding:8px 14px;font-size:12px;">Экспорт</button></div>'+
+    '<div class="settings-row"><div><div class="settings-row-label">Импорт из CSV / JSON</div><div class="settings-row-desc">Экспорт Bookmory (CSV) или наш JSON. Дубли склеиваются по ISBN. Обложки подтягиваются автоматически.</div></div><button type="button" class="btn-secondary" id="importLibBtn" style="padding:8px 14px;font-size:12px;">Импорт</button></div>'+
+    '<div class="settings-row"><div><div class="settings-row-label">Подтянуть обложки по ISBN</div><div class="settings-row-desc">Загрузка через Google Books.</div></div><button type="button" class="btn-secondary" id="coversBtn" style="padding:8px 14px;font-size:12px;">Обложки</button></div>'+
+    '<div class="settings-row"><div><div class="settings-row-label">Экспорт библиотеки в JSON</div><div class="settings-row-desc">Сохранить каталог в JSON.</div></div><button type="button" class="btn-secondary" id="exportLibBtn" style="padding:8px 14px;font-size:12px;">JSON</button></div>'+
+    '<div class="settings-row"><div><div class="settings-row-label">Экспорт библиотеки в Word</div><div class="settings-row-desc">Сохранить каталог в .docx.</div></div><button type="button" class="btn-secondary" id="exportWordBtn" style="padding:8px 14px;font-size:12px;">Word</button></div>'+
     '<div class="settings-row"><div><div class="settings-row-label">Очистить библиотеку</div><div class="settings-row-desc">Удалить все книги каталога (полки не трогает).</div></div><button type="button" class="btn-danger" id="clearLibBtn" style="padding:8px 14px;font-size:12px;">Очистить</button></div>'+
   '</div>'+
   '<div class="settings-section"><h3>Данные полок</h3>'+
@@ -660,6 +669,7 @@ function renderSettings(){
     const bl=new Blob([JSON.stringify({library:library},null,2)],{type:'application/json'});
     const u=URL.createObjectURL(bl);const a=document.createElement('a');a.href=u;a.download='nocturne-library-'+Date.now()+'.json';a.click();URL.revokeObjectURL(u);showToast('Библиотека экспортирована');
   });
+  document.getElementById('exportWordBtn').addEventListener('click',exportToWord);
   document.getElementById('clearLibBtn').addEventListener('click',()=>{
     if(confirm('Удалить ВСЕ книги из библиотеки? Полки не пострадают.')){library=[];saveLibrary();renderLibrary();showToast('Библиотека очищена');}
   });
@@ -672,7 +682,32 @@ function renderSettings(){
   });
 }
 
-/* ===== полки ===== */
+/* ===== Экспорт в Word ===== */
+async function exportToWord(){
+  if(!library.length){showToast('Библиотека пуста');return;}
+  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,HeadingLevel} = docx;
+  const headerRow = new TableRow({
+    children: ['Название','Автор','Издательство','Год','Страниц','ISBN','Жанр','Оценка'].map(h=>
+      new TableCell({children:[new Paragraph({children:[new TextRun({text:h,bold:true})]})],width:{size:100/8,type:WidthType.PERCENTAGE}})
+    )
+  });
+  const rows = [headerRow];
+  library.forEach(b=>{
+    rows.push(new TableRow({
+      children:[b.title,b.author||'',b.publisher||'',b.year||'',String(b.pages||''),b.isbn||'',b.genre||'',b.rating||''].map(t=>
+        new TableCell({children:[new Paragraph({children:[new TextRun({text:t})]})]})
+      )
+    }));
+  });
+  const doc = new Document({
+    sections:[{children:[new Paragraph({text:'Моя библиотека',heading:HeadingLevel.HEADING_1}),new Table({rows})]}]
+  });
+  const blob = await Packer.toBlob(doc);
+  saveAs(blob,'nocturne-library-'+Date.now()+'.docx');
+  showToast('Экспортировано в Word');
+}
+
+/* ===== Полки ===== */
 function applyWoodStyle(){
   document.body.dataset.wood=settings.wood||'oak';
   document.querySelectorAll('#welcomeWoodRow .wood-option').forEach(b=>b.classList.toggle('active',b.dataset.wood===settings.wood));
@@ -836,7 +871,7 @@ function openBookActionModal(id){
   document.getElementById('bookActionModal').classList.add('open');
 }
 
-/* ===== события ===== */
+/* ===== События ===== */
 document.getElementById('enterShelfBtn').addEventListener('click',()=>{
   if(!settings.woodChosen){settings.woodChosen=true;saveSettings();applyWoodStyle();}
   document.getElementById('welcomeScreen').classList.add('hidden');
@@ -861,6 +896,20 @@ document.getElementById('openAddBookBtn').addEventListener('click',()=>openBookF
 document.getElementById('closeFormModal').addEventListener('click',()=>document.getElementById('bookFormModal').classList.remove('open'));
 document.getElementById('closeActionModal').addEventListener('click',()=>document.getElementById('bookActionModal').classList.remove('open'));
 document.getElementById('closeBookDetail').addEventListener('click',()=>document.getElementById('bookDetailModal').classList.remove('open'));
+document.getElementById('addToShelfBtn').addEventListener('click',()=>{
+  const b=library.find(x=>x.id===currentBookId);if(!b)return;
+  const shelfId=state.shelves[0].id;
+  const shelfBook={
+    id:'shelf-'+b.id,
+    title:b.title,author:b.author,genre:b.genre,pages:b.pages,status:'want',
+    shelfId:shelfId,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),
+    coverUrl:b.coverUrl,notes:b.isbn||'',pose:'stand',x:null,y:0
+  };
+  state.books.push(shelfBook);
+  saveState();renderBookcase();
+  document.getElementById('bookDetailModal').classList.remove('open');
+  showToast('Книга добавлена на полку');
+});
 document.getElementById('detailDeleteBtn').addEventListener('click',()=>{
   if(confirm('Удалить эту книгу из библиотеки?')){
     library=library.filter(b=>b.id!==currentBookId);saveLibrary();renderLibrary();
@@ -893,7 +942,26 @@ document.getElementById('addShelfBtn').addEventListener('click',()=>{
 });
 document.getElementById('librarySearch').addEventListener('input',e=>{librarySearchQuery=e.target.value;renderLibrary();});
 
+/* Drag & Drop из библиотеки на полки */
 const bc=document.getElementById('bookcase');
+bc.addEventListener('dragover',e=>{e.preventDefault();});
+bc.addEventListener('drop',e=>{
+  e.preventDefault();
+  const bookId=e.dataTransfer.getData('text/plain');
+  const b=library.find(x=>x.id===bookId);
+  if(!b)return;
+  const shelfId=state.shelves[0].id;
+  const shelfBook={
+    id:'shelf-'+b.id,
+    title:b.title,author:b.author,genre:b.genre,pages:b.pages,status:'want',
+    shelfId:shelfId,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),
+    coverUrl:b.coverUrl,notes:b.isbn||'',pose:'stand',x:null,y:0
+  };
+  state.books.push(shelfBook);
+  saveState();renderBookcase();
+  showToast('Книга добавлена на полку');
+});
+
 bc.addEventListener('click',e=>{
   const mb=e.target.closest('.reorder-mini-btn');
   if(mb){e.stopPropagation();moveBook(mb.dataset.id,mb.dataset.move);return;}
