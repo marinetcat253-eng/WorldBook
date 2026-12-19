@@ -87,11 +87,10 @@ input,select,textarea{font-family:inherit;}
 .shelf-unit{position:relative;margin-bottom:52px;}
 .shelf-unit:last-child{margin-bottom:6px;}
 .shelf-label{display:flex;justify-content:space-between;align-items:center;padding:0 14px 6px;font-size:10px;color:rgba(201,162,94,0.6);letter-spacing:0.14em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;cursor:pointer;}
-
-/* ниша: книги рисуются ПОВЕРХ площадки (z7), низ ниши растворяется в дереве */
+/* ниша поверх площадки; -7px сажает книги чуть глубже к стене */
 .shelf-row{
   position:relative;z-index:7;
-  min-height:200px;padding:20px 22px 0;margin-bottom:-11px;
+  min-height:200px;padding:20px 22px 0;margin-bottom:-7px;
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;
   background:
     linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 7%, rgba(0,0,0,0) 93%, rgba(0,0,0,0.55) 100%),
@@ -100,7 +99,7 @@ input,select,textarea{font-family:inherit;}
   box-shadow:inset 0 16px 26px rgba(0,0,0,0.75);
 }
 
-/* ---------- ДОСКА: площадка 16px + торец 18px ---------- */
+/* ---------- ДОСКА ---------- */
 .shelf-plank-wrap{position:relative;height:34px;margin:0 6px;z-index:6;}
 .shelf-plank-top{
   position:absolute;top:0;left:0;right:0;height:16px;
@@ -135,14 +134,14 @@ input,select,textarea{font-family:inherit;}
 .shelf-plank-front::before{left:0;background:linear-gradient(90deg, rgba(0,0,0,0.4), rgba(0,0,0,0));border-radius:0 0 0 4px;}
 .shelf-plank-front::after{right:0;background:linear-gradient(270deg, rgba(0,0,0,0.4), rgba(0,0,0,0));border-radius:0 0 4px 0;}
 
-/* контактная тень книги: сидит на линии контакта с деревом */
+/* контактная тень на линии касания дерева */
 .contact-shadow{
-  position:absolute;top:7px;height:8px;border-radius:50%;
+  position:absolute;top:3px;height:8px;border-radius:50%;
   background:radial-gradient(ellipse at 50% 100%, rgba(10,6,3,0.55) 0%, rgba(10,6,3,0.28) 45%, transparent 75%);
   filter:blur(1.5px);pointer-events:none;
 }
 
-/* таблички: маленькие, пергамент, по центру передней грани */
+/* таблички */
 .shelf-tags{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:none;}
 .shelf-tag{
   font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;
@@ -193,30 +192,33 @@ input,select,textarea{font-family:inherit;}
 @keyframes twinkle{0%,100%{opacity:0.55;transform:translateX(-50%) scale(0.92);}50%{opacity:1;transform:translateX(-50%) scale(1.1);}}
 @keyframes wave{0%,100%{opacity:0.32;transform:translateX(-50%) scale(0.88);}50%{opacity:1;transform:translateX(-50%) scale(1.14);}}
 
-/* ---------- КНИГИ ---------- */
+/* ---------- КНИГИ И ПОЗЫ ---------- */
 .shelf-book{position:relative;cursor:pointer;user-select:none;flex-shrink:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.85));transition:transform .22s cubic-bezier(0.22,1,0.36,1),filter .2s;z-index:2;}
-.shelf-book:hover{filter:drop-shadow(0 10px 16px rgba(0,0,0,0.95)) brightness(1.07);transform:translateY(-5px);z-index:10;}
+.shelf-book:hover{filter:drop-shadow(0 10px 16px rgba(0,0,0,0.95)) brightness(1.07);z-index:10;}
 .book-visual{width:100%;height:100%;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:5px 6px 14px rgba(0,0,0,0.9),inset 3px 0 5px rgba(255,255,255,0.1),inset -3px 0 7px rgba(0,0,0,0.72),inset 0 2px 2px rgba(255,255,255,0.05),inset 0 -5px 7px rgba(0,0,0,0.45);border:1px solid rgba(201,162,94,0.16);background:linear-gradient(145deg,#2a1218,#120b12);display:flex;flex-direction:column;justify-content:space-between;}
 .book-visual img{width:100%;height:100%;object-fit:cover;display:block;}
 .book-spine-fallback{width:100%;height:100%;padding:9px 5px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:linear-gradient(90deg,rgba(0,0,0,0.68) 0%,rgba(255,255,255,0.06) 18%,rgba(255,255,255,0.02) 50%,rgba(0,0,0,0.58) 100%),var(--book-accent,#3b111a);}
 .book-spine-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:12px;line-height:1.1;color:#f6ede8;writing-mode:vertical-rl;transform:rotate(180deg);max-height:112px;overflow:hidden;text-shadow:0 0 2px rgba(201,162,94,0.25),0 1px 3px rgba(0,0,0,0.9);}
 .book-spine-gold{width:72%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 5px rgba(201,162,94,0.45);margin:4px 0;}
 .book-spine-author{font-size:9px;color:rgba(243,236,232,0.68);writing-mode:vertical-rl;transform:rotate(180deg);max-height:46px;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,0.8);}
+/* обложкой вперёд */
 .pose-pages .book-spine-title,.pose-pages .book-spine-author{writing-mode:horizontal-tb;transform:none;max-height:none;max-width:100%;}
 .pose-pages .book-spine-title{font-size:11px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;}
 .pose-pages .book-spine-author{font-size:8px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+/* корешком горизонтально (лежит) */
 .pose-lie-spine{align-self:flex-end;}
 .pose-lie-spine .book-visual{width:136px;height:34px;border-radius:3px;}
 .pose-lie-spine .book-spine-fallback{flex-direction:row;padding:4px 10px;}
 .pose-lie-spine .book-spine-title,.pose-lie-spine .book-spine-author{writing-mode:horizontal-tb;transform:none;max-height:none;max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pose-lie-spine .book-spine-gold{width:1px;height:60%;margin:0 6px;}
-.pose-lean{transform:rotate(10deg);transform-origin:bottom left;z-index:3;}
-.pose-lean .book-visual{width:32px;height:148px;}
+/* наклон 20°: опора на нижний угол, как у реальной прислонённой книги */
+.pose-lean-left{transform:rotate(-20deg);transform-origin:bottom left;z-index:3;}
+.pose-lean-right{transform:rotate(20deg);transform-origin:bottom right;z-index:3;}
 .empty-shelf{width:100%;padding:34px 16px;text-align:center;color:var(--text-dim);font-size:13px;font-style:italic;border:1px dashed rgba(201,162,94,0.18);border-radius:var(--radius-md);background:rgba(0,0,0,0.22);}
 .reorder-controls{position:absolute;top:-10px;left:50%;transform:translateX(-50%);display:flex;gap:3px;z-index:20;}
 .reorder-mini-btn{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);background:rgba(18,14,20,0.95);color:var(--gold);font-size:12px;display:grid;place-items:center;}
 
-/* ---------- МОДАЛКИ / НАСТРОЙКИ ---------- */
+/* ---------- МОДАЛКИ ---------- */
 .modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,3,6,0.84);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;}
 .modal-backdrop.open{display:flex;}
 .modal-sheet{width:100%;max-width:640px;max-height:92dvh;background:var(--bg-velvet);border-top:1px solid rgba(201,162,94,0.35);border-radius:24px 24px 0 0;padding:12px 18px calc(var(--safe-bottom)+22px);overflow-y:auto;animation:slideUp .28s cubic-bezier(0.22,1,0.36,1);}
@@ -236,6 +238,12 @@ input,select,textarea{font-family:inherit;}
 .btn-secondary{background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--gold);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:500;}
 .btn-danger{background:rgba(166,38,59,0.16);border:1px solid rgba(166,38,59,0.45);color:#ff9eb0;border-radius:14px;padding:13px 14px;font-size:14px;font-weight:500;}
 .btn-lookup-inline{margin-top:7px;background:rgba(201,162,94,0.12);border:1px solid rgba(201,162,94,0.35);color:var(--gold);border-radius:8px;padding:7px 11px;font-size:12px;font-weight:500;}
+.action-buttons{display:flex;gap:10px;margin-top:16px;}
+/* варианты расположения внутри меню */
+.pose-options{display:none;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.pose-options.open{display:flex;}
+.pose-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-muted);font-size:12px;cursor:pointer;}
+.pose-chip.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
 .bottom-dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(var(--safe-bottom)+10px);background:linear-gradient(180deg,rgba(11,9,8,0) 0%,rgba(11,9,8,0.99) 100%);display:flex;gap:10px;align-items:center;}
 .toast{position:fixed;left:50%;bottom:calc(76px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);background:var(--bg-elevated);border:1px solid var(--gold);color:var(--text-main);padding:8px 14px;border-radius:999px;font-size:12px;z-index:90;opacity:0;pointer-events:none;transition:all .22s ease;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
@@ -251,7 +259,6 @@ input,select,textarea{font-family:inherit;}
 .theme-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
 .theme-option{padding:8px 14px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-muted);font-size:12px;cursor:pointer;}
 .theme-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
-.action-buttons{display:flex;gap:10px;margin-top:16px;}
 .hidden{display:none !important;}
 </style>
 </head>
@@ -345,7 +352,18 @@ input,select,textarea{font-family:inherit;}
     <div class="sheet-handle"></div>
     <div class="sheet-header"><h2 class="sheet-title" id="actionModalTitle">Действия с книгой</h2><button type="button" class="close-btn" id="closeActionModal">✕</button></div>
     <div id="actionModalContent">
-      <div class="action-buttons"><button type="button" class="btn-primary" id="editBookBtn">Редактировать</button><button type="button" class="btn-danger" id="deleteBookBtn">Удалить</button></div>
+      <div class="action-buttons">
+        <button type="button" class="btn-primary" id="editBookBtn">Редактировать</button>
+        <button type="button" class="btn-danger" id="deleteBookBtn">Удалить</button>
+      </div>
+      <button type="button" class="btn-secondary" id="poseToggleBtn" style="width:100%;margin-top:10px;">📐 Расположение</button>
+      <div class="pose-options" id="poseOptions">
+        <button type="button" class="pose-chip" data-pose="stand">Корешком вертикально</button>
+        <button type="button" class="pose-chip" data-pose="pages">Обложкой вперёд</button>
+        <button type="button" class="pose-chip" data-pose="lie-spine">Корешком горизонтально</button>
+        <button type="button" class="pose-chip" data-pose="lean-left">Наклон 20° влево</button>
+        <button type="button" class="pose-chip" data-pose="lean-right">Наклон 20° вправо</button>
+      </div>
     </div>
   </div>
 </div>
@@ -363,11 +381,13 @@ const DEFAULT_STATE={
   books:[
     {id:'b-1',title:'Мастер и Маргарита',author:'М. А. Булгаков',genre:'Классика',pages:480,status:'finished',shelfId:'shelf-1',color:'#22152b',coverUrl:'',notes:'Рукописи не горят.',pose:'stand'},
     {id:'b-2',title:'Дюна',author:'Фрэнк Герберт',genre:'Фантастика',pages:704,status:'reading',shelfId:'shelf-2',color:'#4a121d',coverUrl:'',notes:'',pose:'stand'},
-    {id:'b-3',title:'Имя розы',author:'Умберто Эко',genre:'Дарк-романтика',pages:512,status:'finished',shelfId:'shelf-1',color:'#6b1d2f',coverUrl:'',notes:'Аббатство, скриптории.',pose:'lean'}
+    {id:'b-3',title:'Имя розы',author:'Умберто Эко',genre:'Дарк-романтика',pages:512,status:'finished',shelfId:'shelf-1',color:'#6b1d2f',coverUrl:'',notes:'Аббатство, скриптории.',pose:'lean-left'}
   ]
 };
 const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',woodChosen:false};
 const WOOD_PALETTES={oak:'Тёплый дуб',walnut:'Тёмный орех',ebony:'Эбеновое дерево',ash:'Ясень',mahogany:'Красное дерево',cherry:'Вишня'};
+const POSES=['stand','pages','lie-spine','lean-left','lean-right'];
+const POSE_LABELS={stand:'Корешком вертикально',pages:'Обложкой вперёд','lie-spine':'Корешком горизонтально','lean-left':'Наклон 20° влево','lean-right':'Наклон 20° вправо'};
 
 let state=loadState();
 let settings=loadSettings();
@@ -384,6 +404,7 @@ function saveSettings(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(setting
 function escapeHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2400);}
 function detectTimePeriod(){const h=new Date().getHours();if(h>=5&&h<12)return'morning';if(h>=12&&h<17)return'day';if(h>=17&&h<23)return'evening';return'night';}
+function normalizePose(p){if(p==='lean')return 'lean-left';return POSES.indexOf(p)!==-1?p:'stand';}
 
 function applyWoodStyle(){
   document.body.dataset.wood=settings.wood||'oak';
@@ -429,9 +450,10 @@ function renderBookcase(){
     const row=document.createElement('div');row.className='shelf-row';row.dataset.shelfId=shelf.id;
     if(books.length===0){row.innerHTML='<div class="empty-shelf">Полка ждёт свои первые истории...</div>';}
     else{books.forEach((book,idx)=>{
-      const el=document.createElement('div');el.className='shelf-book pose-'+(book.pose||'stand');el.dataset.bookId=book.id;
+      const pose=normalizePose(book.pose);
+      const el=document.createElement('div');el.className='shelf-book pose-'+pose;el.dataset.bookId=book.id;
       const sz=stableSize(book.id,idx);
-      if(book.pose==='stand'||book.pose==='pages'||!book.pose){el.style.width=sz.width+'px';el.style.height=sz.height+'px';}
+      if(pose!=='lie-spine'){el.style.width=sz.width+'px';el.style.height=sz.height+'px';}
       const sc=escapeHtml(book.color||'#2a1c22');
       const url=book.coverUrl&&book.coverUrl.indexOf('http')===0?book.coverUrl:'';
       const inner=url?'<img src="'+escapeHtml(url)+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';"><div class="book-spine-fallback" style="display:none;--book-accent:'+sc+'"><span class="book-spine-title">'+escapeHtml(book.title)+'</span><span class="book-spine-gold"></span><span class="book-spine-author">'+escapeHtml(book.author||'')+'</span></div>':'<div class="book-spine-fallback" style="--book-accent:'+sc+'"><span class="book-spine-title">'+escapeHtml(book.title)+'</span><span class="book-spine-gold"></span><span class="book-spine-author">'+escapeHtml(book.author||'')+'</span></div>';
@@ -457,6 +479,9 @@ function renderBookcase(){
 
 function moveBook(id,dir){const idx=state.books.findIndex(b=>b.id===id);if(idx===-1)return;const book=state.books[idx];const same=state.books.map((b,i)=>b.shelfId===book.shelfId?i:-1).filter(i=>i!==-1);const pos=same.indexOf(idx);const tp=dir==='left'?pos-1:pos+1;if(tp<0||tp>=same.length)return;const ti=same[tp];const[m]=state.books.splice(idx,1);state.books.splice(ti,0,m);saveState();renderBookcase();showToast('Книга перемещена');}
 
+function setBookPose(id,pose){const b=state.books.find(x=>x.id===id);if(!b)return;b.pose=pose;saveState();renderBookcase();showToast('Поза: '+POSE_LABELS[pose]);}
+function cyclePose(id){const b=state.books.find(x=>x.id===id);if(!b)return;const cur=POSES.indexOf(normalizePose(b.pose));setBookPose(id,POSES[(cur+1)%POSES.length]);}
+
 function renderSettings(){
   const c=document.getElementById('settingsContainer');
   const woodHtml=Object.keys(WOOD_PALETTES).map(k=>'<button type="button" class="wood-option-s '+(settings.wood===k?'active':'')+'" data-wood="'+k+'">'+WOOD_PALETTES[k]+'</button>').join('');
@@ -474,10 +499,25 @@ function renderSettings(){
 async function searchGoogleBooks(q){try{const url='https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=3&langRestrict=ru';const res=await fetch(url);const data=await res.json();return data.items?data.items.map(it=>{const i=it.volumeInfo;return{title:i.title||'Без названия',author:i.authors?i.authors.join(', '):'',pages:i.pageCount||'',genre:i.categories?i.categories[0]:'',coverUrl:i.imageLinks?(i.imageLinks.thumbnail||i.imageLinks.smallThumbnail):''};}):[];}catch(e){console.error(e);return[];}}
 function populateShelfSelect(sel){const s=document.getElementById('shelfSelect');s.innerHTML=state.shelves.map(x=>'<option value="'+x.id+'" '+(x.id===sel?'selected':'')+'>'+escapeHtml(x.title)+'</option>').join('');}
 function openBookForm(book){document.getElementById('formModalTitle').textContent=book?'Редактировать книгу':'Новая книга';document.getElementById('bookIdInput').value=book?book.id:'';document.getElementById('titleInput').value=book?book.title:'';document.getElementById('authorInput').value=book?book.author:'';document.getElementById('genreInput').value=book?book.genre:'';document.getElementById('pagesInput').value=book?book.pages:'';document.getElementById('statusInput').value=book?book.status:'reading';document.getElementById('coverUrlInput').value=book?book.coverUrl:'';document.getElementById('notesInput').value=book?book.notes:'';populateShelfSelect(book?book.shelfId:state.shelves[0].id);document.getElementById('bookFormModal').classList.add('open');}
-function openBookActionModal(id){const b=state.books.find(x=>x.id===id);if(!b)return;currentBookId=id;document.getElementById('actionModalTitle').textContent=b.title;document.getElementById('bookActionModal').classList.add('open');}
-function cyclePose(id){const b=state.books.find(x=>x.id===id);if(!b)return;const poses=['stand','pages','lie-spine','lean'];const ci=poses.indexOf(b.pose||'stand');b.pose=poses[(ci+1)%poses.length];saveState();renderBookcase();const lbl={stand:'Корешком',pages:'Обложкой','lie-spine':'Лежит',lean:'Опирается'};showToast('Поза: '+lbl[b.pose]);}
 
-function pressStart(e){const bookEl=e.target.closest('.shelf-book');if(!bookEl||reorderMode)return;suppressClick=false;clearTimeout(longPressTimer);longPressTimer=setTimeout(()=>{suppressClick=true;cyclePose(bookEl.dataset.bookId);if(navigator.vibrate)navigator.vibrate(45);},520);}
+function openBookActionModal(id){
+  const b=state.books.find(x=>x.id===id);if(!b)return;
+  currentBookId=id;
+  document.getElementById('actionModalTitle').textContent=b.title;
+  const cur=normalizePose(b.pose);
+  document.querySelectorAll('#poseOptions .pose-chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.pose===cur));
+  document.getElementById('poseOptions').classList.remove('open');
+  document.getElementById('bookActionModal').classList.add('open');
+}
+
+/* удержание → меню; короткое нажатие → смена позы */
+function pressStart(e){
+  const bookEl=e.target.closest('.shelf-book');
+  if(!bookEl||reorderMode)return;
+  suppressClick=false;
+  clearTimeout(longPressTimer);
+  longPressTimer=setTimeout(()=>{suppressClick=true;openBookActionModal(bookEl.dataset.bookId);if(navigator.vibrate)navigator.vibrate(45);},520);
+}
 function pressEnd(){clearTimeout(longPressTimer);}
 
 document.getElementById('enterShelfBtn').addEventListener('click',()=>{
@@ -493,12 +533,26 @@ document.getElementById('closeFormModal').addEventListener('click',()=>document.
 document.getElementById('closeActionModal').addEventListener('click',()=>document.getElementById('bookActionModal').classList.remove('open'));
 document.getElementById('editBookBtn').addEventListener('click',()=>{const b=state.books.find(x=>x.id===currentBookId);if(b){document.getElementById('bookActionModal').classList.remove('open');openBookForm(b);}});
 document.getElementById('deleteBookBtn').addEventListener('click',()=>{if(confirm('Удалить эту книгу?')){state.books=state.books.filter(b=>b.id!==currentBookId);saveState();renderBookcase();document.getElementById('bookActionModal').classList.remove('open');showToast('Книга удалена');}});
+document.getElementById('poseToggleBtn').addEventListener('click',()=>{document.getElementById('poseOptions').classList.toggle('open');});
+document.getElementById('poseOptions').addEventListener('click',e=>{
+  const chip=e.target.closest('.pose-chip');if(!chip)return;
+  setBookPose(currentBookId,chip.dataset.pose);
+  document.getElementById('bookActionModal').classList.remove('open');
+});
 document.getElementById('lookupByTitleBtn').addEventListener('click',async()=>{const t=document.getElementById('titleInput').value.trim();if(!t)return showToast('Введите название');showToast('Ищу в Google Books...');const r=await searchGoogleBooks(t);if(r.length){const b=r[0];document.getElementById('titleInput').value=b.title;document.getElementById('authorInput').value=b.author;document.getElementById('genreInput').value=b.genre;document.getElementById('pagesInput').value=b.pages;document.getElementById('coverUrlInput').value=b.coverUrl;showToast('Данные подставлены!');}else showToast('Ничего не найдено');});
-document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('bookIdInput').value;const payload={id:id||'b-'+Date.now(),title:document.getElementById('titleInput').value.trim(),author:document.getElementById('authorInput').value.trim(),genre:document.getElementById('genreInput').value.trim(),pages:document.getElementById('pagesInput').value,status:document.getElementById('statusInput').value,shelfId:document.getElementById('shelfSelect').value,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),coverUrl:document.getElementById('coverUrlInput').value.trim(),notes:document.getElementById('notesInput').value.trim(),pose:'stand'};if(id){const idx=state.books.findIndex(b=>b.id===id);if(idx!==-1){payload.pose=state.books[idx].pose;state.books[idx]=payload;}}else state.books.push(payload);saveState();renderBookcase();document.getElementById('bookFormModal').classList.remove('open');showToast(id?'Книга обновлена':'Книга добавлена');});
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('bookIdInput').value;const payload={id:id||'b-'+Date.now(),title:document.getElementById('titleInput').value.trim(),author:document.getElementById('authorInput').value.trim(),genre:document.getElementById('genreInput').value.trim(),pages:document.getElementById('pagesInput').value,status:document.getElementById('statusInput').value,shelfId:document.getElementById('shelfSelect').value,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),coverUrl:document.getElementById('coverUrlInput').value.trim(),notes:document.getElementById('notesInput').value.trim(),pose:'stand'};if(id){const idx=state.books.findIndex(b=>b.id===id);if(idx!==-1){payload.pose=normalizePose(state.books[idx].pose);state.books[idx]=payload;}}else state.books.push(payload);saveState();renderBookcase();document.getElementById('bookFormModal').classList.remove('open');showToast(id?'Книга обновлена':'Книга добавлена');});
 document.getElementById('addShelfBtn').addEventListener('click',()=>{const n=prompt('✦ Назовите новую полку:');if(!n||!n.trim())return;state.shelves.push({id:'shelf-'+Date.now(),title:n.trim(),tags:[n.trim().split('•')[0].trim()]});saveState();renderBookcase();showToast('Полка добавлена');});
 
 const bc=document.getElementById('bookcase');
-bc.addEventListener('click',e=>{const mb=e.target.closest('.reorder-mini-btn');if(mb){e.stopPropagation();moveBook(mb.dataset.id,mb.dataset.move);return;}if(reorderMode)return;if(suppressClick){suppressClick=false;return;}const be=e.target.closest('.shelf-book');if(!be)return;openBookActionModal(be.dataset.bookId);});
+bc.addEventListener('click',e=>{
+  const mb=e.target.closest('.reorder-mini-btn');
+  if(mb){e.stopPropagation();moveBook(mb.dataset.id,mb.dataset.move);return;}
+  if(reorderMode)return;
+  if(suppressClick){suppressClick=false;return;}
+  const be=e.target.closest('.shelf-book');
+  if(!be)return;
+  cyclePose(be.dataset.bookId); /* короткое нажатие — следующая поза */
+});
 bc.addEventListener('mousedown',pressStart);
 bc.addEventListener('mouseup',pressEnd);
 bc.addEventListener('mouseleave',pressEnd);
