@@ -7,31 +7,32 @@
 <title>Nocturne Shelf</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root{
   --bg-void:#0b0908; --bg-velvet:#120e10; --bg-card:#181315; --bg-elevated:#211a1d;
   --crimson:#7a1c2b; --crimson-bright:#a6263b; --crimson-glow:rgba(166,38,59,0.28);
-  --gold:#c9a25e; --gold-bright:#e8c878;
+  --gold:#c9a25e;
   --text-main:#f3ece8; --text-muted:#b3a4a8; --text-dim:#79696f;
   --border-subtle:rgba(201,162,94,0.16);
   --radius-lg:18px; --radius-md:12px;
   --safe-bottom:env(safe-area-inset-bottom,16px); --safe-top:env(safe-area-inset-top,12px);
   --ambient-bg:radial-gradient(circle at 50% -10%, rgba(122,28,43,0.22), transparent 55%), var(--bg-void);
-  --plank-top:#c9a060; --plank-front:#7d5a32; --plank-front-light:#8a6538; --plank-front-dark:#6d4e2a; --plank-edge:#4a3520;
+  /* дерево по умолчанию — тёплый дуб */
+  --plank-top:#d2a86e; --plank-front-light:#b98a52; --plank-front:#a0703c; --plank-dark:#6f4a24;
 }
 body[data-theme="morning"]{--ambient-bg:radial-gradient(circle at 20% 0%, rgba(145,163,198,0.18), transparent 52%), linear-gradient(180deg,#13151e 0%,#0b0b10 100%);}
 body[data-theme="day"]{--ambient-bg:radial-gradient(circle at 50% -5%, rgba(207,163,91,0.16), transparent 52%), linear-gradient(180deg,#181011 0%,#0d0809 100%);}
 body[data-theme="evening"]{--ambient-bg:radial-gradient(circle at 50% 8%, rgba(186,37,61,0.28), transparent 54%), linear-gradient(180deg,#14090d 0%,#090507 100%);}
 body[data-theme="night"]{--ambient-bg:radial-gradient(circle at 75% 10%, rgba(98,68,148,0.16), transparent 48%), linear-gradient(180deg,#0c0911 0%,#060508 100%);}
 
-body[data-wood="oak"]{--plank-top:#c9a060;--plank-front:#7d5a32;--plank-front-light:#8a6538;--plank-front-dark:#6d4e2a;--plank-edge:#4a3520;}
-body[data-wood="walnut"]{--plank-top:#6a4e36;--plank-front:#4f3825;--plank-front-light:#634830;--plank-front-dark:#352417;--plank-edge:#22170e;}
-body[data-wood="ebony"]{--plank-top:#383134;--plank-front:#282225;--plank-front-light:#362f32;--plank-front-dark:#1b1619;--plank-edge:#100d0f;}
-body[data-wood="ash"]{--plank-top:#b7aa94;--plank-front:#988b76;--plank-front-light:#b0a38d;--plank-front-dark:#746856;--plank-edge:#53493b;}
-body[data-wood="mahogany"]{--plank-top:#6f3b33;--plank-front:#522923;--plank-front-light:#67362f;--plank-front-dark:#371a16;--plank-edge:#24100d;}
-body[data-wood="cherry"]{--plank-top:#84513e;--plank-front:#633b2b;--plank-front-light:#7a4a37;--plank-front-dark:#44261b;--plank-edge:#2d1810;}
+body[data-wood="oak"]{--plank-top:#d2a86e;--plank-front-light:#b98a52;--plank-front:#a0703c;--plank-dark:#6f4a24;}
+body[data-wood="walnut"]{--plank-top:#8a6440;--plank-front-light:#6f4c2e;--plank-front:#5a3b22;--plank-dark:#38220f;}
+body[data-wood="ebony"]{--plank-top:#4a4348;--plank-front-light:#373136;--plank-front:#2a2529;--plank-dark:#171316;}
+body[data-wood="ash"]{--plank-top:#d8cdb4;--plank-front-light:#c2b598;--plank-front:#a99a7c;--plank-dark:#7d6f52;}
+body[data-wood="mahogany"]{--plank-top:#96543f;--plank-front-light:#7c4030;--plank-front:#653226;--plank-dark:#40190f;}
+body[data-wood="cherry"]{--plank-top:#a86844;--plank-front-light:#8d5233;--plank-front:#74402a;--plank-dark:#4b2413;}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
 html,body{background:var(--ambient-bg);color:var(--text-main);font-family:'Inter',-apple-system,sans-serif;min-height:100dvh;overflow-x:hidden;transition:background .5s ease;}
@@ -39,6 +40,7 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
 input,select,textarea{font-family:inherit;}
 
+/* ---------- WELCOME ---------- */
 .welcome-screen{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--safe-top)+20px) 20px calc(var(--safe-bottom)+22px);background:var(--ambient-bg);overflow-y:auto;transition:opacity .35s ease,transform .35s ease,visibility .35s;}
 .welcome-screen.hidden{opacity:0;transform:scale(1.02);visibility:hidden;pointer-events:none;}
 .welcome-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2;}
@@ -51,7 +53,7 @@ input,select,textarea{font-family:inherit;}
 .welcome-subtitle{margin:0 auto 14px;font-size:13px;line-height:1.5;color:var(--text-muted);max-width:410px;}
 .cabinet-picker-card{text-align:left;background:rgba(20,14,22,0.82);border:1px solid rgba(201,162,94,0.22);border-radius:var(--radius-lg);padding:14px;margin-bottom:16px;backdrop-filter:blur(10px);}
 .picker-section-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
-.wood-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:2px;}
+.wood-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
 @media(min-width:480px){.wood-row{grid-template-columns:repeat(3,1fr);}}
 .wood-option{background:rgba(29,21,33,0.85);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:9px 8px;color:var(--text-main);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:11px;transition:all .18s ease;}
 .wood-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);box-shadow:0 0 0 1px rgba(201,162,94,0.24);}
@@ -60,7 +62,6 @@ input,select,textarea{font-family:inherit;}
 .w-stat{background:rgba(25,19,28,0.72);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:9px 8px;backdrop-filter:blur(8px);}
 .w-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);line-height:1.1;}
 .w-stat span{font-size:11px;color:var(--text-muted);}
-.welcome-actions{display:flex;flex-direction:column;gap:10px;}
 .btn-enter{width:100%;padding:14px 18px;border-radius:15px;border:1px solid rgba(201,162,94,0.55);background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;font-size:15px;font-weight:600;letter-spacing:0.03em;box-shadow:0 12px 30px var(--crimson-glow);transition:transform .16s;}
 .btn-enter:active{transform:scale(0.98);}
 .welcome-bottom{position:relative;z-index:2;max-width:540px;width:100%;margin:8px auto 0;}
@@ -69,6 +70,7 @@ input,select,textarea{font-family:inherit;}
 .theme-pill{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.09);background:rgba(20,15,24,0.72);color:var(--text-muted);font-size:11px;cursor:pointer;transition:all .18s;}
 .theme-pill.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
 
+/* ---------- APP ---------- */
 .app-header{position:sticky;top:0;z-index:30;padding:calc(var(--safe-top)+10px) 16px 12px;background:linear-gradient(180deg,rgba(11,9,8,0.95) 0%,rgba(11,9,8,0) 100%);backdrop-filter:blur(10px);}
 .header-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
 .brand-title{font-size:23px;font-weight:600;color:var(--text-main);}
@@ -78,165 +80,89 @@ input,select,textarea{font-family:inherit;}
 .view-tab.active{background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;box-shadow:0 4px 12px var(--crimson-glow);}
 .icon-btn{background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--text-main);border-radius:var(--radius-md);height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;}
 .icon-btn.active{border-color:var(--crimson-bright);background:rgba(122,28,43,0.25);color:#ffd6de;}
-.main-content{padding:8px 12px calc(104px + var(--safe-bottom));max-width:620px;margin:0 auto;}
+.main-content{padding:8px 12px calc(104px + var(--safe-bottom));max-width:640px;margin:0 auto;}
 .tab-panel.hidden{display:none;}
 
-/* ===== КНИЖНЫЙ ШКАФ ===== */
-.bookcase{
-  position:relative;
-  background:linear-gradient(90deg,rgba(0,0,0,0.55) 0%,transparent 8%,transparent 92%,rgba(0,0,0,0.55) 100%),linear-gradient(180deg,#14100e 0%,#1b1512 45%,#130f0d 100%);
-  border-radius:12px;
-  padding:16px 0 28px;
-  box-shadow:inset 0 0 50px rgba(0,0,0,0.85),0 14px 36px rgba(0,0,0,0.65);
-  border:1px solid rgba(255,255,255,0.04);
-}
+/* ---------- ШКАФ ---------- */
+.bookcase{position:relative;background:linear-gradient(180deg,#15100d 0%,#1a1410 45%,#120d0a 100%);border-radius:12px;padding:18px 10px 30px;box-shadow:inset 0 0 60px rgba(0,0,0,0.85),0 14px 36px rgba(0,0,0,0.65);border:1px solid rgba(255,255,255,0.04);}
+.shelf-unit{position:relative;margin-bottom:52px;}
+.shelf-unit:last-child{margin-bottom:6px;}
+.shelf-label{display:flex;justify-content:space-between;align-items:center;padding:0 14px 6px;font-size:10px;color:rgba(201,162,94,0.6);letter-spacing:0.14em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;cursor:pointer;}
 
-.shelf-unit{
-  position:relative;
-  margin-bottom:50px;
-}
-.shelf-unit:last-child{margin-bottom:4px;}
-
-.shelf-label{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:0 18px 6px;
-  font-size:10px;color:rgba(201,162,94,0.65);
-  letter-spacing:0.14em;text-transform:uppercase;
-  font-family:'Cormorant Garamond',serif;font-weight:600;
-  cursor:pointer;
-}
-
-/* Ниша с книгами — с перспективой через transform */
+/* ниша: тёмная тёплая стена, боковые стенки утоплены в тень */
 .shelf-row{
-  position:relative;
-  min-height:205px;
-  padding:22px 30px 0;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:flex-end;
-  gap:2px;
-  background:radial-gradient(ellipse at 50% 0%,rgba(255,190,90,0.08),transparent 62%),linear-gradient(180deg,#120e0c 0%,#181310 55%,#100c0a 100%);
-  box-shadow:inset 0 14px 24px rgba(0,0,0,0.72),inset 0 -8px 16px rgba(0,0,0,0.65);
-  /* Перспектива — сужается кверху */
-  transform:perspective(600px) rotateX(8deg);
-  transform-origin:bottom center;
-  margin:0 10px;
+  position:relative;min-height:200px;padding:20px 22px 0;
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 7%, rgba(0,0,0,0) 93%, rgba(0,0,0,0.55) 100%),
+    radial-gradient(ellipse at 50% 100%, rgba(255,180,80,0.05), transparent 60%),
+    linear-gradient(180deg,#0e0a08 0%,#17110d 55%,#0d0907 100%);
+  box-shadow:inset 0 16px 26px rgba(0,0,0,0.75), inset 0 -6px 14px rgba(0,0,0,0.6);
 }
 
-/* ===== ПОЛКА ===== */
-.shelf-plank-wrap{
-  position:relative;
-  height:32px;
-  margin:0 10px;
-  z-index:6;
-  /* Перспектива — сужается кверху как у ниши */
-  transform:perspective(600px) rotateX(8deg);
-  transform-origin:top center;
-}
+/* ---------- ДОСКА: две грани ---------- */
+.shelf-plank-wrap{position:relative;height:27px;margin:0 6px;z-index:6;}
 
-/* Верхняя грань полки — светлая, поймала свет */
+/* верхняя площадка: светлее, трапеция сужается к заднему краю = уход вглубь */
 .shelf-plank-top{
-  position:absolute;
-  top:0;left:0;right:0;
-  height:10px;
+  position:absolute;top:0;left:0;right:0;height:9px;
+  clip-path:polygon(1.4% 0, 98.6% 0, 100% 100%, 0 100%);
   background:
-    linear-gradient(180deg,#d4a574 0%,#b8935a 100%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='10'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8 0.02' numOctaves='4'/></filter><rect width='200' height='10' filter='url(%23n)' opacity='0.3'/></svg>");
-  background-blend-mode:multiply;
-  border-radius:2px 2px 0 0;
-  box-shadow:inset 0 1px 0 rgba(255,240,200,0.5);
+    radial-gradient(ellipse 30px 2px at 24% 60%, rgba(58,36,16,0.25), transparent 70%),
+    radial-gradient(ellipse 40px 2px at 70% 45%, rgba(58,36,16,0.18), transparent 70%),
+    repeating-linear-gradient(180deg, rgba(58,36,16,0.14) 0 1px, rgba(0,0,0,0) 1px 2px, rgba(255,240,205,0.10) 2px 3px, rgba(0,0,0,0) 3px 4px),
+    linear-gradient(180deg, var(--plank-top) 0%, var(--plank-front-light) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,240,205,0.45);
 }
 
-/* Передняя грань полки — основная, с текстурой дерева */
+/* передняя грань: горизонтальное волокно вдоль доски + вертикальный свет */
 .shelf-plank-front{
-  position:absolute;
-  top:10px;left:0;right:0;
-  height:22px;
+  position:absolute;top:9px;left:0;right:0;height:18px;
+  border-radius:0 0 4px 4px;
   background:
-    linear-gradient(180deg,rgba(255,225,170,0.25) 0%,rgba(0,0,0,0.10) 40%,rgba(0,0,0,0.50) 100%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='22'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.03' numOctaves='5'/></filter><rect width='200' height='22' filter='url(%23n)' opacity='0.4'/></svg>"),
-    linear-gradient(90deg,var(--plank-front) 0%,var(--plank-front-light) 50%,var(--plank-front-dark) 100%);
-  background-blend-mode:normal,multiply,normal;
-  border-radius:0 0 3px 3px;
+    linear-gradient(180deg, rgba(255,236,190,0.5) 0 1px, rgba(255,236,190,0) 2px),
+    radial-gradient(ellipse 46px 4px at 18% 55%, rgba(43,26,11,0.28), transparent 70%),
+    radial-gradient(ellipse 60px 5px at 62% 40%, rgba(43,26,11,0.22), transparent 70%),
+    radial-gradient(ellipse 34px 3px at 86% 65%, rgba(43,26,11,0.25), transparent 70%),
+    repeating-linear-gradient(179deg, rgba(43,26,11,0.20) 0 1px, rgba(0,0,0,0) 1px 4px, rgba(255,231,180,0.07) 4px 5px, rgba(0,0,0,0) 5px 8px),
+    repeating-linear-gradient(181deg, rgba(0,0,0,0) 0 6px, rgba(43,26,11,0.13) 6px 9px, rgba(0,0,0,0) 9px 14px),
+    repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 10px, rgba(255,225,170,0.06) 10px 12px, rgba(0,0,0,0) 12px 17px),
+    linear-gradient(180deg, var(--plank-front-light) 0%, var(--plank-front) 48%, var(--plank-dark) 100%);
   box-shadow:
-    0 18px 28px rgba(0,0,0,0.95),
-    0 8px 12px rgba(0,0,0,0.85),
-    inset 0 1px 0 rgba(255,225,175,0.30),
-    inset 0 -4px 8px rgba(0,0,0,0.75);
+    0 10px 16px rgba(0,0,0,0.85),
+    0 24px 44px rgba(0,0,0,0.5),
+    inset 0 -2px 3px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(255,236,190,0.3);
 }
+/* скошенные торцы */
+.shelf-plank-front::before,.shelf-plank-front::after{content:"";position:absolute;top:0;bottom:0;width:7px;}
+.shelf-plank-front::before{left:0;background:linear-gradient(90deg, rgba(0,0,0,0.4), rgba(0,0,0,0));border-radius:0 0 0 4px;}
+.shelf-plank-front::after{right:0;background:linear-gradient(270deg, rgba(0,0,0,0.4), rgba(0,0,0,0));border-radius:0 0 4px 0;}
 
-/* Таблички — по центру полки, маленькие */
-.shelf-tags{
-  position:absolute;
-  top:12px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:10;
-  display:flex;
-  gap:8px;
-}
+/* таблички: маленькие, пергамент, по центру торца */
+.shelf-tags{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:none;}
 .shelf-tag{
-  background:linear-gradient(180deg,#f0e0b0 0%,#d4c090 100%);
-  color:#3a2810;
-  font-family:'Cormorant Garamond',serif;
-  font-size:10px;
-  font-weight:600;
-  padding:2px 8px;
-  border-radius:2px;
-  border:1px solid rgba(180,160,120,0.6);
-  box-shadow:0 1px 3px rgba(0,0,0,0.6);
+  font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;
+  font-size:10px;line-height:1.3;color:#4a3413;letter-spacing:0.02em;
+  background:linear-gradient(180deg,#f2e3b6 0%,#d9c48e 60%,#c3ab72 100%);
+  padding:2px 9px 3px;border-radius:2px;
+  border:1px solid rgba(120,90,40,0.55);
+  box-shadow:0 2px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,252,235,0.6);
   white-space:nowrap;
 }
 
-/* Гирлянда под полкой */
-.fairy-lights-wrap{
-  position:relative;
-  height:28px;
-  margin:0 10px;
-  z-index:4;
-  pointer-events:none;
-  transform:perspective(600px) rotateX(8deg);
-  transform-origin:top center;
-}
-.fairy-lights-wrap::after{
-  content:"";
-  position:absolute;
-  top:4px;left:2%;right:2%;
-  height:50px;
-  background:radial-gradient(ellipse at 50% 0%,rgba(255,188,82,0.28) 0%,rgba(255,160,40,0.08) 48%,transparent 76%);
-  z-index:-1;
-}
-.fairy-wire{
-  position:absolute;
-  top:2px;left:1%;right:1%;
-  height:1.5px;
-  background:linear-gradient(180deg,#2c2015 0%,#150e08 100%);
-  opacity:0.85;
-}
-.fairy-lights{
-  position:absolute;
-  top:1px;left:2%;right:2%;
-  height:20px;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-}
-.fairy-light{position:relative;width:10px;height:14px;}
-.fairy-light::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:2.5px;height:3.5px;background:#1f140b;border-radius:1px;}
+/* ---------- ГИРЛЯНДА ---------- */
+.fairy-lights-wrap{position:relative;height:30px;margin:0 10px;z-index:4;pointer-events:none;}
+.fairy-lights-wrap::after{content:"";position:absolute;top:6px;left:0;right:0;height:58px;background:radial-gradient(ellipse at 50% 0%, rgba(255,190,90,0.30) 0%, rgba(255,160,40,0.10) 45%, transparent 72%);z-index:-1;}
+.fairy-wire{position:absolute;top:3px;left:1%;right:1%;height:2px;background:linear-gradient(180deg,#2c2015 0%,#150e08 100%);border-radius:1px;opacity:0.9;}
+.fairy-lights{position:absolute;top:2px;left:2%;right:2%;height:22px;display:flex;justify-content:space-around;align-items:flex-start;}
+.fairy-light{position:relative;width:10px;height:16px;}
+.fairy-light::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:2.5px;height:4px;background:#1f140b;border-radius:1px;}
 .fairy-light::after{
-  content:"";
-  position:absolute;
-  top:2.5px;left:50%;
-  transform:translateX(-50%);
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background:radial-gradient(circle at 40% 40%,#fff 0%,#ffe4a0 30%,#ffb347 70%,#ff8c00 100%);
-  box-shadow:
-    0 0 8px #ffd275,
-    0 0 16px rgba(255,182,64,0.9),
-    0 0 24px rgba(255,140,20,0.6),
-    0 4px 12px rgba(255,180,60,0.4);
+  content:"";position:absolute;top:3px;left:50%;transform:translateX(-50%);
+  width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%, #fffef2 0%, #ffefb5 30%, #ffbe47 70%, #eb820f 100%);
+  box-shadow:0 0 6px 2px rgba(255,214,120,0.85), 0 0 14px 4px rgba(255,170,60,0.5), 0 0 26px 10px rgba(255,150,40,0.18);
 }
 .fairy-lights[data-mode="steady"] .fairy-light::after{animation:none;opacity:1;}
 .fairy-lights[data-mode="twinkle"] .fairy-light::after{animation:twinkle 2s ease-in-out infinite;}
@@ -260,10 +186,11 @@ input,select,textarea{font-family:inherit;}
 .fairy-lights[data-mode="wave"] .fairy-light:nth-child(14)::after{animation-delay:1.56s;}
 .fairy-lights[data-mode="wave"] .fairy-light:nth-child(15)::after{animation-delay:1.68s;}
 .fairy-lights[data-mode="wave"] .fairy-light:nth-child(16)::after{animation-delay:1.8s;}
-.fairy-lights[data-mode="off"] .fairy-light::after{opacity:0.14;animation:none;box-shadow:none;background:radial-gradient(circle at 35% 30%,#554430 0%,#332210 100%);}
-@keyframes twinkle{0%,100%{opacity:0.55;transform:translateX(-50%) scale(0.92);}50%{opacity:1;transform:translateX(-50%) scale(1.12);}}
-@keyframes wave{0%,100%{opacity:0.32;transform:translateX(-50%) scale(0.88);}50%{opacity:1;transform:translateX(-50%) scale(1.16);}}
+.fairy-lights[data-mode="off"] .fairy-light::after{opacity:0.14;animation:none;box-shadow:none;background:radial-gradient(circle at 35% 30%, #554430 0%, #332210 100%);}
+@keyframes twinkle{0%,100%{opacity:0.55;transform:translateX(-50%) scale(0.92);}50%{opacity:1;transform:translateX(-50%) scale(1.1);}}
+@keyframes wave{0%,100%{opacity:0.32;transform:translateX(-50%) scale(0.88);}50%{opacity:1;transform:translateX(-50%) scale(1.14);}}
 
+/* ---------- КНИГИ ---------- */
 .shelf-book{position:relative;cursor:pointer;user-select:none;flex-shrink:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.85));transition:transform .22s cubic-bezier(0.22,1,0.36,1),filter .2s;z-index:2;}
 .shelf-book:hover{filter:drop-shadow(0 10px 16px rgba(0,0,0,0.95)) brightness(1.07);transform:translateY(-5px);z-index:10;}
 .book-visual{width:100%;height:100%;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:5px 6px 14px rgba(0,0,0,0.9),inset 3px 0 5px rgba(255,255,255,0.1),inset -3px 0 7px rgba(0,0,0,0.72),inset 0 2px 2px rgba(255,255,255,0.05);border:1px solid rgba(201,162,94,0.16);background:linear-gradient(145deg,#2a1218,#120b12);display:flex;flex-direction:column;justify-content:space-between;}
@@ -286,6 +213,7 @@ input,select,textarea{font-family:inherit;}
 .reorder-controls{position:absolute;top:-10px;left:50%;transform:translateX(-50%);display:flex;gap:3px;z-index:20;}
 .reorder-mini-btn{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);background:rgba(18,14,20,0.95);color:var(--gold);font-size:12px;display:grid;place-items:center;}
 
+/* ---------- МОДАЛКИ / НАСТРОЙКИ ---------- */
 .modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,3,6,0.84);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;}
 .modal-backdrop.open{display:flex;}
 .modal-sheet{width:100%;max-width:640px;max-height:92dvh;background:var(--bg-velvet);border-top:1px solid rgba(201,162,94,0.35);border-radius:24px 24px 0 0;padding:12px 18px calc(var(--safe-bottom)+22px);overflow-y:auto;animation:slideUp .28s cubic-bezier(0.22,1,0.36,1);}
@@ -338,12 +266,12 @@ input,select,textarea{font-family:inherit;}
     <div class="cabinet-picker-card">
       <div class="picker-section-title"><span>Цвет дерева полок</span><span id="selectedWoodLabel">Тёплый дуб</span></div>
       <div class="wood-row" id="welcomeWoodRow">
-        <button type="button" class="wood-option active" data-wood="oak"><span class="wood-swatch" style="background:linear-gradient(135deg,#c9a060,#4a3520)"></span><span>Тёплый дуб</span></button>
-        <button type="button" class="wood-option" data-wood="walnut"><span class="wood-swatch" style="background:linear-gradient(135deg,#6a4e36,#352417)"></span><span>Тёмный орех</span></button>
-        <button type="button" class="wood-option" data-wood="ebony"><span class="wood-swatch" style="background:linear-gradient(135deg,#383134,#1b1619)"></span><span>Эбеновое</span></button>
-        <button type="button" class="wood-option" data-wood="ash"><span class="wood-swatch" style="background:linear-gradient(135deg,#b7aa94,#746856)"></span><span>Ясень</span></button>
-        <button type="button" class="wood-option" data-wood="mahogany"><span class="wood-swatch" style="background:linear-gradient(135deg,#6f3b33,#371a16)"></span><span>Красное дерево</span></button>
-        <button type="button" class="wood-option" data-wood="cherry"><span class="wood-swatch" style="background:linear-gradient(135deg,#84513e,#44261b)"></span><span>Вишня</span></button>
+        <button type="button" class="wood-option active" data-wood="oak"><span class="wood-swatch" style="background:linear-gradient(135deg,#d2a86e,#6f4a24)"></span><span>Тёплый дуб</span></button>
+        <button type="button" class="wood-option" data-wood="walnut"><span class="wood-swatch" style="background:linear-gradient(135deg,#8a6440,#38220f)"></span><span>Тёмный орех</span></button>
+        <button type="button" class="wood-option" data-wood="ebony"><span class="wood-swatch" style="background:linear-gradient(135deg,#4a4348,#171316)"></span><span>Эбеновое</span></button>
+        <button type="button" class="wood-option" data-wood="ash"><span class="wood-swatch" style="background:linear-gradient(135deg,#d8cdb4,#7d6f52)"></span><span>Ясень</span></button>
+        <button type="button" class="wood-option" data-wood="mahogany"><span class="wood-swatch" style="background:linear-gradient(135deg,#96543f,#40190f)"></span><span>Красное дерево</span></button>
+        <button type="button" class="wood-option" data-wood="cherry"><span class="wood-swatch" style="background:linear-gradient(135deg,#a86844,#4b2413)"></span><span>Вишня</span></button>
       </div>
     </div>
     <div class="welcome-stats">
@@ -351,7 +279,7 @@ input,select,textarea{font-family:inherit;}
       <div class="w-stat"><strong id="menuReadingCount">0</strong><span>Читаю сейчас</span></div>
       <div class="w-stat"><strong id="menuFinishedCount">0</strong><span>Прочитано</span></div>
     </div>
-    <div class="welcome-actions"><button type="button" class="btn-enter" id="enterShelfBtn">Войти в книжный шкаф →</button></div>
+    <div><button type="button" class="btn-enter" id="enterShelfBtn">Войти в книжный шкаф →</button></div>
   </div>
   <div class="welcome-bottom">
     <div class="theme-switcher-label">Атмосфера времени суток</div>
@@ -422,8 +350,8 @@ input,select,textarea{font-family:inherit;}
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY='nocturne_shelf_v14';
-const SETTINGS_KEY='nocturne_settings_v14';
+const STORAGE_KEY='nocturne_shelf_v15';
+const SETTINGS_KEY='nocturne_settings_v15';
 const DEFAULT_STATE={
   shelves:[
     {id:'shelf-1',title:'Верхняя полка • Избранное',tags:['Преследуя Аделин','Белладонна']},
