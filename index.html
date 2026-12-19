@@ -250,6 +250,22 @@ input,select,textarea{font-family:inherit;}
 .theme-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
 .action-buttons{display:flex;gap:10px;margin-top:16px;}
 .hidden{display:none !important;}
+  /* 1. Книги встают НА площадку: передняя кромка доски перекрывает их низы на 7px */
+  .shelf-row{margin-bottom:-7px;}
+
+  /* 2. Площадка: тёмная у задней стены (тень), светлая к передней кромке — как на референсе */
+  .shelf-plank-top{
+    background:
+      linear-gradient(180deg, rgba(15,9,4,0.55) 0%, rgba(15,9,4,0.18) 45%, rgba(255,240,205,0.10) 78%, rgba(255,240,205,0.22) 100%),
+      radial-gradient(ellipse 30px 2px at 24% 60%, rgba(58,36,16,0.25), transparent 70%),
+      radial-gradient(ellipse 40px 2px at 70% 45%, rgba(58,36,16,0.18), transparent 70%),
+      repeating-linear-gradient(180deg, rgba(58,36,16,0.14) 0 1px, rgba(0,0,0,0) 1px 2px, rgba(255,240,205,0.10) 2px 3px, rgba(0,0,0,0) 3px 4px),
+      linear-gradient(180deg, var(--plank-top) 0%, var(--plank-front-light) 100%);
+  }
+
+  /* 3. Таблички возвращаются на переднюю грань и не сползают */
+  .shelf-tags{top:16px;}
+  .shelf-tag{font-size:10px;padding:1px 8px 2px;}
 </style>
 </head>
 <body data-theme="night" data-wood="oak">
