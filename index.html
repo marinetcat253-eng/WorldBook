@@ -19,7 +19,6 @@
   --radius-lg:18px; --radius-md:12px;
   --safe-bottom:env(safe-area-inset-bottom,16px); --safe-top:env(safe-area-inset-top,12px);
   --ambient-bg:radial-gradient(circle at 50% -10%, rgba(122,28,43,0.22), transparent 55%), var(--bg-void);
-  /* дерево по умолчанию — тёплый дуб */
   --plank-top:#d2a86e; --plank-front-light:#b98a52; --plank-front:#a0703c; --plank-dark:#6f4a24;
 }
 body[data-theme="morning"]{--ambient-bg:radial-gradient(circle at 20% 0%, rgba(145,163,198,0.18), transparent 52%), linear-gradient(180deg,#13151e 0%,#0b0b10 100%);}
@@ -88,10 +87,9 @@ input,select,textarea{font-family:inherit;}
 .shelf-unit{position:relative;margin-bottom:52px;}
 .shelf-unit:last-child{margin-bottom:6px;}
 .shelf-label{display:flex;justify-content:space-between;align-items:center;padding:0 14px 6px;font-size:10px;color:rgba(201,162,94,0.6);letter-spacing:0.14em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;cursor:pointer;}
-
-/* ниша: тёмная тёплая стена, боковые стенки утоплены в тень */
+/* ниша; margin-bottom:-7px сажает книги НА площадку доски */
 .shelf-row{
-  position:relative;min-height:200px;padding:20px 22px 0;
+  position:relative;min-height:200px;padding:20px 22px 0;margin-bottom:-7px;
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;
   background:
     linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 7%, rgba(0,0,0,0) 93%, rgba(0,0,0,0.55) 100%),
@@ -100,24 +98,22 @@ input,select,textarea{font-family:inherit;}
   box-shadow:inset 0 16px 26px rgba(0,0,0,0.75), inset 0 -6px 14px rgba(0,0,0,0.6);
 }
 
-/* ---------- ДОСКА: две грани ---------- */
-.shelf-plank-wrap{position:relative;height:27px;margin:0 6px;z-index:6;}
-
-/* верхняя площадка: светлее, трапеция сужается к заднему краю = уход вглубь */
+/* ---------- ДОСКА ---------- */
+.shelf-plank-wrap{position:relative;height:34px;margin:0 6px;z-index:6;}
+/* площадка: тёмная у задней стены, светлая к передней кромке */
 .shelf-plank-top{
-  position:absolute;top:0;left:0;right:0;height:9px;
-  clip-path:polygon(1.4% 0, 98.6% 0, 100% 100%, 0 100%);
+  position:absolute;top:0;left:0;right:0;height:16px;
+  clip-path:polygon(3.2% 0, 96.8% 0, 100% 100%, 0 100%);
   background:
+    linear-gradient(180deg, rgba(15,9,4,0.55) 0%, rgba(15,9,4,0.18) 45%, rgba(255,240,205,0.10) 78%, rgba(255,240,205,0.22) 100%),
     radial-gradient(ellipse 30px 2px at 24% 60%, rgba(58,36,16,0.25), transparent 70%),
     radial-gradient(ellipse 40px 2px at 70% 45%, rgba(58,36,16,0.18), transparent 70%),
     repeating-linear-gradient(180deg, rgba(58,36,16,0.14) 0 1px, rgba(0,0,0,0) 1px 2px, rgba(255,240,205,0.10) 2px 3px, rgba(0,0,0,0) 3px 4px),
     linear-gradient(180deg, var(--plank-top) 0%, var(--plank-front-light) 100%);
   box-shadow:inset 0 1px 0 rgba(255,240,205,0.45);
 }
-
-/* передняя грань: горизонтальное волокно вдоль доски + вертикальный свет */
 .shelf-plank-front{
-  position:absolute;top:9px;left:0;right:0;height:18px;
+  position:absolute;top:16px;left:0;right:0;height:18px;
   border-radius:0 0 4px 4px;
   background:
     linear-gradient(180deg, rgba(255,236,190,0.5) 0 1px, rgba(255,236,190,0) 2px),
@@ -134,18 +130,17 @@ input,select,textarea{font-family:inherit;}
     inset 0 -2px 3px rgba(0,0,0,0.55),
     inset 0 1px 0 rgba(255,236,190,0.3);
 }
-/* скошенные торцы */
 .shelf-plank-front::before,.shelf-plank-front::after{content:"";position:absolute;top:0;bottom:0;width:7px;}
 .shelf-plank-front::before{left:0;background:linear-gradient(90deg, rgba(0,0,0,0.4), rgba(0,0,0,0));border-radius:0 0 0 4px;}
 .shelf-plank-front::after{right:0;background:linear-gradient(270deg, rgba(0,0,0,0.4), rgba(0,0,0,0));border-radius:0 0 4px 0;}
 
-/* таблички: маленькие, пергамент, по центру торца */
-.shelf-tags{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:none;}
+/* таблички: на передней грани, по центру, маленькие */
+.shelf-tags{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:none;}
 .shelf-tag{
   font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;
   font-size:10px;line-height:1.3;color:#4a3413;letter-spacing:0.02em;
   background:linear-gradient(180deg,#f2e3b6 0%,#d9c48e 60%,#c3ab72 100%);
-  padding:2px 9px 3px;border-radius:2px;
+  padding:1px 8px 2px;border-radius:2px;
   border:1px solid rgba(120,90,40,0.55);
   box-shadow:0 2px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,252,235,0.6);
   white-space:nowrap;
@@ -250,22 +245,6 @@ input,select,textarea{font-family:inherit;}
 .theme-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
 .action-buttons{display:flex;gap:10px;margin-top:16px;}
 .hidden{display:none !important;}
-  /* 1. Книги встают НА площадку: передняя кромка доски перекрывает их низы на 7px */
-  .shelf-row{margin-bottom:-7px;}
-
-  /* 2. Площадка: тёмная у задней стены (тень), светлая к передней кромке — как на референсе */
-  .shelf-plank-top{
-    background:
-      linear-gradient(180deg, rgba(15,9,4,0.55) 0%, rgba(15,9,4,0.18) 45%, rgba(255,240,205,0.10) 78%, rgba(255,240,205,0.22) 100%),
-      radial-gradient(ellipse 30px 2px at 24% 60%, rgba(58,36,16,0.25), transparent 70%),
-      radial-gradient(ellipse 40px 2px at 70% 45%, rgba(58,36,16,0.18), transparent 70%),
-      repeating-linear-gradient(180deg, rgba(58,36,16,0.14) 0 1px, rgba(0,0,0,0) 1px 2px, rgba(255,240,205,0.10) 2px 3px, rgba(0,0,0,0) 3px 4px),
-      linear-gradient(180deg, var(--plank-top) 0%, var(--plank-front-light) 100%);
-  }
-
-  /* 3. Таблички возвращаются на переднюю грань и не сползают */
-  .shelf-tags{top:16px;}
-  .shelf-tag{font-size:10px;padding:1px 8px 2px;}
 </style>
 </head>
 <body data-theme="night" data-wood="oak">
