@@ -87,18 +87,20 @@ input,select,textarea{font-family:inherit;}
 .shelf-unit{position:relative;margin-bottom:52px;}
 .shelf-unit:last-child{margin-bottom:6px;}
 .shelf-label{display:flex;justify-content:space-between;align-items:center;padding:0 14px 6px;font-size:10px;color:rgba(201,162,94,0.6);letter-spacing:0.14em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;cursor:pointer;}
-/* ниша; -11px сажает книги глубоко НА площадку: спереди остаётся тонкий блик */
+
+/* ниша: книги рисуются ПОВЕРХ площадки (z7), низ ниши растворяется в дереве */
 .shelf-row{
-  position:relative;min-height:200px;padding:20px 22px 0;margin-bottom:-11px;
+  position:relative;z-index:7;
+  min-height:200px;padding:20px 22px 0;margin-bottom:-11px;
   display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px;
   background:
     linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 7%, rgba(0,0,0,0) 93%, rgba(0,0,0,0.55) 100%),
     radial-gradient(ellipse at 50% 100%, rgba(255,180,80,0.05), transparent 60%),
-    linear-gradient(180deg,#0e0a08 0%,#17110d 55%,#0d0907 100%);
-  box-shadow:inset 0 16px 26px rgba(0,0,0,0.75), inset 0 -6px 14px rgba(0,0,0,0.6);
+    linear-gradient(180deg,#0e0a08 0%,#17110d 55%,rgba(13,9,7,0.85) 82%,rgba(13,9,7,0) 100%);
+  box-shadow:inset 0 16px 26px rgba(0,0,0,0.75);
 }
 
-/* ---------- ДОСКА ---------- */
+/* ---------- ДОСКА: площадка 16px + торец 18px ---------- */
 .shelf-plank-wrap{position:relative;height:34px;margin:0 6px;z-index:6;}
 .shelf-plank-top{
   position:absolute;top:0;left:0;right:0;height:16px;
@@ -111,7 +113,6 @@ input,select,textarea{font-family:inherit;}
     linear-gradient(180deg, var(--plank-top) 0%, var(--plank-front-light) 100%);
   box-shadow:inset 0 1px 0 rgba(255,240,205,0.45);
 }
-/* торец заметно темнее кромки-блика: нет эффекта прилавка */
 .shelf-plank-front{
   position:absolute;top:16px;left:0;right:0;height:18px;
   border-radius:0 0 4px 4px;
@@ -134,14 +135,14 @@ input,select,textarea{font-family:inherit;}
 .shelf-plank-front::before{left:0;background:linear-gradient(90deg, rgba(0,0,0,0.4), rgba(0,0,0,0));border-radius:0 0 0 4px;}
 .shelf-plank-front::after{right:0;background:linear-gradient(270deg, rgba(0,0,0,0.4), rgba(0,0,0,0));border-radius:0 0 4px 0;}
 
-/* контактная тень книги на площадке (позицию ставит JS) */
+/* контактная тень книги: сидит на линии контакта с деревом */
 .contact-shadow{
-  position:absolute;bottom:0;height:7px;border-radius:50%;
+  position:absolute;top:7px;height:8px;border-radius:50%;
   background:radial-gradient(ellipse at 50% 100%, rgba(10,6,3,0.55) 0%, rgba(10,6,3,0.28) 45%, transparent 75%);
   filter:blur(1.5px);pointer-events:none;
 }
 
-/* таблички на передней грани */
+/* таблички: маленькие, пергамент, по центру передней грани */
 .shelf-tags{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:none;}
 .shelf-tag{
   font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;
@@ -388,7 +389,6 @@ function applyWoodStyle(){
   document.body.dataset.wood=settings.wood||'oak';
   document.querySelectorAll('#welcomeWoodRow .wood-option').forEach(b=>b.classList.toggle('active',b.dataset.wood===settings.wood));
   const l=document.getElementById('selectedWoodLabel');if(l)l.textContent=WOOD_PALETTES[settings.wood]||'Тёплый дуб';
-  /* карточка выбора дерева — только до первого входа */
   const card=document.getElementById('firstTimeWoodCard');
   if(card)card.classList.toggle('hidden',!!settings.woodChosen);
   const sub=document.getElementById('welcomeSubtitle');
@@ -400,7 +400,6 @@ function applyTheme(){const theme=settings.theme==='auto'?detectTimePeriod():set
 function updateStats(){const t=state.books.length,r=state.books.filter(b=>b.status==='reading').length,f=state.books.filter(b=>b.status==='finished').length;document.getElementById('menuTotalCount').textContent=t;document.getElementById('menuReadingCount').textContent=r;document.getElementById('menuFinishedCount').textContent=f;}
 function stableSize(id,idx){const seed=String(id||idx).split('').reduce((a,c)=>a+c.charCodeAt(0),0);return{width:28+(seed%14),height:142+((seed*7)%44)};}
 
-/* контактные тени: рисуем под каждой книгой на её реальном месте */
 function paintContactShadows(root){
   root.querySelectorAll('.shelf-unit').forEach(unit=>{
     const row=unit.querySelector('.shelf-row');
@@ -409,7 +408,7 @@ function paintContactShadows(root){
     top.querySelectorAll('.contact-shadow').forEach(s=>s.remove());
     const rh=row.clientHeight;
     row.querySelectorAll('.shelf-book').forEach(b=>{
-      if(b.offsetTop+b.offsetHeight < rh-6)return; /* только книги на нижней линии */
+      if(b.offsetTop+b.offsetHeight < rh-6)return;
       const s=document.createElement('div');
       s.className='contact-shadow';
       s.style.left=Math.max(0,b.offsetLeft-6)+'px';
