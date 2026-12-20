@@ -16,8 +16,8 @@
   --border-subtle:rgba(201,162,94,0.18);--radius-lg:18px;--radius-md:12px;
   --safe-bottom:env(safe-area-inset-bottom,16px);--safe-top:env(safe-area-inset-top,12px);
   --ambient-bg:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(120,24,42,0.22),transparent 62%),linear-gradient(180deg,#0f0a10 0%,#080508 55%,#050406 100%);
-  --plank-top:#cf9f63;--plank-front-light:#ae7d45;--plank-front:#875a2c;--plank-dark:#462b12;
-  --wood-grain:repeating-linear-gradient(0deg,rgba(255,236,204,0.08) 0px,rgba(255,236,204,0.08) 1.5px,transparent 1.5px,transparent 6px),repeating-linear-gradient(0deg,rgba(24,11,4,0.22) 0px,rgba(24,11,4,0.22) 1px,transparent 1px,transparent 11px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='72'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.24 0.022' numOctaves='4' seed='11'/%3E%3C/filter%3E%3Crect width='360' height='72' filter='url(%23n)' opacity='0.44'/%3E%3C/svg%3E");
+  --plank-top:#c8985c;--plank-front-light:#a97841;--plank-front:#815529;--plank-dark:#3e250f;
+  --wood-grain:repeating-linear-gradient(0deg,rgba(255,234,196,0.06) 0px,rgba(255,234,196,0.06) 1px,transparent 1px,transparent 5px),repeating-linear-gradient(0deg,rgba(18,8,2,0.18) 0px,rgba(18,8,2,0.18) 1px,transparent 1px,transparent 9px);
   --spark-color:rgba(201,162,94,0.5);--fairy-tint:rgba(255,196,98,0.09);--fairy-shadow:rgba(0,0,0,0.75);
   --room-bg-url:none;
 }
@@ -26,12 +26,12 @@ body[data-theme="day"]{--spark-color:rgba(235,196,125,0.55);--ambient-bg:radial-
 body[data-theme="evening"]{--spark-color:rgba(214,84,112,0.55);--ambient-bg:radial-gradient(ellipse 78% 58% at 50% 4%,rgba(150,30,54,0.24),transparent 58%),linear-gradient(180deg,#190a10 0%,#0d0609 58%,#070406 100%);}
 body[data-theme="night"]{--spark-color:rgba(196,68,128,0.52);--ambient-bg:radial-gradient(ellipse 70% 50% at 50% 6%,rgba(110,20,40,0.22),transparent 56%),linear-gradient(180deg,#0e0812 0%,#08050b 55%,#040305 100%);}
 
-body[data-wood="oak"]{--plank-top:#d8a96c;--plank-front-light:#b68349;--plank-front:#8e5f2e;--plank-dark:#4c2f14;}
-body[data-wood="walnut"]{--plank-top:#9a6d45;--plank-front-light:#765030;--plank-front:#56371e;--plank-dark:#2a170a;}
-body[data-wood="ebony"]{--plank-top:#5a5057;--plank-front-light:#3c353b;--plank-front:#282328;--plank-dark:#110e11;}
-body[data-wood="ash"]{--plank-top:#e1d5bc;--plank-front-light:#c2b294;--plank-front:#9e8d6e;--plank-dark:#5a4d37;}
-body[data-wood="mahogany"]{--plank-top:#ab5f47;--plank-front-light:#84432f;--plank-front:#612d1e;--plank-dark:#301209;}
-body[data-wood="cherry"]{--plank-top:#b7724b;--plank-front-light:#905332;--plank-front:#6c3a1f;--plank-dark:#37180a;}
+body[data-wood="oak"]{--plank-top:#d4a366;--plank-front-light:#b37e45;--plank-front:#8a5b2b;--plank-dark:#462a11;}
+body[data-wood="walnut"]{--plank-top:#986a42;--plank-front-light:#744d2e;--plank-front:#54351c;--plank-dark:#271509;}
+body[data-wood="ebony"]{--plank-top:#584e55;--plank-front-light:#3a3339;--plank-front:#262126;--plank-dark:#100d10;}
+body[data-wood="ash"]{--plank-top:#dfd3b9;--plank-front-light:#c0b091;--plank-front:#9b8a6b;--plank-dark:#564934;}
+body[data-wood="mahogany"]{--plank-top:#a85d45;--plank-front-light:#81412d;--plank-front:#5f2c1d;--plank-dark:#2d1108;}
+body[data-wood="cherry"]{--plank-top:#b47049;--plank-front-light:#8d5130;--plank-front:#69381d;--plank-dark:#341609;}
 
 body[data-fairy="amber"]{--fairy-tint:rgba(255,196,98,0.09);}
 body[data-fairy="warm-white"]{--fairy-tint:rgba(255,248,232,0.08);}
@@ -90,17 +90,17 @@ input,select,textarea{font-family:inherit;}
 .main-content{padding:8px 12px calc(104px + var(--safe-bottom));max-width:940px;margin:0 auto;}
 .tab-panel.hidden{display:none;}
 
-/* Shelves */
+/* Shelves (texture restored to warm gradient + subtle horizontal grain) */
 .bookcase{position:relative;background:linear-gradient(180deg,#15100c 0%,#1a140f 45%,#120d0a 100%);border-radius:12px;padding:18px 10px 30px;box-shadow:inset 0 0 65px rgba(0,0,0,0.9),0 14px 36px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.04);}
 .shelf-unit{position:relative;margin-bottom:50px;}
 .shelf-unit:last-child{margin-bottom:6px;}
 .shelf-label{display:flex;justify-content:space-between;padding:0 14px 6px;font-size:10px;color:rgba(201,162,94,0.65);letter-spacing:0.14em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;}
 .shelf-row{position:relative;z-index:7;min-height:220px;padding:20px 0 0;margin-bottom:-7px;background:linear-gradient(90deg,rgba(0,0,0,0.62) 0%,rgba(0,0,0,0) 8%,rgba(0,0,0,0) 92%,rgba(0,0,0,0.62) 100%),radial-gradient(ellipse at 50% 100%,var(--fairy-tint),transparent 62%),linear-gradient(180deg,#0b0806 0%,#140f0c 58%,rgba(10,7,6,0.92) 86%,rgba(10,7,6,0) 100%);box-shadow:inset 0 18px 28px rgba(0,0,0,0.82);}
-.shelf-plank-wrap{position:relative;height:38px;margin:0 4px;z-index:6;}
-.shelf-plank-top{position:absolute;top:0;left:0;right:0;height:18px;clip-path:polygon(3.2% 0,96.8% 0,100% 100%,0 100%);background:var(--wood-grain),linear-gradient(180deg,rgba(12,7,3,0.42) 0%,rgba(12,7,3,0.12) 55%,rgba(255,236,198,0.18) 100%),linear-gradient(90deg,rgba(0,0,0,0.28),transparent 18%,transparent 82%,rgba(0,0,0,0.28)),linear-gradient(180deg,var(--plank-top) 0%,var(--plank-front-light) 100%);}
-.shelf-plank-front{position:absolute;top:18px;left:0;right:0;height:20px;border-radius:0 0 5px 5px;background:var(--wood-grain),linear-gradient(180deg,rgba(255,238,204,0.22) 0%,transparent 22%,rgba(0,0,0,0.38) 100%),linear-gradient(180deg,var(--plank-front-light) 0%,var(--plank-front) 50%,var(--plank-dark) 100%);box-shadow:0 12px 22px rgba(0,0,0,0.92),0 26px 46px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,244,218,0.28);}
+.shelf-plank-wrap{position:relative;height:36px;margin:0 4px;z-index:6;}
+.shelf-plank-top{position:absolute;top:0;left:0;right:0;height:16px;clip-path:polygon(3.2% 0,96.8% 0,100% 100%,0 100%);background:var(--wood-grain),linear-gradient(180deg,rgba(10,6,2,0.32) 0%,rgba(255,232,190,0.14) 100%),linear-gradient(90deg,rgba(0,0,0,0.22),transparent 18%,transparent 82%,rgba(0,0,0,0.22)),linear-gradient(180deg,var(--plank-top) 0%,var(--plank-front-light) 100%);}
+.shelf-plank-front{position:absolute;top:16px;left:0;right:0;height:20px;border-radius:0 0 5px 5px;background:var(--wood-grain),linear-gradient(180deg,rgba(255,238,204,0.16) 0%,transparent 28%,rgba(0,0,0,0.35) 100%),linear-gradient(180deg,var(--plank-front-light) 0%,var(--plank-front) 55%,var(--plank-dark) 100%);box-shadow:0 12px 22px rgba(0,0,0,0.92),0 26px 46px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,244,218,0.22);}
 .contact-shadow{position:absolute;top:2px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(6,4,2,0.78) 0%,rgba(6,4,2,0.35) 50%,transparent 80%);filter:blur(1.5px);pointer-events:none;}
-.shelf-tags{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:12;display:flex;gap:8px;pointer-events:none;}
+.shelf-tags{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:12;display:flex;gap:8px;pointer-events:none;}
 .shelf-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:10px;color:#4a3413;background:linear-gradient(180deg,#f2e3b6 0%,#d9c48e 60%,#c3ab72 100%);padding:1px 8px 2px;border-radius:2px;border:1px solid rgba(120,90,40,0.55);white-space:nowrap;}
 .fairy-lights-wrap{position:relative;height:28px;margin:0 10px;z-index:4;pointer-events:none;}
 .fairy-wire{position:absolute;top:3px;left:1%;right:1%;height:2px;background:linear-gradient(180deg,#2c2015 0%,#150e08 100%);}
@@ -175,45 +175,13 @@ input,select,textarea{font-family:inherit;}
 .series-vol-badge{position:absolute;top:4px;left:4px;background:rgba(11,9,8,0.86);border:1px solid rgba(201,162,94,0.45);color:var(--gold);font-size:9px;padding:1px 5px;border-radius:4px;}
 .series-mini-title{font-size:11px;margin-top:5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 
-/* Close-up Dark Romance Study Scene (Ref #4) */
+/* Clean "Читаю" canvas without drawn furniture */
 .nook-wrap{padding:10px 0;}
-.study-scene{position:relative;border-radius:26px;overflow:hidden;min-height:480px;border:1px solid rgba(201,162,94,0.26);box-shadow:0 28px 70px rgba(0,0,0,0.88);background:radial-gradient(ellipse 65% 45% at 68% 36%,rgba(255,204,126,0.18),transparent 62%),repeating-linear-gradient(90deg,rgba(201,162,94,0.03) 0 2px,transparent 2px 34px),linear-gradient(180deg,#090708 0%,#151011 45%,#0b0708 100%);}
-.room-photo-layer{position:absolute;inset:0;background-image:var(--room-bg-url);background-size:cover;background-position:center 38%;opacity:0.58;filter:contrast(1.06) saturate(0.96);pointer-events:none;}
-.study-windows{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;padding:0 4%;}
-.study-window{width:13%;height:86%;margin-top:4%;border:2px solid rgba(215,195,175,0.14);background:linear-gradient(180deg,rgba(145,158,176,0.13),rgba(30,28,34,0.06));box-shadow:inset 0 0 28px rgba(0,0,0,0.75);}
-.study-chandelier{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0.88;}
-.chandelier-chain{width:2px;height:28px;background:rgba(201,162,94,0.45);}
-.chandelier-ring{width:150px;height:22px;border-radius:50%;border:2px solid rgba(201,162,94,0.42);box-shadow:0 0 26px rgba(255,196,112,0.22);display:flex;justify-content:space-around;align-items:flex-end;padding:0 12px;}
-.chandelier-candle{width:4px;height:12px;background:#f7e7c8;border-radius:2px;box-shadow:0 -4px 8px rgba(255,196,112,0.85);}
-.study-painting{position:absolute;top:102px;left:50%;transform:translateX(-50%);width:108px;height:132px;border:3px solid #9d7a3c;background:radial-gradient(circle at 50% 45%,rgba(122,28,43,0.45),rgba(18,12,14,0.92));box-shadow:0 10px 26px rgba(0,0,0,0.75);pointer-events:none;}
-.study-rug{position:absolute;left:6%;right:6%;bottom:0;height:110px;background:radial-gradient(ellipse at 50% 25%,rgba(122,28,43,0.34),rgba(18,9,12,0.94) 72%);border-top:1px solid rgba(201,162,94,0.22);pointer-events:none;}
-
-.study-hud{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:18px 20px 8px;}
+.study-scene{position:relative;border-radius:26px;overflow:hidden;min-height:360px;border:1px solid rgba(201,162,94,0.26);box-shadow:0 28px 70px rgba(0,0,0,0.88);background:radial-gradient(ellipse 70% 50% at 50% 20%,rgba(120,24,42,0.24),transparent 65%),linear-gradient(180deg,#120d11 0%,#0b0709 100%);display:flex;flex-direction:column;justify-content:space-between;}
+.room-photo-layer{position:absolute;inset:0;background-image:var(--room-bg-url);background-size:cover;background-position:center;opacity:0.9;pointer-events:none;}
+.study-hud{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:18px 20px 12px;background:linear-gradient(180deg,rgba(9,6,8,0.72),rgba(9,6,8,0));}
 .study-hud-title{font-size:27px;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,0.9);}
-.study-composition{position:relative;z-index:3;display:grid;grid-template-columns:1fr;gap:18px;align-items:end;padding:16px 20px 20px;}
-@media(min-width:740px){.study-composition{grid-template-columns:1.25fr 0.9fr;}}
-
-.velvet-wingchair{position:relative;margin:0 auto;width:min(350px,100%);padding-top:16px;}
-.wing-back{position:relative;height:210px;border-radius:115px 115px 26px 26px;background:radial-gradient(circle at 50% 34%,rgba(186,44,68,0.45),rgba(78,12,24,0.94) 68%,rgba(28,5,10,0.99) 100%),repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,0.26) 0 4px,transparent 4px 28px);border:2px solid rgba(201,162,94,0.35);box-shadow:inset 0 12px 32px rgba(255,215,220,0.09),0 22px 44px rgba(0,0,0,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 24px 42px;text-align:center;}
-.wing-ear-l,.wing-ear-r{position:absolute;top:24px;width:54px;height:142px;border-radius:42px;background:linear-gradient(180deg,#6c1324,#26050c);border:1px solid rgba(201,162,94,0.24);}
-.wing-ear-l{left:-14px;transform:rotate(-8deg);}
-.wing-ear-r{right:-14px;transform:rotate(8deg);}
-.wing-open-book{margin-top:8px;padding:8px 14px;border-radius:10px;background:linear-gradient(180deg,#efe5d3,#d8ccb6);color:#2b1b14;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15px;box-shadow:0 8px 18px rgba(0,0,0,0.65);max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.wing-seat{position:relative;z-index:2;height:52px;margin:-22px -12px 0;border-radius:20px 20px 24px 24px;background:linear-gradient(180deg,#8b1d33 0%,#3a0812 100%);border:1px solid rgba(201,162,94,0.36);box-shadow:0 18px 30px rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;padding:0 18px;}
-.wing-throw{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:rgba(246,231,208,0.86);}
-.wing-legs{display:flex;justify-content:space-between;padding:0 24px;}
-.wing-leg{width:14px;height:28px;background:linear-gradient(180deg,#3d2514,#140b06);border-radius:0 0 8px 8px;}
-
-.side-table-closeup{position:relative;width:min(300px,100%);margin:0 auto;}
-.table-lamp-head{width:92px;height:52px;margin:0 auto -4px;border-radius:46px 46px 8px 8px;background:radial-gradient(circle at 50% 75%,rgba(255,222,158,0.95),rgba(196,154,94,0.85) 68%,#6e4d24 100%);box-shadow:0 12px 36px rgba(255,198,112,0.45);}
-.table-lamp-base{width:16px;height:36px;margin:0 auto;background:linear-gradient(90deg,#7c5b2a,#e6c684,#4d3616);border-radius:4px;}
-.table-surface{border-radius:16px;padding:14px;background:var(--wood-grain),linear-gradient(180deg,var(--plank-top) 0%,var(--plank-dark) 100%);border:1px solid rgba(235,196,125,0.38);box-shadow:0 18px 36px rgba(0,0,0,0.9),inset 0 2px 0 rgba(255,244,215,0.22);}
-.table-pedestal{width:34px;height:58px;margin:0 auto;background:linear-gradient(90deg,#2c190e,#613d24,#1a0e07);border-radius:0 0 12px 12px;}
-.table-props-grid{display:flex;flex-wrap:wrap;gap:8px;}
-.table-prop-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(12,8,10,0.86);border:1px solid rgba(201,162,94,0.38);font-size:11.5px;}
-.table-prop-pill.gift{border-color:#e28da0;background:rgba(68,16,28,0.9);}
-
-.study-bottom-bar{position:relative;z-index:3;padding:0 20px 20px;display:flex;flex-direction:column;gap:10px;}
+.study-bottom-bar{position:relative;z-index:2;padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(0deg,rgba(9,6,8,0.82),rgba(9,6,8,0));}
 .reading-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
 .reading-card{display:flex;gap:10px;align-items:center;background:rgba(16,11,14,0.92);border:1px solid var(--border-subtle);border-radius:14px;padding:9px;}
 .reading-card.active{border-color:var(--gold);}
@@ -296,6 +264,8 @@ input,select,textarea{font-family:inherit;}
 .form-input,.form-select,.form-textarea{width:100%;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:10px 12px;color:var(--text-main);font-size:13.5px;outline:none;}
 .form-textarea{min-height:76px;resize:vertical;}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.url-row{display:flex;gap:6px;align-items:center;}
+.mini-url-btn{padding:9px 10px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--gold);font-size:11px;white-space:nowrap;}
 .btn-primary{width:100%;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));border:1px solid rgba(201,162,94,0.45);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:600;}
 .btn-secondary{background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--gold);border-radius:14px;padding:13px 14px;font-size:14px;}
 .btn-danger{background:rgba(166,38,59,0.16);border:1px solid rgba(166,38,59,0.45);color:#ff9eb0;border-radius:14px;padding:13px 14px;font-size:14px;}
@@ -348,12 +318,12 @@ input,select,textarea{font-family:inherit;}
       <div class="cabinet-picker-card" id="firstTimeWoodCard">
         <div class="picker-section-title"><span>Цвет дерева полок</span><span id="selectedWoodLabel">Тёплый дуб</span></div>
         <div class="wood-row" id="welcomeWoodRow">
-          <button type="button" class="wood-option active" data-wood="oak"><span class="wood-swatch" style="background:linear-gradient(135deg,#d8a96c,#4c2f14)"></span><span>Тёплый дуб</span></button>
-          <button type="button" class="wood-option" data-wood="walnut"><span class="wood-swatch" style="background:linear-gradient(135deg,#9a6d45,#2a170a)"></span><span>Тёмный орех</span></button>
-          <button type="button" class="wood-option" data-wood="ebony"><span class="wood-swatch" style="background:linear-gradient(135deg,#5a5057,#110e11)"></span><span>Эбеновое</span></button>
-          <button type="button" class="wood-option" data-wood="ash"><span class="wood-swatch" style="background:linear-gradient(135deg,#e1d5bc,#5a4d37)"></span><span>Ясень</span></button>
-          <button type="button" class="wood-option" data-wood="mahogany"><span class="wood-swatch" style="background:linear-gradient(135deg,#ab5f47,#301209)"></span><span>Красное дерево</span></button>
-          <button type="button" class="wood-option" data-wood="cherry"><span class="wood-swatch" style="background:linear-gradient(135deg,#b7724b,#37180a)"></span><span>Вишня</span></button>
+          <button type="button" class="wood-option active" data-wood="oak"><span class="wood-swatch" style="background:linear-gradient(135deg,#d4a366,#462a11)"></span><span>Тёплый дуб</span></button>
+          <button type="button" class="wood-option" data-wood="walnut"><span class="wood-swatch" style="background:linear-gradient(135deg,#986a42,#271509)"></span><span>Тёмный орех</span></button>
+          <button type="button" class="wood-option" data-wood="ebony"><span class="wood-swatch" style="background:linear-gradient(135deg,#584e55,#100d10)"></span><span>Эбеновое</span></button>
+          <button type="button" class="wood-option" data-wood="ash"><span class="wood-swatch" style="background:linear-gradient(135deg,#dfd3b9,#564934)"></span><span>Ясень</span></button>
+          <button type="button" class="wood-option" data-wood="mahogany"><span class="wood-swatch" style="background:linear-gradient(135deg,#a85d45,#2d1108)"></span><span>Красное дерево</span></button>
+          <button type="button" class="wood-option" data-wood="cherry"><span class="wood-swatch" style="background:linear-gradient(135deg,#b47049,#341609)"></span><span>Вишня</span></button>
         </div>
       </div>
       <div class="welcome-stats">
@@ -427,47 +397,14 @@ input,select,textarea{font-family:inherit;}
       <div class="nook-wrap">
         <div class="study-scene">
           <div class="room-photo-layer"></div>
-          <div class="study-windows"><div class="study-window"></div><div class="study-window"></div></div>
-          <div class="study-chandelier">
-            <div class="chandelier-chain"></div>
-            <div class="chandelier-ring"><i class="chandelier-candle"></i><i class="chandelier-candle"></i><i class="chandelier-candle"></i><i class="chandelier-candle"></i><i class="chandelier-candle"></i></div>
-          </div>
-          <div class="study-painting"></div>
-          <div class="study-rug"></div>
-
           <div class="study-hud">
-            <h2 class="study-hud-title">Кабинет у камина</h2>
+            <h2 class="study-hud-title">Читаю</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-secondary" id="uploadRoomBgBtn" style="padding:9px 13px;font-size:12px;">🖼 Загрузить арт</button>
               <button type="button" class="btn-secondary" id="setRoomBgBtn" style="padding:9px 13px;font-size:12px;">🔗 Ссылка</button>
               <button type="button" class="btn-primary" id="startReadingFromDeskBtn" style="width:auto;padding:9px 15px;font-size:12.5px;">Начать чтение</button>
             </div>
           </div>
-
-          <div class="study-composition">
-            <div class="velvet-wingchair">
-              <div class="wing-back">
-                <div class="wing-ear-l"></div>
-                <div class="wing-ear-r"></div>
-                <div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);">В кресле</div>
-                <div class="wing-open-book" id="chairTitle">Кресло свободно</div>
-                <div style="font-size:11px;color:rgba(243,236,232,0.75);margin-top:4px;" id="chairAuthor">Нажми «Начать чтение»</div>
-              </div>
-              <div class="wing-seat"><span class="wing-throw">плед • открытый том</span></div>
-              <div class="wing-legs"><div class="wing-leg"></div><div class="wing-leg"></div></div>
-            </div>
-
-            <div class="side-table-closeup">
-              <div class="table-lamp-head"></div>
-              <div class="table-lamp-base"></div>
-              <div class="table-surface">
-                <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,244,220,0.88);margin-bottom:8px;text-shadow:0 1px 4px rgba(0,0,0,0.85);">Столик у кресла</div>
-                <div class="table-props-grid" id="deskItems"></div>
-              </div>
-              <div class="table-pedestal"></div>
-            </div>
-          </div>
-
           <div class="study-bottom-bar">
             <div class="reading-cards" id="readingCards"></div>
             <div class="artifacts-strip" id="artifactsStrip"></div>
@@ -505,7 +442,7 @@ input,select,textarea{font-family:inherit;}
     <div class="sheet-header"><h2 class="sheet-title">Начать чтение</h2><button type="button" class="close-btn" id="closeStartReadingModal">✕</button></div>
     <div class="form-group"><label class="form-label" for="readingPickSearch">Поиск в библиотеке или новое название</label><input type="text" class="form-input" id="readingPickSearch" placeholder="Например: Преследуя Аделин"/></div>
     <div class="search-results-dropdown" id="readingPickList" style="max-height:220px;margin-bottom:12px;"></div>
-    <button type="button" class="btn-primary" id="confirmStartReadingBtn">Усадить в кресло и начать</button>
+    <button type="button" class="btn-primary" id="confirmStartReadingBtn">Добавить в читаемые</button>
   </div>
 </div>
 
@@ -517,7 +454,7 @@ input,select,textarea{font-family:inherit;}
     <div class="form-group"><label class="form-label" for="giftNameInput">Подарок-символ из этой книги</label><input type="text" class="form-input" id="giftNameInput" placeholder="Например: Чёрная роза Зейда"/></div>
     <div class="grid-2">
       <div class="form-group"><label class="form-label" for="giftIconSelect">Иконка</label><select class="form-select" id="giftIconSelect"><option value="🥀">🥀 Роза</option><option value="🗝️">🗝️ Ключ</option><option value="🕯️">🕯️ Свеча</option><option value="🪶">🪶 Перо</option><option value="🍷">🍷 Бокал</option><option value="🖤">🖤 Сердце</option></select></div>
-      <div class="form-group"><label class="form-label" for="giftPlaceSelect">Куда поставить</label><select class="form-select" id="giftPlaceSelect"><option value="desk">На столик в комнате</option><option value="shelf">На полку в шкафу</option></select></div>
+      <div class="form-group"><label class="form-label" for="giftPlaceSelect">Куда поставить</label><select class="form-select" id="giftPlaceSelect"><option value="desk">В список «Читаю»</option><option value="shelf">На полку в шкафу</option></select></div>
     </div>
     <div class="action-buttons">
       <button type="button" class="btn-primary" id="saveGiftBtn">Забрать подарок</button>
@@ -661,18 +598,8 @@ function renderLibrary(){
 function renderNook(){
   const sessions=Array.isArray(state.readingSession)?state.readingSession:[];
   const active=sessions.find(s=>s.id===settings.activeReadingId)||sessions[0]||null;
-  document.getElementById('chairTitle').textContent=active?active.title:'Кресло свободно';
-  document.getElementById('chairAuthor').textContent=active?(active.author||'В процессе чтения'):'Нажми «Начать чтение»';
-
-  const deskItems=document.getElementById('deskItems');
-  const deskArtifacts=(state.artifacts||[]).filter(a=>a.place==='desk');
-  const parts=[];
-  sessions.forEach(s=>parts.push(`<div class="table-prop-pill"><span>📖</span><span>${escapeHtml(s.title)}</span></div>`));
-  deskArtifacts.forEach(a=>parts.push(`<div class="table-prop-pill gift"><span>${escapeHtml(a.icon||'🥀')}</span><span>${escapeHtml(a.name)}</span></div>`));
-  deskItems.innerHTML=parts.length?parts.join(''):'<span style="font-size:11.5px;color:rgba(255,244,220,0.78);">Свечи, чашка и место под подарок</span>';
-
   const cardsEl=document.getElementById('readingCards');
-  if(!sessions.length){cardsEl.innerHTML='';}
+  if(!sessions.length){cardsEl.innerHTML='<div class="reading-card"><div style="font-size:12.5px;color:var(--text-muted);">Пока ничего не читаешь. Нажми «Начать чтение».</div></div>';}
   else{
     cardsEl.innerHTML=sessions.map(s=>`<div class="reading-card ${active&&active.id===s.id?'active':''}" data-sid="${escapeHtml(s.id)}"><div class="reading-thumb">${s.coverUrl?`<img src="${escapeHtml(s.coverUrl)}" alt="">`:'<div class="no-cover">📖</div>'}</div><div style="flex:1;min-width:0;"><div class="reading-title">${escapeHtml(s.title)}</div><div class="reading-author">${escapeHtml(s.author||'—')}</div><button type="button" class="pill-btn finish" data-finish-session="${escapeHtml(s.id)}">Закончить чтение</button></div></div>`).join('');
     cardsEl.querySelectorAll('.reading-card').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('[data-finish-session]'))return;settings.activeReadingId=el.dataset.sid;saveSettings();renderNook();}));
@@ -692,7 +619,7 @@ function renderNook(){
 
   const artStrip=document.getElementById('artifactsStrip');
   const allArt=state.artifacts||[];
-  artStrip.innerHTML=allArt.length?'<span style="font-size:11px;color:var(--gold);">Подарки:</span>'+allArt.map(a=>`<span class="artifact-chip">${escapeHtml(a.icon||'🥀')} ${escapeHtml(a.name)} · ${a.place==='shelf'?'шкаф':'столик'}</span>`).join(''):'';
+  artStrip.innerHTML=allArt.length?'<span style="font-size:11px;color:var(--gold);">Подарки:</span>'+allArt.map(a=>`<span class="artifact-chip">${escapeHtml(a.icon||'🥀')} ${escapeHtml(a.name)} · ${a.place==='shelf'?'шкаф':'читаю'}</span>`).join(''):'';
 }
 
 function getFinishedBooksForJar(){const unique=new Map();library.forEach(b=>{const j=b.journal||{};if(j.finished||j.endDate){const k=bookUniqueKey(b);if(!unique.has(k))unique.set(k,b);}});return Array.from(unique.values());}
@@ -714,12 +641,12 @@ function renderSettings(){
   const scan=scanLegacyStorage();const keysLines=Object.entries(scan.allCounts).map(([k,v])=>escapeHtml(k)+' → '+escapeHtml(v)).join('<br>')||'Ключей Nocturne не найдено';
   container.innerHTML=`
     <div class="settings-section"><h3>Восстановление и импорт данных</h3><div class="settings-row"><div><div>Импорт библиотеки (CSV / JSON)</div><div class="settings-row-desc">Новые книги добавятся поверх существующих</div></div><button type="button" class="btn-primary" id="settingsImportBtn" style="width:auto;padding:10px 16px;">Выбрать файл</button></div><div class="settings-row"><div><div>Восстановить из старых ключей</div><div class="settings-row-desc">Склеить библиотеки и полки из прошлых версий</div></div><button type="button" class="btn-secondary" id="settingsRecoverBtn" style="padding:10px 14px;">Восстановить</button></div><div class="settings-row"><div><div>Экспорт резервной копии</div><div class="settings-row-desc">Книг в библиотеке: ${library.length}, на полках: ${state.books.length}</div></div><button type="button" class="btn-secondary" id="settingsExportBtn" style="padding:10px 14px;">Скачать JSON</button></div><div class="storage-keys-box">${keysLines}</div></div>
-    <div class="settings-section"><h3>Дерево полок и стола</h3><div class="wood-options" id="settingsWoodGrid">${Object.entries(WOOD_PALETTES).map(([k,label])=>`<button type="button" class="wood-option-s ${settings.wood===k?'active':''}" data-wood="${k}">${escapeHtml(label)}</button>`).join('')}</div></div>
+    <div class="settings-section"><h3>Дерево полок</h3><div class="wood-options" id="settingsWoodGrid">${Object.entries(WOOD_PALETTES).map(([k,label])=>`<button type="button" class="wood-option-s ${settings.wood===k?'active':''}" data-wood="${k}">${escapeHtml(label)}</button>`).join('')}</div></div>
     <div class="settings-section"><h3>Гирлянда на полках</h3><div class="theme-options" id="fairyColorGrid">${Object.entries(FAIRY_COLORS).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyColor||'amber')===k?'active':''}" data-fcolor="${k}">${escapeHtml(label)}</button>`).join('')}</div><div class="theme-options" id="fairyModeGrid" style="margin-top:10px;">${Object.entries(FAIRY_MODES).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyMode||'twinkle')===k?'active':''}" data-fmode="${k}">${escapeHtml(label)}</button>`).join('')}</div></div>`;
   document.getElementById('settingsImportBtn').addEventListener('click',()=>document.getElementById('importLibraryFileInput').click());
   document.getElementById('settingsRecoverBtn').addEventListener('click',()=>{recoverFromAllLegacy(true);renderLibrary();renderJar();renderNook();renderBookcase();updateStats();renderSettings();});
   document.getElementById('settingsExportBtn').addEventListener('click',exportBackup);
-  document.getElementById('settingsWoodGrid').addEventListener('click',e=>{const b=e.target.closest('[data-wood]');if(!b)return;settings.wood=b.dataset.wood;saveSettings();applyWoodStyle();renderBookcase();renderJar();renderNook();renderSettings();});
+  document.getElementById('settingsWoodGrid').addEventListener('click',e=>{const b=e.target.closest('[data-wood]');if(!b)return;settings.wood=b.dataset.wood;saveSettings();applyWoodStyle();renderBookcase();renderJar();renderSettings();});
   document.getElementById('fairyColorGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fcolor]');if(!b)return;settings.fairyColor=b.dataset.fcolor;saveSettings();applyFairyStyle();renderBookcase();renderSettings();});
   document.getElementById('fairyModeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fmode]');if(!b)return;settings.fairyMode=b.dataset.fmode;saveSettings();renderBookcase();renderSettings();});
 }
