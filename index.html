@@ -507,6 +507,19 @@ function isTitleMatch(queryTitle,candidateTitle){
   const needed=qTokens.length===1?1:Math.ceil(qTokens.length*0.5);
   return hits.length>=needed;
 }
+function looseTitleMatch(queryTitle,candidateTitle){
+  const qTokens=tokenizeMatch(queryTitle);
+  if(!qTokens.length)return true;
+  const cLower=String(candidateTitle||'').toLowerCase();
+  return qTokens.some(w=>cLower.includes(w));
+}
+function pickCoverFromOLDoc(doc){
+  if(doc.cover_i)return 'https://covers.openlibrary.org/b/id/'+doc.cover_i+'-L.jpg';
+  if(Array.isArray(doc.isbn)&&doc.isbn.length){
+    return 'https://covers.openlibrary.org/b/isbn/'+doc.isbn[0]+'-L.jpg';
+  }
+  return '';
+}
 function parseCSV(text){
   text=text.replace(/^\uFEFF/,'');const rows=[];let row=[];let field='';let inQ=false;
   for(let i=0;i<text.length;i++){const c=text[i];
@@ -541,41 +554,68 @@ function imageLoads(url){
     img.src=url;
   });
 }
+async function tryOpenLibrarySearch(q,matchTitle){
+  try{
+    const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=8&fields=title,author_name,cover_i,isbn,first_publish_year,number_of_pages_median');
+    if(!res.ok)return '';
+    const data=await res.json();
+    const docs=Array.isArray(data.docs)?data.docs:[];
+    const sorted=[
+      ...docs.filter(d=>d.cover_i&&(!matchTitle||isTitleMatch(matchTitle,d.title||''))),
+      ...docs.filter(d=>d.cover_i&&(!matchTitle||looseTitleMatch(matchTitle,d.title||'')))
+    ];
+    const seen=new Set();
+    for(const doc of sorted){
+      if(seen.has(doc.cover_i))continue;
+      seen.add(doc.cover_i);
+      const url=pickCoverFromOLDoc(doc);
+      if(url&&await imageLoads(url)){
+        debugLog('  ✅ OL ("'+(doc.title||'')+'"): '+url,'ok');
+        return url;
+      }
+    }
+  }catch(e){debugLog('  Ошибка OL Search: '+e.message,'err');}
+  return '';
+}
 async function findCover(book){
   const title=normalizeTitle(book.title);
   const author=(book.author||'').trim();
   const isbn=String(book.isbn||'').replace(/[^0-9Xx]/g,'').toUpperCase();
-  debugLog('🔍 Ищу: "'+title+'" | ISBN: '+(isbn||'—'));
+  debugLog('🔍 Ищу: "'+title+'" | Автор: "'+(author||'—')+'" | ISBN: '+(isbn||'—'));
 
   if(isbn&&(isbn.length===10||isbn.length===13)){
-    const olUrl='https://covers.openlibrary.org/b/isbn/'+isbn+'-L.jpg';
-    if(await imageLoads(olUrl))return {url:olUrl};
+    const directOl='https://covers.openlibrary.org/b/isbn/'+isbn+'-L.jpg';
+    if(await imageLoads(directOl))return {url:directOl};
+    debugLog('  → OL Search по ISBN: '+isbn);
+    const olByIsbn=await tryOpenLibrarySearch(isbn,'');
+    if(olByIsbn)return {url:olByIsbn};
   }
   if(title){
-    try{
-      const q=[title,author].filter(Boolean).join(' ');
-      const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=6');
-      if(res.ok){
-        const data=await res.json();
-        for(const doc of (data.docs||[])){
-          if(!doc.cover_i||!isTitleMatch(title,doc.title||''))continue;
-          const olCover='https://covers.openlibrary.org/b/id/'+doc.cover_i+'-L.jpg';
-          if(await imageLoads(olCover))return {url:olCover};
-        }
-      }
-    }catch(e){debugLog('  Ошибка OL Search: '+e.message,'err');}
+    debugLog('  → OL Search по названию: '+title);
+    const olByTitle=await tryOpenLibrarySearch(title,title);
+    if(olByTitle)return {url:olByTitle};
+  }
+  if(author&&title){
+    const lastName=author.split(/\s+/).pop();
+    const firstWord=tokenizeMatch(title)[0]||title.split(/\s+/)[0];
+    if(lastName&&firstWord){
+      const q=firstWord+' '+lastName;
+      debugLog('  → OL Search мягкий: '+q);
+      const olSoft=await tryOpenLibrarySearch(q,title);
+      if(olSoft)return {url:olSoft};
+    }
   }
   if(Date.now()<googleRateLimitedUntil){
     debugLog('  ⏭ Google Books на паузе (429)','info');
     return {url:''};
   }
-  const queries=[];
-  if(isbn&&(isbn.length===10||isbn.length===13))queries.push(isbn);
-  if(title)queries.push([title,author].filter(Boolean).join(' '));
-  for(const q of queries){
+  const gbQueries=[];
+  if(isbn&&(isbn.length===10||isbn.length===13))gbQueries.push(isbn);
+  if(title)gbQueries.push(title);
+  for(const q of gbQueries){
     try{
       debugLog('  → Google Books: '+q);
-      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=5');
+      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=6');
       if(res.status===429){
         googleRateLimitedUntil=Date.now()+90000;
         debugLog('  ⚠️ Google 429 — пауза 90 сек','err');
@@ -585,7 +625,7 @@ async function findCover(book){
       const data=await res.json();
       for(const item of (data.items||[])){
         const v=item.volumeInfo||{};
-        if(q!==isbn&&!isTitleMatch(title,v.title||''))continue;
+        if(q!==isbn&&!looseTitleMatch(title,v.title||''))continue;
         const u=cleanCoverUrl(v.imageLinks?.thumbnail||v.imageLinks?.smallThumbnail||'');
         if(u&&await imageLoads(u))return {url:u};
       }
@@ -615,8 +655,8 @@ async function loadCovers(){
     const res=await findCover(b);
     if(res.url){b.coverUrl=res.url;found++;debugLog('  ✅ НАШЁЛ!','ok');}
     done++;
-    if(done%3===0||done===total){saveLibrary();if(activeTab==='library')renderLibrary();showToast('Обложки: '+done+'/'+total+' (найдено: '+found+')');}
-    await delay(Date.now()<googleRateLimitedUntil?400:2500);
+    if(done%2===0||done===total){saveLibrary();if(activeTab==='library')renderLibrary();showToast('Обложки: '+done+'/'+total+' (найдено: '+found+')');}
+    await delay(Date.now()<googleRateLimitedUntil?350:1200);
   }
   stopBtn.remove();saveLibrary();if(activeTab==='library')renderLibrary();
   coversRunning=false;
@@ -626,9 +666,19 @@ async function loadCovers(){
 async function searchBooks(query){
   const out=[];
   const cleanQuery=normalizeTitle(query)||query;
-  if(Date.now()>=googleRateLimitedUntil){
+  try{
+    const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(cleanQuery)+'&limit=8');
+    if(res.ok){
+      const data=await res.json();
+      for(const doc of (data.docs||[])){
+        const isbn=Array.isArray(doc.isbn)?(doc.isbn[0]||''):'';
+        out.push({title:doc.title||'',authors:Array.isArray(doc.author_name)?doc.author_name.join(', '):'',publisher:Array.isArray(doc.publisher)?doc.publisher[0]:'',year:doc.first_publish_year?String(doc.first_publish_year):'',pages:doc.number_of_pages_median||'',isbn,genre:Array.isArray(doc.subject)?doc.subject[0]:'',coverUrl:pickCoverFromOLDoc(doc)});
+      }
+    }
+  }catch(_){}
+  if(Date.now()>=googleRateLimitedUntil&&out.length<5){
     try{
-      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(cleanQuery)+'&maxResults=8');
+      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(cleanQuery)+'&maxResults=6');
       if(res.status===429){googleRateLimitedUntil=Date.now()+90000;}
       else if(res.ok){
         const data=await res.json();
@@ -636,18 +686,6 @@ async function searchBooks(query){
           const v=item.volumeInfo||{};
           const isbn=(v.industryIdentifiers||[]).find(i=>i.type==='ISBN_13'||i.type==='ISBN_10')?.identifier||'';
           out.push({title:v.title||'',authors:(v.authors||[]).join(', '),publisher:v.publisher||'',year:(v.publishedDate||'').substring(0,4),pages:v.pageCount||'',isbn,genre:(v.categories||[])[0]||'',coverUrl:cleanCoverUrl(v.imageLinks?.thumbnail||v.imageLinks?.smallThumbnail||'')});
-        }
-      }
-    }catch(_){}
-  }
-  if(out.length<3){
-    try{
-      const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(cleanQuery)+'&limit=6');
-      if(res.ok){
-        const data=await res.json();
-        for(const doc of (data.docs||[])){
-          const isbn=Array.isArray(doc.isbn)?(doc.isbn[0]||''):'';
-          out.push({title:doc.title||'',authors:Array.isArray(doc.author_name)?doc.author_name.join(', '):'',publisher:Array.isArray(doc.publisher)?doc.publisher[0]:'',year:doc.first_publish_year?String(doc.first_publish_year):'',pages:doc.number_of_pages_median||'',isbn,genre:Array.isArray(doc.subject)?doc.subject[0]:'',coverUrl:doc.cover_i?'https://covers.openlibrary.org/b/id/'+doc.cover_i+'-L.jpg':''});
         }
       }
     }catch(_){}
