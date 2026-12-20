@@ -137,7 +137,7 @@ input,select,textarea{font-family:inherit;}
 .library-book-rating{font-size:10px;color:var(--gold);margin-top:2px;}
 .library-empty{grid-column:1/-1;text-align:center;color:var(--text-dim);font-style:italic;padding:40px 16px;border:1px dashed rgba(201,162,94,0.18);border-radius:var(--radius-md);}
 
-/* Series cards inside Library */
+/* Series cards inside Library (only books WITH a series) */
 .series-list{display:flex;flex-direction:column;gap:14px;}
 .series-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:16px;}
 .series-card-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
@@ -167,8 +167,14 @@ input,select,textarea{font-family:inherit;}
 .jar-cover img{width:100%;height:100%;object-fit:cover;display:block;}
 .jar-stars{margin-top:4px;font-size:10px;text-align:center;color:var(--gold);}
 
+/* Modal mode tabs inside book detail */
+.detail-mode-tabs{display:flex;gap:6px;margin:0 36px 14px 0;}
+.detail-mode-tab{padding:7px 12px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-muted);font-size:12px;font-weight:500;}
+.detail-mode-tab.active{background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;border-color:rgba(201,162,94,0.45);}
+.detail-pane.hidden{display:none;}
+
 /* Journal & 6 Emotions inside book detail */
-.journal-box{margin-top:14px;padding:14px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border-subtle);}
+.journal-box{padding:14px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border-subtle);}
 .journal-box h3{font-size:17px;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
 .days-pill{font-family:'Inter',sans-serif;font-size:11px;color:var(--text-main);background:rgba(166,38,59,0.28);border:1px solid rgba(201,162,94,0.35);padding:3px 9px;border-radius:999px;}
 .star-picker{display:flex;gap:6px;margin-bottom:12px;}
@@ -206,9 +212,8 @@ input,select,textarea{font-family:inherit;}
 .detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
 .detail-actions button{flex:1;min-width:120px;}
 
-.inline-url-editor{display:none;margin-top:14px;padding:14px;border-radius:14px;background:var(--bg-card);border:1px solid rgba(201,162,94,0.32);}
-.inline-url-editor.open{display:block;}
-.inline-url-editor h3{font-size:16px;color:var(--gold);margin-bottom:10px;}
+.photo-editor-box{padding:14px;border-radius:14px;background:var(--bg-card);border:1px solid rgba(201,162,94,0.32);}
+.photo-editor-box h3{font-size:16px;color:var(--gold);margin-bottom:10px;}
 .url-row{display:flex;gap:6px;align-items:center;}
 .url-row .form-input{flex:1;padding:9px 10px;font-size:13px;}
 .mini-url-btn{padding:9px 9px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--gold);font-size:11px;white-space:nowrap;}
@@ -494,79 +499,89 @@ input,select,textarea{font-family:inherit;}
 <div class="book-detail-modal" id="bookDetailModal">
   <div class="book-detail-content">
     <button type="button" class="book-detail-close" id="closeBookDetail">✕</button>
-    <div class="detail-side-tabs" id="detailSideTabs">
-      <button type="button" class="detail-side-tab active" data-side="cover">Обложка</button>
-      <button type="button" class="detail-side-tab" data-side="spine">Корешок</button>
-      <button type="button" class="detail-side-tab" data-side="back">Задняя</button>
+    <div class="detail-mode-tabs" id="detailModeTabs">
+      <button type="button" class="detail-mode-tab active" data-pane="card">Карточка</button>
+      <button type="button" class="detail-mode-tab" data-pane="journal">Дневник</button>
+      <button type="button" class="detail-mode-tab" data-pane="photos">Фото</button>
     </div>
-    <div class="book-detail-header">
-      <div class="book-detail-cover" id="bookDetailCover"></div>
-      <div class="book-detail-info">
-        <h2 class="book-detail-title" id="bookDetailTitle"></h2>
-        <div class="book-detail-author" id="bookDetailAuthor"></div>
-        <div class="book-detail-meta" id="bookDetailMeta"></div>
+
+    <div class="detail-pane" id="paneCard">
+      <div class="detail-side-tabs" id="detailSideTabs">
+        <button type="button" class="detail-side-tab active" data-side="cover">Обложка</button>
+        <button type="button" class="detail-side-tab" data-side="spine">Корешок</button>
+        <button type="button" class="detail-side-tab" data-side="back">Задняя</button>
+      </div>
+      <div class="book-detail-header">
+        <div class="book-detail-cover" id="bookDetailCover"></div>
+        <div class="book-detail-info">
+          <h2 class="book-detail-title" id="bookDetailTitle"></h2>
+          <div class="book-detail-author" id="bookDetailAuthor"></div>
+          <div class="book-detail-meta" id="bookDetailMeta"></div>
+        </div>
+      </div>
+      <button type="button" class="btn-secondary" id="detailToShelfBtn" style="width:100%;">📚 Поставить на полку</button>
+      <div class="detail-actions">
+        <button type="button" class="btn-secondary" id="detailSearchBtn">🔍 Найти обложку</button>
+        <button type="button" class="btn-danger" id="detailDeleteBtn">Удалить</button>
       </div>
     </div>
 
-    <div class="journal-box">
-      <h3>
-        <span>Журнал чтения и эмоции</span>
-        <span class="days-pill" id="readingDaysPill">Дни: —</span>
-      </h3>
-      <label class="check-inline">
-        <input type="checkbox" id="detailFinishedCheck"/>
-        <span>Прочитано (синхронизировать с «Банкой воспоминаний» и полкой)</span>
-      </label>
-      <div class="form-group">
-        <label class="form-label" for="detailSeriesInput">Серия</label>
-        <input type="text" class="form-input" id="detailSeriesInput" placeholder="Например: Восхитительная ведьма"/>
-      </div>
-      <div class="grid-2">
+    <div class="detail-pane hidden" id="paneJournal">
+      <div class="journal-box">
+        <h3>
+          <span>Журнал чтения и эмоции</span>
+          <span class="days-pill" id="readingDaysPill">Дни: —</span>
+        </h3>
+        <label class="check-inline">
+          <input type="checkbox" id="detailFinishedCheck"/>
+          <span>Прочитано (синхронизировать с «Банкой воспоминаний» и полкой)</span>
+        </label>
         <div class="form-group">
-          <label class="form-label" for="detailStartDate">Начало</label>
-          <input type="date" class="form-input" id="detailStartDate"/>
+          <label class="form-label" for="detailSeriesInput">Серия</label>
+          <input type="text" class="form-input" id="detailSeriesInput" placeholder="Например: Восхитительная ведьма"/>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="detailStartDate">Начало</label>
+            <input type="date" class="form-input" id="detailStartDate"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="detailEndDate">Конец</label>
+            <input type="date" class="form-input" id="detailEndDate"/>
+          </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="detailEndDate">Конец</label>
-          <input type="date" class="form-input" id="detailEndDate"/>
+          <label class="form-label">Общая оценка (1–5 звёзд)</label>
+          <div class="star-picker" id="detailStarPicker">
+            <button type="button" class="star-btn" data-star="1">★</button>
+            <button type="button" class="star-btn" data-star="2">★</button>
+            <button type="button" class="star-btn" data-star="3">★</button>
+            <button type="button" class="star-btn" data-star="4">★</button>
+            <button type="button" class="star-btn" data-star="5">★</button>
+          </div>
         </div>
+        <div class="emotions-grid" id="emotionsGrid"></div>
+        <button type="button" class="btn-primary" id="saveJournalBtn" style="margin-top:12px;">Сохранить журнал и эмоции</button>
       </div>
-      <div class="form-group">
-        <label class="form-label">Общая оценка (1–5 звёзд)</label>
-        <div class="star-picker" id="detailStarPicker">
-          <button type="button" class="star-btn" data-star="1">★</button>
-          <button type="button" class="star-btn" data-star="2">★</button>
-          <button type="button" class="star-btn" data-star="3">★</button>
-          <button type="button" class="star-btn" data-star="4">★</button>
-          <button type="button" class="star-btn" data-star="5">★</button>
-        </div>
-      </div>
-      <div class="emotions-grid" id="emotionsGrid"></div>
-      <button type="button" class="btn-primary" id="saveJournalBtn" style="margin-top:12px;">Сохранить журнал и эмоции</button>
     </div>
 
-    <button type="button" class="btn-secondary" id="detailToShelfBtn" style="width:100%;margin-top:10px;">📚 Поставить на полку</button>
-    <div class="detail-actions">
-      <button type="button" class="btn-secondary" id="detailImagesBtn">🖼 Вставить URL (3)</button>
-      <button type="button" class="btn-secondary" id="detailSearchBtn">🔍 Найти обложку</button>
-      <button type="button" class="btn-danger" id="detailDeleteBtn">Удалить</button>
-    </div>
-
-    <div class="inline-url-editor" id="inlineUrlEditor">
-      <h3>Ссылки на стороны книги</h3>
-      <div class="form-group">
-        <label class="form-label" for="inlineCoverUrl">Обложка (URL)</label>
-        <div class="url-row"><input type="url" class="form-input" id="inlineCoverUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineCoverUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineCoverUrl">✕</button></div>
+    <div class="detail-pane hidden" id="panePhotos">
+      <div class="photo-editor-box">
+        <h3>Ссылки на стороны книги</h3>
+        <div class="form-group">
+          <label class="form-label" for="inlineCoverUrl">Обложка (URL)</label>
+          <div class="url-row"><input type="url" class="form-input" id="inlineCoverUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineCoverUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineCoverUrl">✕</button></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inlineSpineUrl">Корешок (URL)</label>
+          <div class="url-row"><input type="url" class="form-input" id="inlineSpineUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineSpineUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineSpineUrl">✕</button></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inlineBackUrl">Задняя сторона (URL)</label>
+          <div class="url-row"><input type="url" class="form-input" id="inlineBackUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineBackUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineBackUrl">✕</button></div>
+        </div>
+        <button type="button" class="btn-primary" id="saveInlineUrlsBtn">Применить ссылки</button>
       </div>
-      <div class="form-group">
-        <label class="form-label" for="inlineSpineUrl">Корешок (URL)</label>
-        <div class="url-row"><input type="url" class="form-input" id="inlineSpineUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineSpineUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineSpineUrl">✕</button></div>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="inlineBackUrl">Задняя сторона (URL)</label>
-        <div class="url-row"><input type="url" class="form-input" id="inlineBackUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineBackUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineBackUrl">✕</button></div>
-      </div>
-      <button type="button" class="btn-primary" id="saveInlineUrlsBtn">Применить ссылки</button>
     </div>
   </div>
 </div>
@@ -659,7 +674,7 @@ function findMatchingLibraryBook(title,author=''){
     ||null;
 }
 
-function syncFinishedStatusToLibrary({id,title,author,status,shelfId,coverUrl,spineUrl,backCoverUrl,series,genre,pages,notes}){
+function syncFinishedStatusToLibrary({id,title,author,status,shelfId,coverUrl,spineUrl,backCoverUrl,series,genre,pages}){
   const t=String(title||'').trim();
   if(!t)return;
   const libBook=findMatchingLibraryBook(t,author);
@@ -680,19 +695,8 @@ function syncFinishedStatusToLibrary({id,title,author,status,shelfId,coverUrl,sp
   }else if(status==='finished'&&shelfId){
     library.push({
       id:'lib-shelf-'+(id||Date.now()),
-      title:t,
-      author:author||'',
-      series:series||'',
-      publisher:'',
-      year:'',
-      pages:pages||'',
-      isbn:'',
-      genre:genre||'',
-      rating:'',
-      readTime:'',
-      coverUrl:cleanCoverUrl(coverUrl||''),
-      spineUrl:cleanCoverUrl(spineUrl||''),
-      backCoverUrl:cleanCoverUrl(backCoverUrl||''),
+      title:t,author:author||'',series:series||'',publisher:'',year:'',pages:pages||'',isbn:'',genre:genre||'',rating:'',readTime:'',
+      coverUrl:cleanCoverUrl(coverUrl||''),spineUrl:cleanCoverUrl(spineUrl||''),backCoverUrl:cleanCoverUrl(backCoverUrl||''),
       journal:{...defaultJournal({}),finished:true,endDate:todayIsoDate()}
     });
     saveLibrary();
@@ -738,7 +742,8 @@ recoverFromAllLegacy(false);
 let settings=loadSettings();
 let activeTab='shelf';let librarySubtab='all';let seriesSortMode='volume-asc';
 let longPressTimer=null;let suppressClick=false;
-let currentBookId=null;let currentDetailSide='cover';let reorderMode=false;let drag=null;
+let currentBookId=null;let currentDetailSide='cover';let currentDetailPane='card';
+let reorderMode=false;let drag=null;
 let librarySearchQuery='';let lastQuoteTheme=null;
 let draftJournal=defaultJournal({});
 
@@ -812,8 +817,16 @@ function renderLibrary(){
   if(librarySubtab==='series'){
     grid.classList.add('hidden');seriesList.classList.remove('hidden');
     const groups=new Map();
-    list.forEach(b=>{const name=(b.series||'').trim()||'Без серии';if(!groups.has(name))groups.set(name,[]);groups.get(name).push(b);});
-    if(!groups.size){seriesList.innerHTML='<div class="library-empty">Серий пока нет</div>';return;}
+    list.forEach(b=>{
+      const name=(b.series||'').trim();
+      if(!name)return; // Книги без серии во вкладку «Серии» не попадают
+      if(!groups.has(name))groups.set(name,[]);
+      groups.get(name).push(b);
+    });
+    if(!groups.size){
+      seriesList.innerHTML='<div class="library-empty">Серий пока нет. Укажите серию в карточке книги (вкладка «Дневник») или при добавлении.</div>';
+      return;
+    }
     seriesList.innerHTML=Array.from(groups.entries()).map(([name,books])=>{
       const sorted=sortSeriesBooks(books,seriesSortMode);
       return `
@@ -870,7 +883,7 @@ function renderJar(){
   const jarGrid=document.getElementById('jarGrid');
   const finished=getFinishedBooksForJar();
   document.getElementById('jarCount').textContent=finished.length+' прочитанных томов';
-  if(!finished.length){jarGrid.innerHTML='<div class="library-empty">Отметьте книгу как «Прочитано» на полке или в журнале — и она появится в банке.</div>';return;}
+  if(!finished.length){jarGrid.innerHTML='<div class="library-empty">Отметьте книгу как «Прочитано» на полке или в дневнике — и она появится в банке.</div>';return;}
   jarGrid.innerHTML=finished.map(b=>{
     const stars=Number(b.journal&&b.journal.stars||0);
     return `<div class="jar-item" data-id="${escapeHtml(b.id)}"><div class="jar-cover">${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="" loading="lazy">`:'<div class="no-cover">📖</div>'}</div>${stars?`<div class="jar-stars">${'★'.repeat(stars)}</div>`:''}</div>`;
@@ -894,11 +907,20 @@ function renderJournalControls(){
   }));
 }
 
+function setDetailPane(pane){
+  currentDetailPane=pane;
+  document.querySelectorAll('#detailModeTabs .detail-mode-tab').forEach(t=>t.classList.toggle('active',t.dataset.pane===pane));
+  document.getElementById('paneCard').classList.toggle('hidden',pane!=='card');
+  document.getElementById('paneJournal').classList.toggle('hidden',pane!=='journal');
+  document.getElementById('panePhotos').classList.toggle('hidden',pane!=='photos');
+}
+
 function renderDetailSideImage(b){const url=currentDetailSide==='spine'?b.spineUrl:(currentDetailSide==='back'?b.backCoverUrl:b.coverUrl);const cover=document.getElementById('bookDetailCover');cover.innerHTML=url?`<img src="${escapeHtml(url)}" alt="" onerror="this.parentElement.innerHTML='<div class=\\'no-cover\\'>📖</div>'">`:'<div class="no-cover">'+(currentDetailSide==='spine'?'📏':currentDetailSide==='back'?'🔙':'📖')+'</div>';document.querySelectorAll('#detailSideTabs .detail-side-tab').forEach(t=>t.classList.toggle('active',t.dataset.side===currentDetailSide));}
+
 function openBookDetail(id){
   const b=library.find(x=>x.id===id);if(!b)return;
   currentBookId=id;currentDetailSide='cover';
-  document.getElementById('inlineUrlEditor').classList.remove('open');
+  setDetailPane('card');
   document.getElementById('bookDetailTitle').textContent=b.title;
   document.getElementById('bookDetailAuthor').textContent=b.author||'Автор не указан';
   renderDetailSideImage(b);
@@ -914,6 +936,9 @@ function openBookDetail(id){
   document.getElementById('detailSeriesInput').value=b.series||'';
   document.getElementById('detailStartDate').value=draftJournal.startDate||'';
   document.getElementById('detailEndDate').value=draftJournal.endDate||'';
+  document.getElementById('inlineCoverUrl').value=b.coverUrl||'';
+  document.getElementById('inlineSpineUrl').value=b.spineUrl||'';
+  document.getElementById('inlineBackUrl').value=b.backCoverUrl||'';
   renderJournalControls();
   document.getElementById('bookDetailModal').classList.add('open');
 }
@@ -997,6 +1022,7 @@ document.getElementById('closeActionModal').addEventListener('click',()=>documen
 document.getElementById('closeBookDetail').addEventListener('click',()=>document.getElementById('bookDetailModal').classList.remove('open'));
 document.getElementById('closeMoveToShelfModal').addEventListener('click',()=>document.getElementById('moveToShelfModal').classList.remove('open'));
 document.getElementById('closeLibraryBookModal').addEventListener('click',()=>document.getElementById('libraryBookModal').classList.remove('open'));
+document.getElementById('detailModeTabs').addEventListener('click',e=>{const btn=e.target.closest('.detail-mode-tab');if(!btn)return;setDetailPane(btn.dataset.pane);});
 document.getElementById('detailSideTabs').addEventListener('click',e=>{const t=e.target.closest('.detail-side-tab');if(!t)return;const b=library.find(x=>x.id===currentBookId);if(!b)return;currentDetailSide=t.dataset.side;renderDetailSideImage(b);});
 document.getElementById('detailStartDate').addEventListener('change',renderJournalControls);
 document.getElementById('detailEndDate').addEventListener('change',()=>{
@@ -1017,8 +1043,7 @@ document.getElementById('saveJournalBtn').addEventListener('click',()=>{
   syncLibraryFinishedToShelves(b);
   updateStats();renderBookcase();renderLibrary();renderJar();showToast('Журнал и статус синхронизированы');
 });
-document.getElementById('detailImagesBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;const box=document.getElementById('inlineUrlEditor');document.getElementById('inlineCoverUrl').value=b.coverUrl||'';document.getElementById('inlineSpineUrl').value=b.spineUrl||'';document.getElementById('inlineBackUrl').value=b.backCoverUrl||'';box.classList.toggle('open');});
-document.getElementById('saveInlineUrlsBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;b.coverUrl=cleanCoverUrl(document.getElementById('inlineCoverUrl').value);b.spineUrl=cleanCoverUrl(document.getElementById('inlineSpineUrl').value);b.backCoverUrl=cleanCoverUrl(document.getElementById('inlineBackUrl').value);saveLibrary();renderLibrary();renderJar();renderDetailSideImage(b);document.getElementById('inlineUrlEditor').classList.remove('open');showToast('Ссылки сохранены');});
+document.getElementById('saveInlineUrlsBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;b.coverUrl=cleanCoverUrl(document.getElementById('inlineCoverUrl').value);b.spineUrl=cleanCoverUrl(document.getElementById('inlineSpineUrl').value);b.backCoverUrl=cleanCoverUrl(document.getElementById('inlineBackUrl').value);saveLibrary();renderLibrary();renderJar();renderDetailSideImage(b);setDetailPane('card');showToast('Ссылки сохранены');});
 document.getElementById('addLibraryBookBtn').addEventListener('click',()=>{['libTitle','libAuthor','libSeries','libPublisher','libYear','libPages','libISBN','libGenre','libCoverUrl'].forEach(id=>document.getElementById(id).value='');document.getElementById('librarySearchResults').classList.add('hidden');document.getElementById('libraryBookModal').classList.add('open');});
 document.getElementById('libraryBookForm').addEventListener('submit',e=>{e.preventDefault();const book={id:'lib-'+Date.now(),title:document.getElementById('libTitle').value.trim(),author:document.getElementById('libAuthor').value.trim(),series:document.getElementById('libSeries').value.trim(),publisher:document.getElementById('libPublisher').value.trim(),year:document.getElementById('libYear').value.trim(),pages:document.getElementById('libPages').value,isbn:document.getElementById('libISBN').value.trim(),genre:document.getElementById('libGenre').value.trim(),coverUrl:cleanCoverUrl(document.getElementById('libCoverUrl').value.trim()),spineUrl:'',backCoverUrl:'',rating:'',readTime:'',journal:defaultJournal({})};if(!book.title)return showToast('Введите название');library.push(book);saveLibrary();renderLibrary();document.getElementById('libraryBookModal').classList.remove('open');showToast('Книга добавлена');});
 document.getElementById('searchLibraryBookBtn').addEventListener('click',()=>{const q=document.getElementById('libTitle').value.trim();if(!q)return showToast('Введите название');showSearchResults(q,'librarySearchResults','libraryBookForm');});
