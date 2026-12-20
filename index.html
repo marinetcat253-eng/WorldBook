@@ -17,7 +17,7 @@
   --safe-bottom:env(safe-area-inset-bottom,16px);--safe-top:env(safe-area-inset-top,12px);
   --ambient-bg:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(120,24,42,0.22),transparent 62%),linear-gradient(180deg,#0f0a10 0%,#080508 55%,#050406 100%);
   --plank-top:#cf9f63;--plank-front-light:#ae7d45;--plank-front:#875a2c;--plank-dark:#462b12;
-  --wood-grain:repeating-linear-gradient(90deg,rgba(255,235,200,0.06) 0px,rgba(255,235,200,0.06) 2px,transparent 2px,transparent 9px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.42' numOctaves='4' seed='11'/%3E%3C/filter%3E%3Crect width='320' height='64' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
+  --wood-grain:repeating-linear-gradient(0deg,rgba(255,236,204,0.08) 0px,rgba(255,236,204,0.08) 1.5px,transparent 1.5px,transparent 6px),repeating-linear-gradient(0deg,rgba(24,11,4,0.22) 0px,rgba(24,11,4,0.22) 1px,transparent 1px,transparent 11px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='72'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.24 0.022' numOctaves='4' seed='11'/%3E%3C/filter%3E%3Crect width='360' height='72' filter='url(%23n)' opacity='0.44'/%3E%3C/svg%3E");
   --spark-color:rgba(201,162,94,0.5);--fairy-tint:rgba(255,196,98,0.09);--fairy-shadow:rgba(0,0,0,0.75);
   --room-bg-url:none;
 }
@@ -26,12 +26,12 @@ body[data-theme="day"]{--spark-color:rgba(235,196,125,0.55);--ambient-bg:radial-
 body[data-theme="evening"]{--spark-color:rgba(214,84,112,0.55);--ambient-bg:radial-gradient(ellipse 78% 58% at 50% 4%,rgba(150,30,54,0.24),transparent 58%),linear-gradient(180deg,#190a10 0%,#0d0609 58%,#070406 100%);}
 body[data-theme="night"]{--spark-color:rgba(196,68,128,0.52);--ambient-bg:radial-gradient(ellipse 70% 50% at 50% 6%,rgba(110,20,40,0.22),transparent 56%),linear-gradient(180deg,#0e0812 0%,#08050b 55%,#040305 100%);}
 
-body[data-wood="oak"]{--plank-top:#cf9f63;--plank-front-light:#ae7d45;--plank-front:#875a2c;--plank-dark:#462b12;}
-body[data-wood="walnut"]{--plank-top:#8c633d;--plank-front-light:#6d4929;--plank-front:#4f3219;--plank-dark:#261509;}
-body[data-wood="ebony"]{--plank-top:#4e464c;--plank-front-light:#352f34;--plank-front:#231f23;--plank-dark:#0e0c0e;}
-body[data-wood="ash"]{--plank-top:#d8ccb2;--plank-front-light:#b9aa8c;--plank-front:#968668;--plank-dark:#544833;}
-body[data-wood="mahogany"]{--plank-top:#9b5540;--plank-front-light:#783c2b;--plank-front:#59291c;--plank-dark:#2c1008;}
-body[data-wood="cherry"]{--plank-top:#a86743;--plank-front-light:#854b2d;--plank-front:#64351d;--plank-dark:#331609;}
+body[data-wood="oak"]{--plank-top:#d8a96c;--plank-front-light:#b68349;--plank-front:#8e5f2e;--plank-dark:#4c2f14;}
+body[data-wood="walnut"]{--plank-top:#9a6d45;--plank-front-light:#765030;--plank-front:#56371e;--plank-dark:#2a170a;}
+body[data-wood="ebony"]{--plank-top:#5a5057;--plank-front-light:#3c353b;--plank-front:#282328;--plank-dark:#110e11;}
+body[data-wood="ash"]{--plank-top:#e1d5bc;--plank-front-light:#c2b294;--plank-front:#9e8d6e;--plank-dark:#5a4d37;}
+body[data-wood="mahogany"]{--plank-top:#ab5f47;--plank-front-light:#84432f;--plank-front:#612d1e;--plank-dark:#301209;}
+body[data-wood="cherry"]{--plank-top:#b7724b;--plank-front-light:#905332;--plank-front:#6c3a1f;--plank-dark:#37180a;}
 
 body[data-fairy="amber"]{--fairy-tint:rgba(255,196,98,0.09);}
 body[data-fairy="warm-white"]{--fairy-tint:rgba(255,248,232,0.08);}
@@ -91,14 +91,14 @@ input,select,textarea{font-family:inherit;}
 .tab-panel.hidden{display:none;}
 
 /* Shelves */
-.bookcase{position:relative;background:linear-gradient(180deg,#130e0b 0%,#17110d 45%,#100c09 100%);border-radius:12px;padding:18px 10px 30px;box-shadow:inset 0 0 65px rgba(0,0,0,0.9),0 14px 36px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.04);}
+.bookcase{position:relative;background:linear-gradient(180deg,#15100c 0%,#1a140f 45%,#120d0a 100%);border-radius:12px;padding:18px 10px 30px;box-shadow:inset 0 0 65px rgba(0,0,0,0.9),0 14px 36px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.04);}
 .shelf-unit{position:relative;margin-bottom:50px;}
 .shelf-unit:last-child{margin-bottom:6px;}
 .shelf-label{display:flex;justify-content:space-between;padding:0 14px 6px;font-size:10px;color:rgba(201,162,94,0.65);letter-spacing:0.14em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;}
 .shelf-row{position:relative;z-index:7;min-height:220px;padding:20px 0 0;margin-bottom:-7px;background:linear-gradient(90deg,rgba(0,0,0,0.62) 0%,rgba(0,0,0,0) 8%,rgba(0,0,0,0) 92%,rgba(0,0,0,0.62) 100%),radial-gradient(ellipse at 50% 100%,var(--fairy-tint),transparent 62%),linear-gradient(180deg,#0b0806 0%,#140f0c 58%,rgba(10,7,6,0.92) 86%,rgba(10,7,6,0) 100%);box-shadow:inset 0 18px 28px rgba(0,0,0,0.82);}
 .shelf-plank-wrap{position:relative;height:38px;margin:0 4px;z-index:6;}
-.shelf-plank-top{position:absolute;top:0;left:0;right:0;height:18px;clip-path:polygon(3.2% 0,96.8% 0,100% 100%,0 100%);background:var(--wood-grain),linear-gradient(180deg,rgba(10,6,2,0.62) 0%,rgba(10,6,2,0.18) 55%,rgba(255,235,195,0.14) 100%),linear-gradient(90deg,rgba(0,0,0,0.35),transparent 18%,transparent 82%,rgba(0,0,0,0.35)),linear-gradient(180deg,var(--plank-top) 0%,var(--plank-front-light) 100%);}
-.shelf-plank-front{position:absolute;top:18px;left:0;right:0;height:20px;border-radius:0 0 5px 5px;background:var(--wood-grain),linear-gradient(180deg,rgba(255,235,195,0.14) 0%,transparent 24%,rgba(0,0,0,0.45) 100%),linear-gradient(180deg,var(--plank-front-light) 0%,var(--plank-front) 48%,var(--plank-dark) 100%);box-shadow:0 12px 22px rgba(0,0,0,0.92),0 26px 46px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,240,210,0.2);}
+.shelf-plank-top{position:absolute;top:0;left:0;right:0;height:18px;clip-path:polygon(3.2% 0,96.8% 0,100% 100%,0 100%);background:var(--wood-grain),linear-gradient(180deg,rgba(12,7,3,0.42) 0%,rgba(12,7,3,0.12) 55%,rgba(255,236,198,0.18) 100%),linear-gradient(90deg,rgba(0,0,0,0.28),transparent 18%,transparent 82%,rgba(0,0,0,0.28)),linear-gradient(180deg,var(--plank-top) 0%,var(--plank-front-light) 100%);}
+.shelf-plank-front{position:absolute;top:18px;left:0;right:0;height:20px;border-radius:0 0 5px 5px;background:var(--wood-grain),linear-gradient(180deg,rgba(255,238,204,0.22) 0%,transparent 22%,rgba(0,0,0,0.38) 100%),linear-gradient(180deg,var(--plank-front-light) 0%,var(--plank-front) 50%,var(--plank-dark) 100%);box-shadow:0 12px 22px rgba(0,0,0,0.92),0 26px 46px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,244,218,0.28);}
 .contact-shadow{position:absolute;top:2px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(6,4,2,0.78) 0%,rgba(6,4,2,0.35) 50%,transparent 80%);filter:blur(1.5px);pointer-events:none;}
 .shelf-tags{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:12;display:flex;gap:8px;pointer-events:none;}
 .shelf-tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:10px;color:#4a3413;background:linear-gradient(180deg,#f2e3b6 0%,#d9c48e 60%,#c3ab72 100%);padding:1px 8px 2px;border-radius:2px;border:1px solid rgba(120,90,40,0.55);white-space:nowrap;}
@@ -177,8 +177,8 @@ input,select,textarea{font-family:inherit;}
 
 /* Close-up Dark Romance Study Scene (Ref #4) */
 .nook-wrap{padding:10px 0;}
-.study-scene{position:relative;border-radius:26px;overflow:hidden;min-height:470px;border:1px solid rgba(201,162,94,0.26);box-shadow:0 28px 70px rgba(0,0,0,0.88);background:radial-gradient(ellipse 65% 45% at 68% 36%,rgba(255,204,126,0.18),transparent 62%),repeating-linear-gradient(90deg,rgba(201,162,94,0.03) 0 2px,transparent 2px 34px),linear-gradient(180deg,#090708 0%,#151011 45%,#0b0708 100%);}
-.room-photo-layer{position:absolute;inset:0;background-image:var(--room-bg-url);background-size:cover;background-position:center 38%;opacity:0.42;filter:contrast(1.06) saturate(0.95);pointer-events:none;}
+.study-scene{position:relative;border-radius:26px;overflow:hidden;min-height:480px;border:1px solid rgba(201,162,94,0.26);box-shadow:0 28px 70px rgba(0,0,0,0.88);background:radial-gradient(ellipse 65% 45% at 68% 36%,rgba(255,204,126,0.18),transparent 62%),repeating-linear-gradient(90deg,rgba(201,162,94,0.03) 0 2px,transparent 2px 34px),linear-gradient(180deg,#090708 0%,#151011 45%,#0b0708 100%);}
+.room-photo-layer{position:absolute;inset:0;background-image:var(--room-bg-url);background-size:cover;background-position:center 38%;opacity:0.58;filter:contrast(1.06) saturate(0.96);pointer-events:none;}
 .study-windows{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;padding:0 4%;}
 .study-window{width:13%;height:86%;margin-top:4%;border:2px solid rgba(215,195,175,0.14);background:linear-gradient(180deg,rgba(145,158,176,0.13),rgba(30,28,34,0.06));box-shadow:inset 0 0 28px rgba(0,0,0,0.75);}
 .study-chandelier{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0.88;}
@@ -231,7 +231,7 @@ input,select,textarea{font-family:inherit;}
 .jar-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
 .jar-title{font-size:24px;font-weight:600;}
 .jar-subtitle{font-size:12px;color:var(--gold);}
-.jar-cabinet{background:linear-gradient(180deg,#130e0b 0%,#17110d 50%,#100c09 100%);border-radius:16px;padding:22px 12px 14px;border:1px solid rgba(255,255,255,0.05);box-shadow:inset 0 0 65px rgba(0,0,0,0.92);}
+.jar-cabinet{background:linear-gradient(180deg,#15100c 0%,#1a140f 50%,#120d0a 100%);border-radius:16px;padding:22px 12px 14px;border:1px solid rgba(255,255,255,0.05);box-shadow:inset 0 0 65px rgba(0,0,0,0.92);}
 .jars-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px;padding:8px 12px 0;}
 .jar-slot{display:flex;flex-direction:column;align-items:center;}
 .jar-cork{width:96px;height:26px;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#7c5832 0%,#c79c68 35%,#9a7043 72%,#5c3e20 100%);border:1px solid rgba(245,215,175,0.35);box-shadow:0 4px 10px rgba(0,0,0,0.75);z-index:3;}
@@ -348,12 +348,12 @@ input,select,textarea{font-family:inherit;}
       <div class="cabinet-picker-card" id="firstTimeWoodCard">
         <div class="picker-section-title"><span>Цвет дерева полок</span><span id="selectedWoodLabel">Тёплый дуб</span></div>
         <div class="wood-row" id="welcomeWoodRow">
-          <button type="button" class="wood-option active" data-wood="oak"><span class="wood-swatch" style="background:linear-gradient(135deg,#cf9f63,#462b12)"></span><span>Тёплый дуб</span></button>
-          <button type="button" class="wood-option" data-wood="walnut"><span class="wood-swatch" style="background:linear-gradient(135deg,#8c633d,#261509)"></span><span>Тёмный орех</span></button>
-          <button type="button" class="wood-option" data-wood="ebony"><span class="wood-swatch" style="background:linear-gradient(135deg,#4e464c,#0e0c0e)"></span><span>Эбеновое</span></button>
-          <button type="button" class="wood-option" data-wood="ash"><span class="wood-swatch" style="background:linear-gradient(135deg,#d8ccb2,#544833)"></span><span>Ясень</span></button>
-          <button type="button" class="wood-option" data-wood="mahogany"><span class="wood-swatch" style="background:linear-gradient(135deg,#9b5540,#2c1008)"></span><span>Красное дерево</span></button>
-          <button type="button" class="wood-option" data-wood="cherry"><span class="wood-swatch" style="background:linear-gradient(135deg,#a86743,#331609)"></span><span>Вишня</span></button>
+          <button type="button" class="wood-option active" data-wood="oak"><span class="wood-swatch" style="background:linear-gradient(135deg,#d8a96c,#4c2f14)"></span><span>Тёплый дуб</span></button>
+          <button type="button" class="wood-option" data-wood="walnut"><span class="wood-swatch" style="background:linear-gradient(135deg,#9a6d45,#2a170a)"></span><span>Тёмный орех</span></button>
+          <button type="button" class="wood-option" data-wood="ebony"><span class="wood-swatch" style="background:linear-gradient(135deg,#5a5057,#110e11)"></span><span>Эбеновое</span></button>
+          <button type="button" class="wood-option" data-wood="ash"><span class="wood-swatch" style="background:linear-gradient(135deg,#e1d5bc,#5a4d37)"></span><span>Ясень</span></button>
+          <button type="button" class="wood-option" data-wood="mahogany"><span class="wood-swatch" style="background:linear-gradient(135deg,#ab5f47,#301209)"></span><span>Красное дерево</span></button>
+          <button type="button" class="wood-option" data-wood="cherry"><span class="wood-swatch" style="background:linear-gradient(135deg,#b7724b,#37180a)"></span><span>Вишня</span></button>
         </div>
       </div>
       <div class="welcome-stats">
@@ -438,7 +438,8 @@ input,select,textarea{font-family:inherit;}
           <div class="study-hud">
             <h2 class="study-hud-title">Кабинет у камина</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-secondary" id="setRoomBgBtn" style="padding:9px 13px;font-size:12px;">🖼 Фон-арт</button>
+              <button type="button" class="btn-secondary" id="uploadRoomBgBtn" style="padding:9px 13px;font-size:12px;">🖼 Загрузить арт</button>
+              <button type="button" class="btn-secondary" id="setRoomBgBtn" style="padding:9px 13px;font-size:12px;">🔗 Ссылка</button>
               <button type="button" class="btn-primary" id="startReadingFromDeskBtn" style="width:auto;padding:9px 15px;font-size:12.5px;">Начать чтение</button>
             </div>
           </div>
@@ -494,6 +495,7 @@ input,select,textarea{font-family:inherit;}
   </div>
 </div>
 
+<input type="file" id="roomBgFileInput" accept="image/*" style="display:none"/>
 <input type="file" id="importLibraryFileInput" accept=".csv,.json,text/csv,application/json" style="display:none"/>
 <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх">↑</button>
 
@@ -562,6 +564,7 @@ input,select,textarea{font-family:inherit;}
 const STORAGE_KEY='nocturne_shelf_v34';
 const SETTINGS_KEY='nocturne_settings_v34';
 const LIBRARY_KEY='nocturne_library_v19';
+const ROOM_BG_KEY='nocturne_room_bg_v1';
 const JAR_CAPACITY=10;
 const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези',tags:[]}],books:[],readingSession:[],artifacts:[]};
 const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false,entered:false,activeTab:'shelf',activeReadingId:null,roomBgUrl:''};
@@ -609,7 +612,11 @@ let librarySubtab='all';let seriesSortMode='volume-asc';let longPressTimer=null;
 let currentBookId=null;let currentDetailSide='cover';let reorderMode=false;let drag=null;
 let librarySearchQuery='';let lastQuoteTheme=null;let draftJournal=defaultJournal({});let pendingFinishLibId=null;
 
-function applyRoomBg(){document.documentElement.style.setProperty('--room-bg-url',settings.roomBgUrl?`url("${settings.roomBgUrl.replace(/"/g,'')}")`:'none');}
+function getRoomBg(){try{return localStorage.getItem(ROOM_BG_KEY)||settings.roomBgUrl||'';}catch(_){return settings.roomBgUrl||'';}}
+function setRoomBg(val){const cleaned=val&&val.startsWith('data:')?val:cleanCoverUrl(val||'');settings.roomBgUrl=cleaned.startsWith('data:')?'':cleaned;saveSettings();try{if(cleaned)localStorage.setItem(ROOM_BG_KEY,cleaned);else localStorage.removeItem(ROOM_BG_KEY);}catch(_){showToast('Файл великоват для кэша, но применён для сессии');}applyRoomBg();}
+function applyRoomBg(){const bg=getRoomBg();document.documentElement.style.setProperty('--room-bg-url',bg?`url("${bg.replace(/"/g,'')}")`:'none');}
+function compressImageFile(file,maxW=1280,quality=0.82){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,maxW/img.width);const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality));};img.onerror=reject;img.src=reader.result;};reader.onerror=reject;reader.readAsDataURL(file);});}
+
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2600);}
 function detectTimePeriod(){const h=new Date().getHours();if(h>=5&&h<12)return'morning';if(h>=12&&h<17)return'day';if(h>=17&&h<23)return'evening';return'night';}
 function normalizePose(p){if(p==='lean')return 'lean-left';return POSES.indexOf(p)!==-1?p:'stand';}
@@ -623,7 +630,7 @@ function extractVolumeNumber(book){const sources=[book.title,book.notes,book.ser
 function sortSeriesBooks(books,mode=seriesSortMode){const copy=[...books];copy.sort((a,b)=>{if(mode==='title-asc')return a.title.localeCompare(b.title,'ru');if(mode==='year-asc')return (parseInt(a.year,10)||9999)-(parseInt(b.year,10)||9999)||a.title.localeCompare(b.title,'ru');const va=extractVolumeNumber(a),vb=extractVolumeNumber(b);if(va!==vb)return mode==='volume-desc'?vb-va:va-vb;return (parseInt(a.year,10)||9999)-(parseInt(b.year,10)||9999)||a.title.localeCompare(b.title,'ru');});return copy;}
 function mergeBooks(newBooks){const map=new Map();library.forEach(b=>map.set(dedupeKey(b),b));let added=0,updated=0;newBooks.forEach(nb=>{const k=dedupeKey(nb);if(map.has(k)){const old=map.get(k);['author','series','publisher','year','pages','genre','rating','readTime','spineUrl','backCoverUrl','coverUrl'].forEach(f=>{if(!old[f]&&nb[f])old[f]=nb[f];});updated++;}else{nb.journal=defaultJournal(nb);map.set(k,nb);library.push(nb);added++;}});return{added,updated};}
 function handleLibraryFile(file){const r=new FileReader();r.onload=ev=>{try{const text=String(ev.target.result);let newBooks=[];const isJson=file.name.toLowerCase().endsWith('.json')||/^\s*[\[{]/.test(text);if(isJson){const data=JSON.parse(text);const arr=Array.isArray(data)?data:(data.library||data.books||[]);newBooks=arr.map(b=>({id:b.id||('lib-'+Date.now()+'-'+Math.random().toString(36).slice(2,5)),title:b.title||'Без названия',author:b.author||'',series:b.series||'',publisher:b.publisher||'',year:b.year||'',pages:b.pages||'',isbn:b.isbn||'',genre:b.genre||'',rating:b.rating||'',readTime:b.readTime||'',coverUrl:cleanCoverUrl(b.coverUrl||''),spineUrl:cleanCoverUrl(b.spineUrl||''),backCoverUrl:cleanCoverUrl(b.backCoverUrl||''),journal:defaultJournal(b)}));}else{const rows=parseCSV(text);if(rows.length<2)throw new Error('empty');newBooks=rows.slice(1).map(row=>mapRowToBook(row,rows[0])).filter(b=>b.title&&b.title!=='Без названия');}if(!newBooks.length)return showToast('Файл пуст');const res=mergeBooks(newBooks);saveLibrary();renderLibrary();renderJar();renderNook();if(activeTab==='settings')renderSettings();showToast('+'+res.added+' новых, '+res.updated+' дополнено');}catch{showToast('Не удалось прочитать файл');}};r.readAsText(file,'utf-8');}
-function exportBackup(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),state,library,settings},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nocturne-shelf-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('Резервная копия скачана');}
+function exportBackup(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),state,library,settings,roomBg:getRoomBg()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nocturne-shelf-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('Резервная копия скачана');}
 
 function imageLoads(url){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>=100&&img.naturalHeight>=100);img.onerror=()=>resolve(false);img.src=url;});}
 async function tryOpenLibrarySearch(q){try{const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=8&fields=title,author_name,cover_i,isbn');if(!res.ok)return '';const data=await res.json();for(const doc of (data.docs||[])){if(!doc.cover_i)continue;const url='https://covers.openlibrary.org/b/id/'+doc.cover_i+'-L.jpg';if(await imageLoads(url))return url;}}catch(_){}return '';}
@@ -749,10 +756,12 @@ document.addEventListener('click',async e=>{const pBtn=e.target.closest('[data-p
 (function initDust(){const canvas=document.getElementById('dustCanvas'),screen=document.getElementById('welcomeScreen');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0;const resize=()=>{w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;};resize();window.addEventListener('resize',resize);const particles=Array.from({length:24},()=>({x:Math.random()*w,y:Math.random()*h,r:0.9+Math.random()*2,vx:(Math.random()-0.5)*0.2,vy:-0.12-Math.random()*0.22,a:0.2+Math.random()*0.55}));const tick=()=>{if(!screen.classList.contains('hidden')){ctx.clearRect(0,0,w,h);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--spark-color').trim()||'rgba(201,162,94,0.5)';for(const p of particles){p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;ctx.globalAlpha=p.a*(0.65+0.35*Math.sin(Date.now()*0.002+p.x));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}requestAnimationFrame(tick);};tick();})();
 
 document.getElementById('importLibraryFileInput').addEventListener('change',e=>{if(e.target.files[0])handleLibraryFile(e.target.files[0]);e.target.value='';});
+document.getElementById('roomBgFileInput').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const dataUrl=await compressImageFile(f,1280,0.82);setRoomBg(dataUrl);showToast('Арт комнаты загружен');}catch(_){showToast('Не удалось загрузить картинку');}});
 document.getElementById('rerollQuoteBtn').addEventListener('click',()=>applyTheme(true));
 document.getElementById('enterShelfBtn').addEventListener('click',()=>{if(!settings.woodChosen)settings.woodChosen=true;settings.entered=true;saveSettings();applyWoodStyle();document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');switchTab(activeTab);renderBookcase();updateScrollTopBtn();});
 document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>switchTab(tab.dataset.tab)));
-document.getElementById('setRoomBgBtn').addEventListener('click',()=>{const url=prompt('Вставь ссылку на картинку комнаты (или оставь пустым, чтобы убрать):',settings.roomBgUrl||'');if(url===null)return;settings.roomBgUrl=cleanCoverUrl(url);saveSettings();applyRoomBg();showToast('Фон комнаты обновлён');});
+document.getElementById('uploadRoomBgBtn').addEventListener('click',()=>document.getElementById('roomBgFileInput').click());
+document.getElementById('setRoomBgBtn').addEventListener('click',()=>{const url=prompt('Вставь ссылку на картинку комнаты (или оставь пустым, чтобы убрать):',getRoomBg().startsWith('data:')?'':getRoomBg());if(url===null)return;setRoomBg(url);showToast('Фон комнаты обновлён');});
 document.getElementById('startReadingFromDeskBtn').addEventListener('click',()=>{document.getElementById('readingPickSearch').value='';renderReadingPickList();document.getElementById('startReadingModal').classList.add('open');});
 document.getElementById('closeStartReadingModal').addEventListener('click',()=>document.getElementById('startReadingModal').classList.remove('open'));
 document.getElementById('readingPickSearch').addEventListener('input',renderReadingPickList);
