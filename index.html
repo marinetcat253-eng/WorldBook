@@ -16,10 +16,13 @@
   --border-subtle:rgba(201,162,94,0.18);--radius-lg:18px;--radius-md:12px;
   --safe-bottom:env(safe-area-inset-bottom,16px);--safe-top:env(safe-area-inset-top,12px);
   --ambient-bg:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(120,24,42,0.22),transparent 62%),linear-gradient(180deg,#0f0a10 0%,#080508 55%,#050406 100%);
-  --plank-top:#c8985c;--plank-front-light:#a97841;--plank-front:#815529;--plank-dark:#3e250f;
+  --plank-top:#d4a366;--plank-front-light:#b37e45;--plank-front:#8a5b2b;--plank-dark:#462a11;
   --wood-grain:repeating-linear-gradient(0deg,rgba(255,234,196,0.06) 0px,rgba(255,234,196,0.06) 1px,transparent 1px,transparent 5px),repeating-linear-gradient(0deg,rgba(18,8,2,0.18) 0px,rgba(18,8,2,0.18) 1px,transparent 1px,transparent 9px);
   --spark-color:rgba(201,162,94,0.5);--fairy-tint:rgba(255,196,98,0.09);--fairy-shadow:rgba(0,0,0,0.75);
   --room-bg-url:none;
+  --lamp-glow:0.56;--lamp-radius:46%;--lamp-flicker:1;
+  --chandelier-opacity:0.42;
+  --window-tint:rgba(36,48,78,0.34);--window-sky:linear-gradient(180deg,#121829 0%,#1f2942 65%,#2b3248 100%);
 }
 body[data-theme="morning"]{--spark-color:rgba(218,228,245,0.55);--ambient-bg:radial-gradient(ellipse 75% 55% at 20% 0%,rgba(190,204,228,0.18),transparent 60%),linear-gradient(180deg,#1a1e28 0%,#101218 55%,#0a0b10 100%);}
 body[data-theme="day"]{--spark-color:rgba(235,196,125,0.55);--ambient-bg:radial-gradient(ellipse 80% 55% at 50% -5%,rgba(218,176,108,0.18),transparent 60%),linear-gradient(180deg,#1f1512 0%,#120b0a 55%,#0b0707 100%);}
@@ -90,7 +93,7 @@ input,select,textarea{font-family:inherit;}
 .main-content{padding:8px 12px calc(104px + var(--safe-bottom));max-width:940px;margin:0 auto;}
 .tab-panel.hidden{display:none;}
 
-/* Shelves (texture restored to warm gradient + subtle horizontal grain) */
+/* Shelves */
 .bookcase{position:relative;background:linear-gradient(180deg,#15100c 0%,#1a140f 45%,#120d0a 100%);border-radius:12px;padding:18px 10px 30px;box-shadow:inset 0 0 65px rgba(0,0,0,0.9),0 14px 36px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.04);}
 .shelf-unit{position:relative;margin-bottom:50px;}
 .shelf-unit:last-child{margin-bottom:6px;}
@@ -175,24 +178,75 @@ input,select,textarea{font-family:inherit;}
 .series-vol-badge{position:absolute;top:4px;left:4px;background:rgba(11,9,8,0.86);border:1px solid rgba(201,162,94,0.45);color:var(--gold);font-size:9px;padding:1px 5px;border-radius:4px;}
 .series-mini-title{font-size:11px;margin-top:5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 
-/* Clean "Читаю" canvas without drawn furniture */
-.nook-wrap{padding:10px 0;}
-.study-scene{position:relative;border-radius:26px;overflow:hidden;min-height:360px;border:1px solid rgba(201,162,94,0.26);box-shadow:0 28px 70px rgba(0,0,0,0.88);background:radial-gradient(ellipse 70% 50% at 50% 20%,rgba(120,24,42,0.24),transparent 65%),linear-gradient(180deg,#120d11 0%,#0b0709 100%);display:flex;flex-direction:column;justify-content:space-between;}
-.room-photo-layer{position:absolute;inset:0;background-image:var(--room-bg-url);background-size:cover;background-position:center;opacity:0.9;pointer-events:none;}
-.study-hud{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:18px 20px 12px;background:linear-gradient(180deg,rgba(9,6,8,0.72),rgba(9,6,8,0));}
-.study-hud-title{font-size:27px;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,0.9);}
-.study-bottom-bar{position:relative;z-index:2;padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(0deg,rgba(9,6,8,0.82),rgba(9,6,8,0));}
-.reading-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
-.reading-card{display:flex;gap:10px;align-items:center;background:rgba(16,11,14,0.92);border:1px solid var(--border-subtle);border-radius:14px;padding:9px;}
-.reading-card.active{border-color:var(--gold);}
-.reading-thumb{width:46px;aspect-ratio:2/3;border-radius:5px;overflow:hidden;flex-shrink:0;background:var(--bg-elevated);}
-.reading-thumb img{width:100%;height:100%;object-fit:cover;}
-.reading-title{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.reading-author{font-size:11px;color:var(--text-muted);margin-bottom:6px;}
-.pill-btn{padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;border:1px solid rgba(201,162,94,0.38);background:rgba(201,162,94,0.14);color:var(--gold);}
-.pill-btn.finish{background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;border-color:rgba(255,190,202,0.35);}
-.artifacts-strip{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
-.artifact-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(24,14,19,0.92);border:1px solid rgba(201,162,94,0.34);font-size:11px;color:#f5e6d3;}
+/* Living Room ("Читаю") — frameless, no HUD over the art */
+.nook-wrap{padding:4px 0;}
+.room-stage{
+  position:relative;width:100%;max-width:680px;margin:0 auto;aspect-ratio:4/5;
+  border-radius:20px;overflow:hidden;background:#050406;
+  box-shadow:0 28px 80px rgba(0,0,0,0.92);perspective:1100px;
+}
+.room-depth{
+  position:absolute;inset:-4%;width:108%;height:108%;
+  transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.03);
+  transition:transform .25s ease-out;
+}
+.room-photo{
+  position:absolute;inset:0;
+  background-image:var(--room-bg-url);
+  background-size:cover;background-position:center;
+  filter:brightness(calc(0.42 + var(--lamp-glow) * 0.68)) contrast(1.08);
+  transition:filter .55s ease;
+}
+.room-window-wash{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:var(--window-tint);transition:background .6s ease;
+}
+.room-lamp-light{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  opacity:calc(var(--lamp-glow) * var(--lamp-flicker));
+  background:
+    radial-gradient(circle var(--lamp-radius) at 64% 58%,rgba(255,198,118,0.52),rgba(196,112,42,0.16) 52%,transparent 75%),
+    radial-gradient(ellipse 38% 34% at 46% 62%,rgba(255,176,96,0.22),transparent 70%);
+  transition:opacity .45s ease;
+}
+.room-chandelier-light{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  opacity:var(--chandelier-opacity);
+  background:radial-gradient(ellipse 56% 36% at 50% 18%,rgba(255,212,140,0.34),transparent 72%);
+  transition:opacity .5s ease;
+}
+.room-vignette{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 55% 52%,transparent 34%,rgba(4,3,5,calc(0.86 - var(--lamp-glow) * 0.34)) 100%);
+  transition:background .5s ease;
+}
+.room-weather{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.68;
+}
+.room-hotspot{
+  position:absolute;border-radius:16px;background:transparent;
+  transition:box-shadow .25s ease,background .25s ease;
+}
+.room-hotspot:hover,.room-hotspot:focus-visible{
+  outline:none;
+  background:rgba(255,212,148,0.06);
+  box-shadow:inset 0 0 0 1px rgba(201,162,94,0.28);
+}
+.room-hotspot::after{
+  content:attr(data-hint);
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateY(4px);
+  padding:4px 10px;border-radius:999px;font-size:11px;white-space:nowrap;
+  background:rgba(12,9,12,0.88);border:1px solid rgba(201,162,94,0.4);color:#f5e6d3;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+}
+.room-hotspot:hover::after{opacity:1;transform:translate(-50%,-50%) translateY(0);}
+.hs-lamp{left:56%;top:37%;width:18%;height:30%;border-radius:50%;}
+.hs-chandelier{left:36%;top:4%;width:28%;height:24%;border-radius:50%;}
+.hs-window-l{left:12%;top:16%;width:14%;height:56%;}
+.hs-window-r{left:74%;top:16%;width:14%;height:56%;}
+.hs-book{left:38%;top:54%;width:20%;height:16%;}
+.hs-table{left:55%;top:64%;width:22%;height:18%;}
+.hs-painting{left:45%;top:28%;width:14%;height:17%;}
 
 /* Sculpted Glass Jars */
 .jar-wrap{padding:14px 0;}
@@ -296,6 +350,12 @@ input,select,textarea{font-family:inherit;}
 .theme-option{padding:8px 14px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-muted);font-size:12px;}
 .theme-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
 .storage-keys-box{font-family:monospace;font-size:11px;color:var(--text-muted);background:var(--bg-elevated);border-radius:10px;padding:10px;margin-top:8px;max-height:150px;overflow-y:auto;}
+.reading-card{display:flex;gap:10px;align-items:center;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:9px;margin-bottom:8px;}
+.reading-thumb{width:42px;aspect-ratio:2/3;border-radius:5px;overflow:hidden;flex-shrink:0;background:var(--bg-elevated);}
+.reading-thumb img{width:100%;height:100%;object-fit:cover;}
+.pill-btn{padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;border:1px solid rgba(201,162,94,0.38);background:rgba(201,162,94,0.14);color:var(--gold);margin-top:6px;}
+.pill-btn.finish{background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;border-color:rgba(255,190,202,0.35);}
+.artifact-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:var(--bg-elevated);border:1px solid rgba(201,162,94,0.34);font-size:12px;color:#f5e6d3;margin:0 6px 6px 0;}
 .hidden{display:none !important;}
 </style>
 </head>
@@ -395,19 +455,21 @@ input,select,textarea{font-family:inherit;}
 
     <section class="tab-panel hidden" id="nookPanel">
       <div class="nook-wrap">
-        <div class="study-scene">
-          <div class="room-photo-layer"></div>
-          <div class="study-hud">
-            <h2 class="study-hud-title">Читаю</h2>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-secondary" id="uploadRoomBgBtn" style="padding:9px 13px;font-size:12px;">🖼 Загрузить арт</button>
-              <button type="button" class="btn-secondary" id="setRoomBgBtn" style="padding:9px 13px;font-size:12px;">🔗 Ссылка</button>
-              <button type="button" class="btn-primary" id="startReadingFromDeskBtn" style="width:auto;padding:9px 15px;font-size:12.5px;">Начать чтение</button>
-            </div>
-          </div>
-          <div class="study-bottom-bar">
-            <div class="reading-cards" id="readingCards"></div>
-            <div class="artifacts-strip" id="artifactsStrip"></div>
+        <div class="room-stage" id="roomStage">
+          <div class="room-depth" id="roomDepth">
+            <div class="room-photo"></div>
+            <div class="room-window-wash"></div>
+            <div class="room-chandelier-light"></div>
+            <div class="room-lamp-light"></div>
+            <canvas class="room-weather" id="roomWeatherCanvas"></canvas>
+            <div class="room-vignette"></div>
+            <button type="button" class="room-hotspot hs-lamp" id="hsLamp" data-hint="Лампа"></button>
+            <button type="button" class="room-hotspot hs-chandelier" id="hsChandelier" data-hint="Люстра"></button>
+            <button type="button" class="room-hotspot hs-window-l" data-action="weather" data-hint="Окно"></button>
+            <button type="button" class="room-hotspot hs-window-r" data-action="weather" data-hint="Окно"></button>
+            <button type="button" class="room-hotspot hs-book" id="hsBook" data-hint="Книга"></button>
+            <button type="button" class="room-hotspot hs-table" id="hsTable" data-hint="Подарки"></button>
+            <button type="button" class="room-hotspot hs-painting" id="hsPainting" data-hint="Банка"></button>
           </div>
         </div>
       </div>
@@ -439,9 +501,11 @@ input,select,textarea{font-family:inherit;}
 <div class="modal-backdrop" id="startReadingModal">
   <div class="modal-sheet">
     <div class="sheet-handle"></div>
-    <div class="sheet-header"><h2 class="sheet-title">Начать чтение</h2><button type="button" class="close-btn" id="closeStartReadingModal">✕</button></div>
-    <div class="form-group"><label class="form-label" for="readingPickSearch">Поиск в библиотеке или новое название</label><input type="text" class="form-input" id="readingPickSearch" placeholder="Например: Преследуя Аделин"/></div>
-    <div class="search-results-dropdown" id="readingPickList" style="max-height:220px;margin-bottom:12px;"></div>
+    <div class="sheet-header"><h2 class="sheet-title">Читаю сейчас</h2><button type="button" class="close-btn" id="closeStartReadingModal">✕</button></div>
+    <div id="readingCardsModal" style="margin-bottom:12px;"></div>
+    <div id="artifactsStripModal" style="margin-bottom:12px;"></div>
+    <div class="form-group"><label class="form-label" for="readingPickSearch">Начать новую книгу</label><input type="text" class="form-input" id="readingPickSearch" placeholder="Например: Преследуя Аделин"/></div>
+    <div class="search-results-dropdown" id="readingPickList" style="max-height:200px;margin-bottom:12px;"></div>
     <button type="button" class="btn-primary" id="confirmStartReadingBtn">Добавить в читаемые</button>
   </div>
 </div>
@@ -504,7 +568,10 @@ const LIBRARY_KEY='nocturne_library_v19';
 const ROOM_BG_KEY='nocturne_room_bg_v1';
 const JAR_CAPACITY=10;
 const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези',tags:[]}],books:[],readingSession:[],artifacts:[]};
-const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false,entered:false,activeTab:'shelf',activeReadingId:null,roomBgUrl:''};
+const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false,entered:false,activeTab:'shelf',activeReadingId:null,roomBgUrl:'',lampLevel:1,chandelierOn:true,weather:'rain'};
+const LAMP_LEVELS=[{glow:0,radius:'32%',label:'Лампа выключена'},{glow:0.56,radius:'46%',label:'Лампа: средний свет'},{glow:1.0,radius:'62%',label:'Лампа: яркий свет'}];
+const WEATHER_MODES=['night','rain','snow','morning'];
+const WEATHER_LABELS={night:'Ночь за окном',rain:'Дождь за окном',snow:'Снегопад за окном',morning:'Утро за окном'};
 const WOOD_PALETTES={oak:'Тёплый дуб',walnut:'Тёмный орех',ebony:'Эбеновое дерево',ash:'Ясень',mahogany:'Красное дерево',cherry:'Вишня'};
 const POSES=['stand','pages','back','lie-spine','lean-left','lean-right'];
 const POSE_LABELS={stand:'Корешками',pages:'Обложкой',back:'Задней стороной','lie-spine':'Горизонтально','lean-left':'Наклон 20° влево','lean-right':'Наклон 20° вправо'};
@@ -544,17 +611,35 @@ function loadLibrary(){try{const r=localStorage.getItem(LIBRARY_KEY);if(!r)retur
 function saveLibrary(){localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));}
 
 let state=structuredClone(DEFAULT_STATE);let library=[];recoverFromAllLegacy(false);
-let settings=loadSettings();let activeTab=settings.activeTab||'shelf';
+let settings=loadSettings();
+settings.lampLevel=1;
+let activeTab=settings.activeTab||'shelf';
 let librarySubtab='all';let seriesSortMode='volume-asc';let longPressTimer=null;let suppressClick=false;
 let currentBookId=null;let currentDetailSide='cover';let reorderMode=false;let drag=null;
 let librarySearchQuery='';let lastQuoteTheme=null;let draftJournal=defaultJournal({});let pendingFinishLibId=null;
 
 function getRoomBg(){try{return localStorage.getItem(ROOM_BG_KEY)||settings.roomBgUrl||'';}catch(_){return settings.roomBgUrl||'';}}
 function setRoomBg(val){const cleaned=val&&val.startsWith('data:')?val:cleanCoverUrl(val||'');settings.roomBgUrl=cleaned.startsWith('data:')?'':cleaned;saveSettings();try{if(cleaned)localStorage.setItem(ROOM_BG_KEY,cleaned);else localStorage.removeItem(ROOM_BG_KEY);}catch(_){showToast('Файл великоват для кэша, но применён для сессии');}applyRoomBg();}
-function applyRoomBg(){const bg=getRoomBg();document.documentElement.style.setProperty('--room-bg-url',bg?`url("${bg.replace(/"/g,'')}")`:'none');}
+function applyRoomBg(){const bg=getRoomBg();document.documentElement.style.setProperty('--room-bg-url',bg?`url("${bg.replace(/"/g,'')}")`:'linear-gradient(180deg,#1a1416 0%,#0b080a 100%)');}
 function compressImageFile(file,maxW=1280,quality=0.82){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,maxW/img.width);const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality));};img.onerror=reject;img.src=reader.result;};reader.onerror=reject;reader.readAsDataURL(file);});}
 
-function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2600);}
+function applyRoomAtmosphere(){
+  const lvl=LAMP_LEVELS[settings.lampLevel]||LAMP_LEVELS[1];
+  const root=document.documentElement;
+  root.style.setProperty('--lamp-glow',String(lvl.glow));
+  root.style.setProperty('--lamp-radius',lvl.radius);
+  root.style.setProperty('--chandelier-opacity',settings.chandelierOn?'0.44':'0');
+  const w=settings.weather||'rain';
+  const tints={
+    night:'rgba(36,48,78,0.34)',
+    rain:'rgba(42,58,82,0.38)',
+    snow:'rgba(148,172,208,0.24)',
+    morning:'rgba(218,184,148,0.22)'
+  };
+  root.style.setProperty('--window-tint',tints[w]||tints.night);
+}
+
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2400);}
 function detectTimePeriod(){const h=new Date().getHours();if(h>=5&&h<12)return'morning';if(h>=12&&h<17)return'day';if(h>=17&&h<23)return'evening';return'night';}
 function normalizePose(p){if(p==='lean')return 'lean-left';return POSES.indexOf(p)!==-1?p:'stand';}
 function seedOf(id){return String(id).split('').reduce((a,c)=>a+c.charCodeAt(0),0);}
@@ -566,7 +651,7 @@ function calcReadingDays(startDate,endDate){if(!startDate||!endDate)return null;
 function extractVolumeNumber(book){const sources=[book.title,book.notes,book.series];for(const src of sources){const m=String(src||'').match(/(?:том|кн\.?|книга|vol\.?|book|#|№)\s*(\d+(?:[.,]\d+)?)/i)||String(src||'').match(/[-–—:]\s*(\d{1,2})\s*$/);if(m)return parseFloat(m[1].replace(',','.'));}return Number.POSITIVE_INFINITY;}
 function sortSeriesBooks(books,mode=seriesSortMode){const copy=[...books];copy.sort((a,b)=>{if(mode==='title-asc')return a.title.localeCompare(b.title,'ru');if(mode==='year-asc')return (parseInt(a.year,10)||9999)-(parseInt(b.year,10)||9999)||a.title.localeCompare(b.title,'ru');const va=extractVolumeNumber(a),vb=extractVolumeNumber(b);if(va!==vb)return mode==='volume-desc'?vb-va:va-vb;return (parseInt(a.year,10)||9999)-(parseInt(b.year,10)||9999)||a.title.localeCompare(b.title,'ru');});return copy;}
 function mergeBooks(newBooks){const map=new Map();library.forEach(b=>map.set(dedupeKey(b),b));let added=0,updated=0;newBooks.forEach(nb=>{const k=dedupeKey(nb);if(map.has(k)){const old=map.get(k);['author','series','publisher','year','pages','genre','rating','readTime','spineUrl','backCoverUrl','coverUrl'].forEach(f=>{if(!old[f]&&nb[f])old[f]=nb[f];});updated++;}else{nb.journal=defaultJournal(nb);map.set(k,nb);library.push(nb);added++;}});return{added,updated};}
-function handleLibraryFile(file){const r=new FileReader();r.onload=ev=>{try{const text=String(ev.target.result);let newBooks=[];const isJson=file.name.toLowerCase().endsWith('.json')||/^\s*[\[{]/.test(text);if(isJson){const data=JSON.parse(text);const arr=Array.isArray(data)?data:(data.library||data.books||[]);newBooks=arr.map(b=>({id:b.id||('lib-'+Date.now()+'-'+Math.random().toString(36).slice(2,5)),title:b.title||'Без названия',author:b.author||'',series:b.series||'',publisher:b.publisher||'',year:b.year||'',pages:b.pages||'',isbn:b.isbn||'',genre:b.genre||'',rating:b.rating||'',readTime:b.readTime||'',coverUrl:cleanCoverUrl(b.coverUrl||''),spineUrl:cleanCoverUrl(b.spineUrl||''),backCoverUrl:cleanCoverUrl(b.backCoverUrl||''),journal:defaultJournal(b)}));}else{const rows=parseCSV(text);if(rows.length<2)throw new Error('empty');newBooks=rows.slice(1).map(row=>mapRowToBook(row,rows[0])).filter(b=>b.title&&b.title!=='Без названия');}if(!newBooks.length)return showToast('Файл пуст');const res=mergeBooks(newBooks);saveLibrary();renderLibrary();renderJar();renderNook();if(activeTab==='settings')renderSettings();showToast('+'+res.added+' новых, '+res.updated+' дополнено');}catch{showToast('Не удалось прочитать файл');}};r.readAsText(file,'utf-8');}
+function handleLibraryFile(file){const r=new FileReader();r.onload=ev=>{try{const text=String(ev.target.result);let newBooks=[];const isJson=file.name.toLowerCase().endsWith('.json')||/^\s*[\[{]/.test(text);if(isJson){const data=JSON.parse(text);const arr=Array.isArray(data)?data:(data.library||data.books||[]);newBooks=arr.map(b=>({id:b.id||('lib-'+Date.now()+'-'+Math.random().toString(36).slice(2,5)),title:b.title||'Без названия',author:b.author||'',series:b.series||'',publisher:b.publisher||'',year:b.year||'',pages:b.pages||'',isbn:b.isbn||'',genre:b.genre||'',rating:b.rating||'',readTime:b.readTime||'',coverUrl:cleanCoverUrl(b.coverUrl||''),spineUrl:cleanCoverUrl(b.spineUrl||''),backCoverUrl:cleanCoverUrl(b.backCoverUrl||''),journal:defaultJournal(b)}));}else{const rows=parseCSV(text);if(rows.length<2)throw new Error('empty');newBooks=rows.slice(1).map(row=>mapRowToBook(row,rows[0])).filter(b=>b.title&&b.title!=='Без названия');}if(!newBooks.length)return showToast('Файл пуст');const res=mergeBooks(newBooks);saveLibrary();renderLibrary();renderJar();if(activeTab==='settings')renderSettings();showToast('+'+res.added+' новых, '+res.updated+' дополнено');}catch{showToast('Не удалось прочитать файл');}};r.readAsText(file,'utf-8');}
 function exportBackup(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),state,library,settings,roomBg:getRoomBg()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nocturne-shelf-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('Резервная копия скачана');}
 
 function imageLoads(url){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>=100&&img.naturalHeight>=100);img.onerror=()=>resolve(false);img.src=url;});}
@@ -595,14 +680,12 @@ function renderLibrary(){
   grid.querySelectorAll('.library-book').forEach(el=>el.addEventListener('click',()=>openBookDetailByLibId(el.dataset.id)));
 }
 
-function renderNook(){
+function renderReadingModalLists(){
   const sessions=Array.isArray(state.readingSession)?state.readingSession:[];
-  const active=sessions.find(s=>s.id===settings.activeReadingId)||sessions[0]||null;
-  const cardsEl=document.getElementById('readingCards');
-  if(!sessions.length){cardsEl.innerHTML='<div class="reading-card"><div style="font-size:12.5px;color:var(--text-muted);">Пока ничего не читаешь. Нажми «Начать чтение».</div></div>';}
+  const cardsEl=document.getElementById('readingCardsModal');
+  if(!sessions.length){cardsEl.innerHTML='<div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">Пока ничего не читаешь.</div>';}
   else{
-    cardsEl.innerHTML=sessions.map(s=>`<div class="reading-card ${active&&active.id===s.id?'active':''}" data-sid="${escapeHtml(s.id)}"><div class="reading-thumb">${s.coverUrl?`<img src="${escapeHtml(s.coverUrl)}" alt="">`:'<div class="no-cover">📖</div>'}</div><div style="flex:1;min-width:0;"><div class="reading-title">${escapeHtml(s.title)}</div><div class="reading-author">${escapeHtml(s.author||'—')}</div><button type="button" class="pill-btn finish" data-finish-session="${escapeHtml(s.id)}">Закончить чтение</button></div></div>`).join('');
-    cardsEl.querySelectorAll('.reading-card').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('[data-finish-session]'))return;settings.activeReadingId=el.dataset.sid;saveSettings();renderNook();}));
+    cardsEl.innerHTML=sessions.map(s=>`<div class="reading-card"><div class="reading-thumb">${s.coverUrl?`<img src="${escapeHtml(s.coverUrl)}" alt="">`:'<div class="no-cover">📖</div>'}</div><div style="flex:1;min-width:0;"><div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;">${escapeHtml(s.title)}</div><div style="font-size:11px;color:var(--text-muted);">${escapeHtml(s.author||'—')}</div><button type="button" class="pill-btn finish" data-finish-session="${escapeHtml(s.id)}">Закончить чтение</button></div></div>`).join('');
     cardsEl.querySelectorAll('[data-finish-session]').forEach(btn=>btn.addEventListener('click',()=>{
       const sid=btn.dataset.finishSession;const sess=(state.readingSession||[]).find(x=>x.id===sid);if(!sess)return;
       const lib=ensureLibraryEntryForBook(sess);lib.journal=defaultJournal(lib);lib.journal.finished=true;if(!lib.journal.endDate)lib.journal.endDate=todayIsoDate();saveLibrary();
@@ -612,14 +695,14 @@ function renderNook(){
       const preset=BOOK_GIFTS[normalizeTitle(sess.title).toLowerCase()]||{name:'Закладка-памятка',icon:'🪶'};
       document.getElementById('giftBookSubtitle').textContent='Завершено: «'+sess.title+'» — книга отправлена в Банку воспоминаний.';
       document.getElementById('giftNameInput').value=preset.name;document.getElementById('giftIconSelect').value=preset.icon;document.getElementById('giftPlaceSelect').value='desk';
+      document.getElementById('startReadingModal').classList.remove('open');
       document.getElementById('giftModal').classList.add('open');
-      updateStats();renderNook();renderJar();renderBookcase();
+      updateStats();renderJar();renderBookcase();
     }));
   }
-
-  const artStrip=document.getElementById('artifactsStrip');
+  const artEl=document.getElementById('artifactsStripModal');
   const allArt=state.artifacts||[];
-  artStrip.innerHTML=allArt.length?'<span style="font-size:11px;color:var(--gold);">Подарки:</span>'+allArt.map(a=>`<span class="artifact-chip">${escapeHtml(a.icon||'🥀')} ${escapeHtml(a.name)} · ${a.place==='shelf'?'шкаф':'читаю'}</span>`).join(''):'';
+  artEl.innerHTML=allArt.length?'<div style="font-size:11px;color:var(--gold);margin-bottom:6px;">Подарки из прочитанных книг:</div>'+allArt.map(a=>`<span class="artifact-chip">${escapeHtml(a.icon||'🥀')} ${escapeHtml(a.name)}</span>`).join(''):'';
 }
 
 function getFinishedBooksForJar(){const unique=new Map();library.forEach(b=>{const j=b.journal||{};if(j.finished||j.endDate){const k=bookUniqueKey(b);if(!unique.has(k))unique.set(k,b);}});return Array.from(unique.values());}
@@ -640,11 +723,14 @@ function renderSettings(){
   const container=document.getElementById('settingsContainer');if(!container)return;
   const scan=scanLegacyStorage();const keysLines=Object.entries(scan.allCounts).map(([k,v])=>escapeHtml(k)+' → '+escapeHtml(v)).join('<br>')||'Ключей Nocturne не найдено';
   container.innerHTML=`
+    <div class="settings-section"><h3>Комната «Читаю»</h3><div class="settings-row"><div><div>Картинка комнаты</div><div class="settings-row-desc">Загрузить свой арт или вставить ссылку (в самой комнате кнопок нет)</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-secondary" id="uploadRoomBgBtn" style="padding:10px 14px;">🖼 Загрузить</button><button type="button" class="btn-secondary" id="setRoomBgBtn" style="padding:10px 14px;">🔗 Ссылка</button></div></div></div>
     <div class="settings-section"><h3>Восстановление и импорт данных</h3><div class="settings-row"><div><div>Импорт библиотеки (CSV / JSON)</div><div class="settings-row-desc">Новые книги добавятся поверх существующих</div></div><button type="button" class="btn-primary" id="settingsImportBtn" style="width:auto;padding:10px 16px;">Выбрать файл</button></div><div class="settings-row"><div><div>Восстановить из старых ключей</div><div class="settings-row-desc">Склеить библиотеки и полки из прошлых версий</div></div><button type="button" class="btn-secondary" id="settingsRecoverBtn" style="padding:10px 14px;">Восстановить</button></div><div class="settings-row"><div><div>Экспорт резервной копии</div><div class="settings-row-desc">Книг в библиотеке: ${library.length}, на полках: ${state.books.length}</div></div><button type="button" class="btn-secondary" id="settingsExportBtn" style="padding:10px 14px;">Скачать JSON</button></div><div class="storage-keys-box">${keysLines}</div></div>
     <div class="settings-section"><h3>Дерево полок</h3><div class="wood-options" id="settingsWoodGrid">${Object.entries(WOOD_PALETTES).map(([k,label])=>`<button type="button" class="wood-option-s ${settings.wood===k?'active':''}" data-wood="${k}">${escapeHtml(label)}</button>`).join('')}</div></div>
     <div class="settings-section"><h3>Гирлянда на полках</h3><div class="theme-options" id="fairyColorGrid">${Object.entries(FAIRY_COLORS).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyColor||'amber')===k?'active':''}" data-fcolor="${k}">${escapeHtml(label)}</button>`).join('')}</div><div class="theme-options" id="fairyModeGrid" style="margin-top:10px;">${Object.entries(FAIRY_MODES).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyMode||'twinkle')===k?'active':''}" data-fmode="${k}">${escapeHtml(label)}</button>`).join('')}</div></div>`;
+  document.getElementById('uploadRoomBgBtn').addEventListener('click',()=>document.getElementById('roomBgFileInput').click());
+  document.getElementById('setRoomBgBtn').addEventListener('click',()=>{const url=prompt('Ссылка на картинку комнаты (или пусто для сброса):',getRoomBg().startsWith('data:')?'':getRoomBg());if(url===null)return;setRoomBg(url);showToast('Фон комнаты обновлён');});
   document.getElementById('settingsImportBtn').addEventListener('click',()=>document.getElementById('importLibraryFileInput').click());
-  document.getElementById('settingsRecoverBtn').addEventListener('click',()=>{recoverFromAllLegacy(true);renderLibrary();renderJar();renderNook();renderBookcase();updateStats();renderSettings();});
+  document.getElementById('settingsRecoverBtn').addEventListener('click',()=>{recoverFromAllLegacy(true);renderLibrary();renderJar();renderBookcase();updateStats();renderSettings();});
   document.getElementById('settingsExportBtn').addEventListener('click',exportBackup);
   document.getElementById('settingsWoodGrid').addEventListener('click',e=>{const b=e.target.closest('[data-wood]');if(!b)return;settings.wood=b.dataset.wood;saveSettings();applyWoodStyle();renderBookcase();renderJar();renderSettings();});
   document.getElementById('fairyColorGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fcolor]');if(!b)return;settings.fairyColor=b.dataset.fcolor;saveSettings();applyFairyStyle();renderBookcase();renderSettings();});
@@ -674,9 +760,90 @@ function openBookForm(book){document.getElementById('formModalTitle').textConten
 function openBookActionModal(id){const b=state.books.find(x=>x.id===id);if(!b)return;currentBookId=id;document.getElementById('actionModalTitle').textContent=b.title;const cur=normalizePose(b.pose);document.querySelectorAll('#poseOptions .pose-chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.pose===cur));document.getElementById('poseOptions').classList.remove('open');document.getElementById('bookActionModal').classList.add('open');}
 async function showSearchResults(query,resultsContainerId,formId){const container=document.getElementById(resultsContainerId);if(!container)return;container.innerHTML='<div style="padding:16px;text-align:center;color:var(--text-muted);">Ищу...</div>';container.classList.remove('hidden');const results=await searchBooks(query);if(!results.length){container.innerHTML='<div style="padding:16px;text-align:center;color:var(--text-dim);">Ничего не найдено</div>';return;}container.innerHTML=results.map((r,i)=>`<div class="search-result-item" data-index="${i}"><img class="search-result-cover" src="${escapeHtml(r.coverUrl||'')}" alt=""><div class="search-result-info"><div class="search-result-title">${escapeHtml(r.title)}</div><div class="search-result-author">${escapeHtml(r.authors||'—')}</div></div></div>`).join('');container.querySelectorAll('.search-result-item').forEach((el,i)=>el.addEventListener('click',()=>{const book=results[i];if(formId==='bookForm'){document.getElementById('titleInput').value=book.title;document.getElementById('authorInput').value=book.authors;document.getElementById('genreInput').value=book.genre;document.getElementById('pagesInput').value=book.pages;document.getElementById('coverUrlInput').value=book.coverUrl;document.getElementById('notesInput').value=book.isbn?'ISBN: '+book.isbn:'';}else{document.getElementById('libTitle').value=book.title;document.getElementById('libAuthor').value=book.authors;document.getElementById('libGenre').value=book.genre;document.getElementById('libPages').value=book.pages;document.getElementById('libCoverUrl').value=book.coverUrl;document.getElementById('libISBN').value=book.isbn;document.getElementById('libYear').value=book.year;document.getElementById('libPublisher').value=book.publisher;}container.classList.add('hidden');showToast('Данные подставлены');}));}
 
-function switchTab(tab){activeTab=tab;settings.activeTab=tab;saveSettings();document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));document.getElementById(tab+'Panel').classList.remove('hidden');if(tab==='settings')renderSettings();if(tab==='library')renderLibrary();if(tab==='nook')renderNook();if(tab==='jar')renderJar();updateScrollTopBtn();}
+function switchTab(tab){activeTab=tab;settings.activeTab=tab;saveSettings();document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));document.getElementById(tab+'Panel').classList.remove('hidden');if(tab==='settings')renderSettings();if(tab==='library')renderLibrary();if(tab==='jar')renderJar();updateScrollTopBtn();}
 function renderReadingPickList(){const q=document.getElementById('readingPickSearch').value.trim().toLowerCase();const list=document.getElementById('readingPickList');const matches=library.filter(b=>!q||b.title.toLowerCase().includes(q)||String(b.author||'').toLowerCase().includes(q)).slice(0,8);if(!matches.length){list.innerHTML='<div style="padding:10px;color:var(--text-muted);font-size:12px;">В библиотеке совпадений нет — нажми кнопку ниже.</div>';return;}list.innerHTML=matches.map(b=>`<div class="search-result-item" data-pick-id="${escapeHtml(b.id)}"><img class="search-result-cover" src="${escapeHtml(b.coverUrl||'')}" alt=""><div class="search-result-info"><div class="search-result-title">${escapeHtml(b.title)}</div><div class="search-result-author">${escapeHtml(b.author||'—')}</div></div></div>`).join('');list.querySelectorAll('[data-pick-id]').forEach(el=>el.addEventListener('click',()=>{const b=library.find(x=>x.id===el.dataset.pickId);if(!b)return;startReadingSession({title:b.title,author:b.author||'',coverUrl:b.coverUrl||'',series:b.series||''});document.getElementById('startReadingModal').classList.remove('open');}));}
-function startReadingSession(book){const sess={id:'sess-'+Date.now(),title:book.title,author:book.author||'',coverUrl:book.coverUrl||'',series:book.series||''};state.readingSession=(state.readingSession||[]).filter(x=>bookUniqueKey(x)!==bookUniqueKey(sess));state.readingSession.push(sess);settings.activeReadingId=sess.id;saveState();saveSettings();const lib=ensureLibraryEntryForBook(book);lib.journal=defaultJournal(lib);if(!lib.journal.startDate)lib.journal.startDate=todayIsoDate();saveLibrary();updateStats();renderNook();showToast('Начато: '+sess.title);}
+function startReadingSession(book){const sess={id:'sess-'+Date.now(),title:book.title,author:book.author||'',coverUrl:book.coverUrl||'',series:book.series||''};state.readingSession=(state.readingSession||[]).filter(x=>bookUniqueKey(x)!==bookUniqueKey(sess));state.readingSession.push(sess);settings.activeReadingId=sess.id;saveState();saveSettings();const lib=ensureLibraryEntryForBook(book);lib.journal=defaultJournal(lib);if(!lib.journal.startDate)lib.journal.startDate=todayIsoDate();saveLibrary();updateStats();showToast('Начато: '+sess.title);}
+
+/* Room parallax + subtle flame flicker + weather canvas */
+(function initRoomScene(){
+  const stage=document.getElementById('roomStage'),depth=document.getElementById('roomDepth'),canvas=document.getElementById('roomWeatherCanvas');
+  const setTilt=(nx,ny)=>{
+    depth.style.setProperty('--px',(nx*14).toFixed(1)+'px');
+    depth.style.setProperty('--py',(ny*12).toFixed(1)+'px');
+  };
+  stage.addEventListener('mousemove',e=>{
+    const r=stage.getBoundingClientRect();
+    setTilt((e.clientX-r.left)/r.width-0.5,(e.clientY-r.top)/r.height-0.5);
+  });
+  stage.addEventListener('mouseleave',()=>setTilt(0,0));
+  if(window.DeviceOrientationEvent){
+    window.addEventListener('deviceorientation',e=>{
+      if(activeTab!=='nook'||e.gamma==null||e.beta==null)return;
+      setTilt(Math.max(-0.5,Math.min(0.5,e.gamma/45)),Math.max(-0.5,Math.min(0.5,(e.beta-45)/45)));
+    },{passive:true});
+  }
+  const ctx=canvas.getContext('2d');
+  const drops=Array.from({length:54},()=>({x:Math.random(),y:Math.random(),len:0.04+Math.random()*0.06,spd:0.008+Math.random()*0.012,r:1+Math.random()*2}));
+  const tick=()=>{
+    if(activeTab==='nook'){
+      const lvl=LAMP_LEVELS[settings.lampLevel]||LAMP_LEVELS[1];
+      const flick=lvl.glow>0?(1+Math.sin(Date.now()*0.009)*0.045+Math.cos(Date.now()*0.017)*0.025):0;
+      document.documentElement.style.setProperty('--lamp-flicker',flick.toFixed(3));
+      const w=canvas.width=stage.clientWidth||400,h=canvas.height=stage.clientHeight||500;
+      ctx.clearRect(0,0,w,h);
+      const mode=settings.weather||'rain';
+      if(mode==='rain'||mode==='snow'){
+        ctx.save();
+        for(const d of drops){
+          d.y+=d.spd*(mode==='snow'?0.38:1);
+          d.x+=(mode==='snow'?Math.sin(Date.now()*0.001+d.y*10)*0.0015:-0.002);
+          if(d.y>1){d.y=-0.05;d.x=Math.random();}
+          const zones=[[w*0.12,w*0.14],[w*0.74,w*0.14]];
+          for(const [zx,zw] of zones){
+            const px=zx+d.x*zw,py=d.y*h*0.74+h*0.16;
+            if(mode==='rain'){
+              ctx.strokeStyle='rgba(195,216,245,0.28)';ctx.lineWidth=1;
+              ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-2,py+d.len*h*0.4);ctx.stroke();
+            }else{
+              ctx.fillStyle='rgba(235,244,255,0.68)';
+              ctx.beginPath();ctx.arc(px,py,d.r,0,Math.PI*2);ctx.fill();
+            }
+          }
+        }
+        ctx.restore();
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+})();
+
+document.getElementById('hsLamp').addEventListener('click',()=>{
+  settings.lampLevel=((settings.lampLevel||1)+1)%LAMP_LEVELS.length;
+  saveSettings();applyRoomAtmosphere();
+  showToast(LAMP_LEVELS[settings.lampLevel].label);
+});
+document.getElementById('hsChandelier').addEventListener('click',()=>{
+  settings.chandelierOn=!settings.chandelierOn;
+  saveSettings();applyRoomAtmosphere();
+  showToast(settings.chandelierOn?'Люстра включена':'Люстра приглушена');
+});
+document.querySelectorAll('[data-action="weather"]').forEach(el=>el.addEventListener('click',()=>{
+  const idx=WEATHER_MODES.indexOf(settings.weather||'rain');
+  settings.weather=WEATHER_MODES[(idx+1)%WEATHER_MODES.length];
+  saveSettings();applyRoomAtmosphere();
+  showToast(WEATHER_LABELS[settings.weather]);
+}));
+document.getElementById('hsBook').addEventListener('click',()=>{
+  document.getElementById('readingPickSearch').value='';
+  renderReadingModalLists();renderReadingPickList();
+  document.getElementById('startReadingModal').classList.add('open');
+});
+document.getElementById('hsTable').addEventListener('click',()=>{
+  renderReadingModalLists();renderReadingPickList();
+  document.getElementById('startReadingModal').classList.add('open');
+});
+document.getElementById('hsPainting').addEventListener('click',()=>switchTab('jar'));
 
 document.addEventListener('click',async e=>{const pBtn=e.target.closest('[data-paste]');if(pBtn){const inp=document.getElementById(pBtn.dataset.paste);if(!inp)return;inp.focus();try{if(navigator.clipboard&&navigator.clipboard.readText){const txt=(await navigator.clipboard.readText()).trim();if(txt){inp.value=txt;inp.dispatchEvent(new Event('input',{bubbles:true}));showToast('URL вставлен');return;}}}catch(_){}showToast('Вставьте ссылку вручную');return;}const cBtn=e.target.closest('[data-clear]');if(cBtn){const inp=document.getElementById(cBtn.dataset.clear);if(!inp)return;inp.value='';inp.focus();showToast('Очищено');}});
 
@@ -687,14 +854,11 @@ document.getElementById('roomBgFileInput').addEventListener('change',async e=>{c
 document.getElementById('rerollQuoteBtn').addEventListener('click',()=>applyTheme(true));
 document.getElementById('enterShelfBtn').addEventListener('click',()=>{if(!settings.woodChosen)settings.woodChosen=true;settings.entered=true;saveSettings();applyWoodStyle();document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');switchTab(activeTab);renderBookcase();updateScrollTopBtn();});
 document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>switchTab(tab.dataset.tab)));
-document.getElementById('uploadRoomBgBtn').addEventListener('click',()=>document.getElementById('roomBgFileInput').click());
-document.getElementById('setRoomBgBtn').addEventListener('click',()=>{const url=prompt('Вставь ссылку на картинку комнаты (или оставь пустым, чтобы убрать):',getRoomBg().startsWith('data:')?'':getRoomBg());if(url===null)return;setRoomBg(url);showToast('Фон комнаты обновлён');});
-document.getElementById('startReadingFromDeskBtn').addEventListener('click',()=>{document.getElementById('readingPickSearch').value='';renderReadingPickList();document.getElementById('startReadingModal').classList.add('open');});
 document.getElementById('closeStartReadingModal').addEventListener('click',()=>document.getElementById('startReadingModal').classList.remove('open'));
 document.getElementById('readingPickSearch').addEventListener('input',renderReadingPickList);
 document.getElementById('confirmStartReadingBtn').addEventListener('click',()=>{const title=document.getElementById('readingPickSearch').value.trim()||'Новая книга';startReadingSession({title});document.getElementById('startReadingModal').classList.remove('open');});
 document.getElementById('closeGiftModal').addEventListener('click',()=>document.getElementById('giftModal').classList.remove('open'));
-document.getElementById('saveGiftBtn').addEventListener('click',()=>{const name=document.getElementById('giftNameInput').value.trim()||'Подарок из книги';const icon=document.getElementById('giftIconSelect').value;const place=document.getElementById('giftPlaceSelect').value;state.artifacts=state.artifacts||[];state.artifacts.push({id:'art-'+Date.now(),name,icon,place});if(place==='shelf'&&state.shelves[0]){state.books.push({id:'b-art-'+Date.now(),title:name,author:'Подарок',genre:'Артефакт',pages:'',status:'finished',shelfId:state.shelves[0].id,color:'#7a1c2b',coverUrl:'',spineUrl:'',backCoverUrl:'',notes:'',pose:'stand',x:null,y:0});renderBookcase();}saveState();renderNook();document.getElementById('giftModal').classList.remove('open');showToast('Подарок сохранён');});
+document.getElementById('saveGiftBtn').addEventListener('click',()=>{const name=document.getElementById('giftNameInput').value.trim()||'Подарок из книги';const icon=document.getElementById('giftIconSelect').value;const place=document.getElementById('giftPlaceSelect').value;state.artifacts=state.artifacts||[];state.artifacts.push({id:'art-'+Date.now(),name,icon,place});if(place==='shelf'&&state.shelves[0]){state.books.push({id:'b-art-'+Date.now(),title:name,author:'Подарок',genre:'Артефакт',pages:'',status:'finished',shelfId:state.shelves[0].id,color:'#7a1c2b',coverUrl:'',spineUrl:'',backCoverUrl:'',notes:'',pose:'stand',x:null,y:0});renderBookcase();}saveState();document.getElementById('giftModal').classList.remove('open');showToast('Подарок сохранён');});
 document.getElementById('openFinishedCardBtn').addEventListener('click',()=>{document.getElementById('giftModal').classList.remove('open');if(pendingFinishLibId)openBookDetailByLibId(pendingFinishLibId);});
 document.getElementById('librarySubtabs').addEventListener('click',e=>{const btn=e.target.closest('.library-subtab');if(!btn)return;librarySubtab=btn.dataset.subtab;renderLibrary();});
 document.getElementById('seriesSortSelect').addEventListener('change',e=>{seriesSortMode=e.target.value;renderLibrary();});
@@ -711,21 +875,21 @@ document.getElementById('detailSideTabs').addEventListener('click',e=>{const t=e
 document.getElementById('detailStartDate').addEventListener('change',renderJournalControls);
 document.getElementById('detailEndDate').addEventListener('change',()=>{if(document.getElementById('detailEndDate').value)document.getElementById('detailFinishedCheck').checked=true;renderJournalControls();});
 document.getElementById('detailStarPicker').addEventListener('click',e=>{const btn=e.target.closest('.star-btn');if(!btn)return;const s=Number(btn.dataset.star);draftJournal.stars=draftJournal.stars===s?0:s;renderJournalControls();});
-document.getElementById('saveJournalBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;const finished=document.getElementById('detailFinishedCheck').checked;let endDate=document.getElementById('detailEndDate').value;if(finished&&!endDate){endDate=todayIsoDate();document.getElementById('detailEndDate').value=endDate;}b.series=document.getElementById('detailSeriesInput').value.trim();b.journal={startDate:document.getElementById('detailStartDate').value,endDate,finished,stars:draftJournal.stars,emotions:{...draftJournal.emotions}};b.rating=draftJournal.stars?String(draftJournal.stars):'';saveLibrary();updateStats();renderBookcase();renderLibrary();renderJar();renderNook();showToast('Карточка сохранена');});
+document.getElementById('saveJournalBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;const finished=document.getElementById('detailFinishedCheck').checked;let endDate=document.getElementById('detailEndDate').value;if(finished&&!endDate){endDate=todayIsoDate();document.getElementById('detailEndDate').value=endDate;}b.series=document.getElementById('detailSeriesInput').value.trim();b.journal={startDate:document.getElementById('detailStartDate').value,endDate,finished,stars:draftJournal.stars,emotions:{...draftJournal.emotions}};b.rating=draftJournal.stars?String(draftJournal.stars):'';saveLibrary();updateStats();renderBookcase();renderLibrary();renderJar();showToast('Карточка сохранена');});
 document.getElementById('saveInlineUrlsBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;b.coverUrl=cleanCoverUrl(document.getElementById('inlineCoverUrl').value);b.spineUrl=cleanCoverUrl(document.getElementById('inlineSpineUrl').value);b.backCoverUrl=cleanCoverUrl(document.getElementById('inlineBackUrl').value);saveLibrary();renderLibrary();renderJar();renderDetailSideImage(b);showToast('Фото сохранены');});
 document.getElementById('addLibraryBookBtn').addEventListener('click',()=>{['libTitle','libAuthor','libSeries','libPublisher','libYear','libPages','libISBN','libGenre','libCoverUrl'].forEach(id=>document.getElementById(id).value='');document.getElementById('librarySearchResults').classList.add('hidden');document.getElementById('libraryBookModal').classList.add('open');});
 document.getElementById('libraryBookForm').addEventListener('submit',e=>{e.preventDefault();const book={id:'lib-'+Date.now(),title:document.getElementById('libTitle').value.trim(),author:document.getElementById('libAuthor').value.trim(),series:document.getElementById('libSeries').value.trim(),publisher:document.getElementById('libPublisher').value.trim(),year:document.getElementById('libYear').value.trim(),pages:document.getElementById('libPages').value,isbn:document.getElementById('libISBN').value.trim(),genre:document.getElementById('libGenre').value.trim(),coverUrl:cleanCoverUrl(document.getElementById('libCoverUrl').value.trim()),spineUrl:'',backCoverUrl:'',rating:'',readTime:'',journal:defaultJournal({})};if(!book.title)return showToast('Введите название');library.push(book);saveLibrary();renderLibrary();document.getElementById('libraryBookModal').classList.remove('open');showToast('Книга добавлена');});
 document.getElementById('searchLibraryBookBtn').addEventListener('click',()=>{const q=document.getElementById('libTitle').value.trim();if(!q)return showToast('Введите название');showSearchResults(q,'librarySearchResults','libraryBookForm');});
 document.getElementById('lookupByTitleBtn').addEventListener('click',()=>{const q=document.getElementById('titleInput').value.trim();if(!q)return showToast('Введите название');showSearchResults(q,'searchResults','bookForm');});
 document.getElementById('detailToShelfBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);const sel=document.getElementById('moveShelfSelect');sel.innerHTML=state.shelves.map(s=>'<option value="'+escapeHtml(s.id)+'">'+escapeHtml(s.title)+'</option>').join('');document.getElementById('moveStatusSelect').value=(b&&b.journal&&b.journal.finished)?'finished':'reading';document.getElementById('moveToShelfModal').classList.add('open');});
-document.getElementById('moveToShelfForm').addEventListener('submit',e=>{e.preventDefault();const b=library.find(x=>x.id===currentBookId);if(!b)return;const status=document.getElementById('moveStatusSelect').value;const shelfId=document.getElementById('moveShelfSelect').value;const shelfBook={id:'b-'+Date.now(),title:b.title,author:b.author||'',series:b.series||'',genre:b.genre||'',pages:b.pages||'',status,shelfId,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),coverUrl:cleanCoverUrl(b.coverUrl||''),spineUrl:cleanCoverUrl(b.spineUrl||''),backCoverUrl:cleanCoverUrl(b.backCoverUrl||''),notes:b.isbn?'ISBN: '+b.isbn:'',pose:'stand',x:null,y:0};state.books.push(shelfBook);saveState();updateStats();renderBookcase();renderJar();renderNook();document.getElementById('moveToShelfModal').classList.remove('open');document.getElementById('bookDetailModal').classList.remove('open');showToast('Поставлена на полку');});
-document.getElementById('detailDeleteBtn').addEventListener('click',()=>{if(confirm('Удалить эту книгу из библиотеки?')){library=library.filter(b=>b.id!==currentBookId);saveLibrary();renderLibrary();renderJar();renderNook();document.getElementById('bookDetailModal').classList.remove('open');showToast('Удалено');}});
-document.getElementById('detailSearchBtn').addEventListener('click',async()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;showToast('Ищу обложку...');const r=await findCover(b);if(r.url){b.coverUrl=r.url;saveLibrary();renderLibrary();renderJar();renderNook();renderDetailSideImage(b);showToast('Обложка найдена');}else showToast('Не найдено');});
+document.getElementById('moveToShelfForm').addEventListener('submit',e=>{e.preventDefault();const b=library.find(x=>x.id===currentBookId);if(!b)return;const status=document.getElementById('moveStatusSelect').value;const shelfId=document.getElementById('moveShelfSelect').value;const shelfBook={id:'b-'+Date.now(),title:b.title,author:b.author||'',series:b.series||'',genre:b.genre||'',pages:b.pages||'',status,shelfId,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),coverUrl:cleanCoverUrl(b.coverUrl||''),spineUrl:cleanCoverUrl(b.spineUrl||''),backCoverUrl:cleanCoverUrl(b.backCoverUrl||''),notes:b.isbn?'ISBN: '+b.isbn:'',pose:'stand',x:null,y:0};state.books.push(shelfBook);saveState();updateStats();renderBookcase();renderJar();document.getElementById('moveToShelfModal').classList.remove('open');document.getElementById('bookDetailModal').classList.remove('open');showToast('Поставлена на полку');});
+document.getElementById('detailDeleteBtn').addEventListener('click',()=>{if(confirm('Удалить эту книгу из библиотеки?')){library=library.filter(b=>b.id!==currentBookId);saveLibrary();renderLibrary();renderJar();document.getElementById('bookDetailModal').classList.remove('open');showToast('Удалено');}});
+document.getElementById('detailSearchBtn').addEventListener('click',async()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;showToast('Ищу обложку...');const r=await findCover(b);if(r.url){b.coverUrl=r.url;saveLibrary();renderLibrary();renderJar();renderDetailSideImage(b);showToast('Обложка найдена');}else showToast('Не найдено');});
 document.getElementById('editBookBtn').addEventListener('click',()=>{const b=state.books.find(x=>x.id===currentBookId);if(b){document.getElementById('bookActionModal').classList.remove('open');openBookForm(b);}});
-document.getElementById('deleteBookBtn').addEventListener('click',()=>{if(confirm('Удалить эту книгу с полки?')){state.books=state.books.filter(b=>b.id!==currentBookId);saveState();updateStats();renderBookcase();renderJar();renderNook();document.getElementById('bookActionModal').classList.remove('open');showToast('Убрана с полки');}});
+document.getElementById('deleteBookBtn').addEventListener('click',()=>{if(confirm('Удалить эту книгу с полки?')){state.books=state.books.filter(b=>b.id!==currentBookId);saveState();updateStats();renderBookcase();renderJar();document.getElementById('bookActionModal').classList.remove('open');showToast('Убрана с полки');}});
 document.getElementById('poseToggleBtn').addEventListener('click',()=>document.getElementById('poseOptions').classList.toggle('open'));
 document.getElementById('poseOptions').addEventListener('click',e=>{const chip=e.target.closest('.pose-chip');if(!chip)return;setBookPose(currentBookId,chip.dataset.pose);document.getElementById('bookActionModal').classList.remove('open');});
-document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('bookIdInput').value;const payload={id:id||'b-'+Date.now(),title:document.getElementById('titleInput').value.trim(),author:document.getElementById('authorInput').value.trim(),series:document.getElementById('seriesInput').value.trim(),genre:document.getElementById('genreInput').value.trim(),pages:document.getElementById('pagesInput').value,status:document.getElementById('statusInput').value,shelfId:document.getElementById('shelfSelect').value,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),coverUrl:cleanCoverUrl(document.getElementById('coverUrlInput').value.trim()),spineUrl:cleanCoverUrl(document.getElementById('spineUrlInput').value.trim()),backCoverUrl:cleanCoverUrl(document.getElementById('backCoverUrlInput').value.trim()),notes:document.getElementById('notesInput').value.trim(),pose:'stand',x:null,y:0};if(id){const idx=state.books.findIndex(b=>b.id===id);if(idx!==-1){payload.pose=normalizePose(state.books[idx].pose);payload.x=state.books[idx].x;payload.y=state.books[idx].y;state.books[idx]=payload;}}else state.books.push(payload);saveState();updateStats();renderBookcase();renderLibrary();renderJar();renderNook();document.getElementById('bookFormModal').classList.remove('open');showToast('Сохранено');});
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('bookIdInput').value;const payload={id:id||'b-'+Date.now(),title:document.getElementById('titleInput').value.trim(),author:document.getElementById('authorInput').value.trim(),series:document.getElementById('seriesInput').value.trim(),genre:document.getElementById('genreInput').value.trim(),pages:document.getElementById('pagesInput').value,status:document.getElementById('statusInput').value,shelfId:document.getElementById('shelfSelect').value,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),coverUrl:cleanCoverUrl(document.getElementById('coverUrlInput').value.trim()),spineUrl:cleanCoverUrl(document.getElementById('spineUrlInput').value.trim()),backCoverUrl:cleanCoverUrl(document.getElementById('backCoverUrlInput').value.trim()),notes:document.getElementById('notesInput').value.trim(),pose:'stand',x:null,y:0};if(id){const idx=state.books.findIndex(b=>b.id===id);if(idx!==-1){payload.pose=normalizePose(state.books[idx].pose);payload.x=state.books[idx].x;payload.y=state.books[idx].y;state.books[idx]=payload;}}else state.books.push(payload);saveState();updateStats();renderBookcase();renderLibrary();renderJar();document.getElementById('bookFormModal').classList.remove('open');showToast('Сохранено');});
 document.getElementById('addShelfBtn').addEventListener('click',()=>{const n=prompt('✦ Назовите новую полку:');if(!n||!n.trim())return;state.shelves.push({id:'shelf-'+Date.now(),title:n.trim(),tags:[n.trim().split('•')[0].trim()]});saveState();renderBookcase();showToast('Полка добавлена');});
 document.getElementById('librarySearch').addEventListener('input',e=>{librarySearchQuery=e.target.value;renderLibrary();});
 const bc=document.getElementById('bookcase');
@@ -737,7 +901,7 @@ document.getElementById('welcomeWoodRow').addEventListener('click',e=>{const b=e
 document.getElementById('themePills').addEventListener('click',e=>{const p=e.target.closest('.theme-pill');if(!p)return;settings.theme=p.dataset.mode;saveSettings();applyTheme(true);});
 window.addEventListener('resize',()=>{if(activeTab==='shelf')paintContactShadows(document.getElementById('bookcase'));});
 
-applyTheme(true);applyWoodStyle();applyFairyStyle();applyRoomBg();updateStats();
+applyTheme(true);applyWoodStyle();applyFairyStyle();applyRoomBg();applyRoomAtmosphere();updateStats();
 if(settings.entered){document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');switchTab(activeTab);renderBookcase();}
 setInterval(()=>applyTheme(false),60000);
 </script>
