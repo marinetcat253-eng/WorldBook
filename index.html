@@ -241,12 +241,20 @@ input,select,textarea{font-family:inherit;}
 .theme-option{padding:8px 14px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-muted);font-size:12px;cursor:pointer;}
 .theme-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
 .hidden{display:none !important;}
-
+.search-results{max-height:300px;overflow-y:auto;margin-top:10px;border:1px solid var(--border-subtle);border-radius:8px;}
+.search-result-item{display:flex;gap:10px;padding:10px;border-bottom:1px solid var(--border-subtle);cursor:pointer;transition:background .2s;}
+.search-result-item:hover{background:rgba(201,162,94,0.1);}
+.search-result-item:last-child{border-bottom:none;}
+.search-result-cover{width:40px;height:60px;object-fit:cover;border-radius:4px;background:#222;}
+.search-result-info{flex:1;min-width:0;}
+.search-result-title{font-size:13px;font-weight:600;color:var(--text-main);margin-bottom:4px;}
+.search-result-author{font-size:11px;color:var(--text-muted);}
 .debug-panel{position:fixed;bottom:80px;left:10px;right:10px;max-height:40vh;background:rgba(0,0,0,0.95);border:1px solid var(--gold);border-radius:12px;padding:12px;z-index:80;overflow-y:auto;font-family:monospace;font-size:11px;color:#0f0;display:none;}
 .debug-panel.open{display:block;}
 .debug-panel .debug-line{margin:2px 0;word-break:break-all;}
 .debug-panel .debug-line.ok{color:#4f4;}
 .debug-panel .debug-line.err{color:#f66;}
+.debug-panel .debug-line.warn{color:#fc6;}
 .debug-panel .debug-line.info{color:#8cf;}
 .debug-close{position:absolute;top:8px;right:12px;background:none;border:none;color:#fff;font-size:18px;cursor:pointer;}
 </style>
@@ -339,6 +347,7 @@ input,select,textarea{font-family:inherit;}
     <form id="bookForm">
       <input type="hidden" id="bookIdInput"/>
       <div class="form-group"><label class="form-label" for="titleInput">Название *</label><input type="text" class="form-input" id="titleInput" required placeholder="Например: Мастер и Маргарита"/><button type="button" class="btn-lookup-inline" id="lookupByTitleBtn">🔍 Найти книгу</button></div>
+      <div class="search-results hidden" id="searchResults"></div>
       <div class="grid-2">
         <div class="form-group"><label class="form-label" for="authorInput">Автор</label><input type="text" class="form-input" id="authorInput" placeholder="М. А. Булгаков"/></div>
         <div class="form-group"><label class="form-label" for="genreInput">Жанр</label><input type="text" class="form-input" id="genreInput" placeholder="Классика"/></div>
@@ -404,6 +413,7 @@ input,select,textarea{font-family:inherit;}
     <div class="sheet-header"><h2 class="sheet-title">Добавить в библиотеку</h2><button type="button" class="close-btn" id="closeLibraryBookModal">✕</button></div>
     <form id="libraryBookForm">
       <div class="form-group"><label class="form-label">Название *</label><input type="text" class="form-input" id="libTitle" required/><button type="button" class="btn-lookup-inline" id="searchLibraryBookBtn">🔍 Найти книгу</button></div>
+      <div class="search-results hidden" id="librarySearchResults"></div>
       <div class="grid-2">
         <div class="form-group"><label class="form-label">Автор</label><input type="text" class="form-input" id="libAuthor"/></div>
         <div class="form-group"><label class="form-label">Издательство</label><input type="text" class="form-input" id="libPublisher"/></div>
@@ -425,9 +435,9 @@ input,select,textarea{font-family:inherit;}
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY='nocturne_shelf_v30';
-const SETTINGS_KEY='nocturne_settings_v30';
-const LIBRARY_KEY='nocturne_library_v15';
+const STORAGE_KEY='nocturne_shelf_v31';
+const SETTINGS_KEY='nocturne_settings_v31';
+const LIBRARY_KEY='nocturne_library_v16';
 const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези',tags:[]}],books:[]};
 const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false};
 const WOOD_PALETTES={oak:'Тёплый дуб',walnut:'Тёмный орех',ebony:'Эбеновое дерево',ash:'Ясень',mahogany:'Красное дерево',cherry:'Вишня'};
@@ -503,155 +513,114 @@ function dedupeKey(b){if(b.isbn&&(b.isbn.length===10||b.isbn.length===13))return
 function mergeBooks(newBooks){const map=new Map();library.forEach(b=>map.set(dedupeKey(b),b));let added=0,updated=0;newBooks.forEach(nb=>{const k=dedupeKey(nb);if(map.has(k)){const old=map.get(k);['author','publisher','year','pages','genre','rating','readTime'].forEach(f=>{if(!old[f]&&nb[f])old[f]=nb[f];});updated++;}else{map.set(k,nb);library.push(nb);added++;}});return {added,updated};}
 function handleLibraryFile(file){const r=new FileReader();r.onload=ev=>{try{const text=String(ev.target.result);let newBooks=[];const isJson=file.name.toLowerCase().endsWith('.json')||/^\s*[\[{]/.test(text);if(isJson){const data=JSON.parse(text);const arr=Array.isArray(data)?data:(data.library||data.books||[]);newBooks=arr.map(b=>({id:b.id||('lib-'+(b.isbn||b.title||Math.random().toString(36).slice(2))),title:b.title||'Без названия',author:b.author||'',publisher:b.publisher||'',year:b.year||'',pages:b.pages||'',isbn:b.isbn||'',genre:b.genre||'',rating:b.rating||'',readTime:b.readTime||'',coverUrl:b.coverUrl||''}));}else{const rows=parseCSV(text);if(rows.length<2)throw new Error('empty');const headers=rows[0];newBooks=rows.slice(1).map(row=>mapRowToBook(row,headers)).filter(b=>b.title&&b.title!=='Без названия');}if(!newBooks.length){showToast('Файл пуст или не распознан');return;}const res=mergeBooks(newBooks);saveLibrary();renderLibrary();showToast('Библиотека: +'+res.added+' новых, '+res.updated+' дополнено');}catch(e){showToast('Не удалось прочитать файл');}};r.readAsText(file,'utf-8');}
 
-// ИСПРАВЛЕННАЯ проверка: минимум 100x100 пикселей (не 1x1 заглушка!)
 function imageLoads(url){
   return new Promise(resolve=>{
     const img=new Image();
     img.onload=()=>{
       const w=img.naturalWidth,h=img.naturalHeight;
-      if(w>=100&&h>=100){
-        debugLog('✅ Картинка загрузилась: '+w+'x'+h+' (настоящая обложка)','ok');
-        resolve(true);
-      }else{
-        debugLog('⚠️ Картинка слишком маленькая: '+w+'x'+h+' (заглушка, пропускаем)','err');
-        resolve(false);
-      }
+      if(w>=100&&h>=100){resolve(true);}
+      else{debugLog('  ⚠️ Заглушка '+w+'x'+h+' — пропускаем','warn');resolve(false);}
     };
-    img.onerror=()=>{
-      debugLog('❌ Картинка НЕ загрузилась: '+url,'err');
-      resolve(false);
-    };
+    img.onerror=()=>resolve(false);
     img.src=url;
   });
 }
 
+/* ===== ОБХОД 429: Google Books через CORS-прокси ===== */
+const PROXIES=[
+  u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+  u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
+  u=>'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(u),
+];
+
+async function fetchJsonViaProxy(url){
+  for(let i=0;i<PROXIES.length;i++){
+    const proxied=PROXIES[i](url);
+    try{
+      const res=await fetch(proxied);
+      if(!res.ok){debugLog('    прокси#'+(i+1)+' статус '+res.status,'warn');continue;}
+      const txt=await res.text();
+      if(!txt||txt.length<5){debugLog('    прокси#'+(i+1)+' пустой ответ','warn');continue;}
+      const data=JSON.parse(txt);
+      debugLog('    ✅ через прокси#'+(i+1),'ok');
+      return data;
+    }catch(e){debugLog('    прокси#'+(i+1)+' ошибка: '+e.message,'warn');}
+  }
+  return null;
+}
+
+async function googleBooksSearch(q){
+  const url='https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(q)+'&maxResults=10';
+  let data=await fetchJsonViaProxy(url);
+  if(!data){
+    try{
+      const res=await fetch(url);
+      debugLog('    прямой запрос статус: '+res.status,res.status===429?'warn':'info');
+      if(res.ok)data=await res.json();
+    }catch(e){}
+  }
+  if(!data||!data.items)return [];
+  return data.items;
+}
+
+function extractCoverUrl(item){
+  const links=item.volumeInfo&&item.volumeInfo.imageLinks;
+  if(!links)return '';
+  let u=links.thumbnail||links.smallThumbnail||'';
+  u=u.replace(/^http:/,'https:').replace('&edge=curl','').replace('zoom=1','zoom=2');
+  return u;
+}
+
 async function findCover(book){
   const title=normalizeTitle(book.title);
-  const author=book.author||'';
+  const author=(book.author||'').replace(/[,;]\s*$/,'').trim();
   const isbn=book.isbn||'';
-  
-  debugLog('🔍 Ищу: "'+title+'" | ISBN: '+isbn);
-  
-  // 1. Open Library по ISBN (прямой URL)
+  debugLog('🔍 "'+title+'" | ISBN: '+(isbn||'нет'));
+
+  // 1. Google Books по ISBN (через прокси)
   if(isbn&&(isbn.length===10||isbn.length===13)){
-    const olUrl='https://covers.openlibrary.org/b/isbn/'+isbn+'-L.jpg';
-    debugLog('  → Open Library ISBN: '+olUrl);
-    if(await imageLoads(olUrl))return {url:olUrl};
+    const items=await googleBooksSearch('isbn:'+isbn);
+    debugLog('  Google по ISBN: найдено '+items.length);
+    for(const it of items){
+      const u=extractCoverUrl(it);
+      if(u&&await imageLoads(u)){debugLog('  ✅ НАЙДЕНО по ISBN','ok');return {url:u};}
+    }
   }
-  
-  // 2. Google Books по ISBN (с задержкой 6 сек чтобы не было 429)
-  if(isbn&&(isbn.length===10||isbn.length===13)){
-    try{
-      debugLog('  → Google Books ISBN: '+isbn);
-      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(isbn)+'&maxResults=5');
-      debugLog('    HTTP статус: '+res.status);
-      if(res.status===429){
-        debugLog('    ⚠️ Rate limit! Ждём 6 секунд...','err');
-        await delay(6000);
-        const res2=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(isbn)+'&maxResults=5');
-        if(res2.ok){
-          const data=await res2.json();
-          if(data.items&&data.items.length>0){
-            for(const item of data.items){
-              const v=item.volumeInfo;
-              const links=v?.imageLinks;
-              if(links){
-                let u=links.thumbnail||links.smallThumbnail||'';
-                u=u.replace(/^http:/,'https:').replace('&edge=curl','').replace('zoom=1','zoom=2');
-                if(u){
-                  debugLog('    URL обложки: '+u);
-                  if(await imageLoads(u))return {url:u};
-                }
-              }
-            }
-          }
-        }
-      }else if(res.ok){
-        const data=await res.json();
-        debugLog('    Найдено книг: '+(data.totalItems||0));
-        if(data.items&&data.items.length>0){
-          for(const item of data.items){
-            const v=item.volumeInfo;
-            const links=v?.imageLinks;
-            if(links){
-              let u=links.thumbnail||links.smallThumbnail||'';
-              u=u.replace(/^http:/,'https:').replace('&edge=curl','').replace('zoom=1','zoom=2');
-              if(u){
-                debugLog('    URL обложки: '+u);
-                if(await imageLoads(u))return {url:u};
-              }
-            }
-          }
-        }
-      }
-    }catch(e){debugLog('    Ошибка: '+e.message,'err');}
-  }
-  
-  // 3. Google Books по названию+автору с intitle/inauthor (более точный поиск)
+
+  // 2. Google Books intitle+inauthor
   if(title){
+    let q='intitle:"'+title+'"';
+    if(author)q+=' inauthor:"'+author+'"';
+    let items=await googleBooksSearch(q);
+    debugLog('  Google точный: найдено '+items.length);
+    for(const it of items){
+      const u=extractCoverUrl(it);
+      if(u&&await imageLoads(u)){debugLog('  ✅ НАЙДЕНО точным поиском','ok');return {url:u};}
+    }
+    // 3. только название
+    items=await googleBooksSearch('intitle:"'+title+'"');
+    debugLog('  Google по названию: найдено '+items.length);
+    for(const it of items){
+      const u=extractCoverUrl(it);
+      if(u&&await imageLoads(u)){debugLog('  ✅ НАЙДЕНО по названию','ok');return {url:u};}
+    }
+  }
+
+  // 4. Open Library search по ISBN (может дать cover_i)
+  if(isbn&&(isbn.length===10||isbn.length===13)){
     try{
-      let query='intitle:"'+title+'"';
-      if(author)query+=' inauthor:"'+author+'"';
-      debugLog('  → Google Books точный поиск: '+query);
-      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(query)+'&maxResults=10');
-      debugLog('    HTTP статус: '+res.status);
-      if(res.status===429){
-        debugLog('    ⚠️ Rate limit! Ждём 6 секунд...','err');
-        await delay(6000);
-      }
+      const res=await fetch('https://openlibrary.org/search.json?q=isbn:'+isbn+'&fields=cover_i&limit=1');
       if(res.ok){
         const data=await res.json();
-        debugLog('    Найдено книг: '+(data.totalItems||0));
-        if(data.items&&data.items.length>0){
-          for(const item of data.items){
-            const v=item.volumeInfo;
-            const links=v?.imageLinks;
-            if(links){
-              let u=links.thumbnail||links.smallThumbnail||'';
-              u=u.replace(/^http:/,'https:').replace('&edge=curl','').replace('zoom=1','zoom=2');
-              if(u){
-                debugLog('    URL обложки: '+u);
-                if(await imageLoads(u))return {url:u};
-              }
-            }
-          }
+        if(data.docs&&data.docs[0]&&data.docs[0].cover_i){
+          const u='https://covers.openlibrary.org/b/id/'+data.docs[0].cover_i+'-L.jpg';
+          if(await imageLoads(u)){debugLog('  ✅ НАЙДЕНО в Open Library','ok');return {url:u};}
         }
       }
-    }catch(e){debugLog('    Ошибка: '+e.message,'err');}
+    }catch(e){}
   }
-  
-  // 4. Google Books по названию без автора (если с автором не нашло)
-  if(title&&author){
-    try{
-      debugLog('  → Google Books только название: "'+title+'"');
-      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q=intitle:"'+title+'"&maxResults=10');
-      debugLog('    HTTP статус: '+res.status);
-      if(res.status===429){
-        debugLog('    ⚠️ Rate limit! Ждём 6 секунд...','err');
-        await delay(6000);
-      }
-      if(res.ok){
-        const data=await res.json();
-        debugLog('    Найдено книг: '+(data.totalItems||0));
-        if(data.items&&data.items.length>0){
-          for(const item of data.items){
-            const v=item.volumeInfo;
-            const links=v?.imageLinks;
-            if(links){
-              let u=links.thumbnail||links.smallThumbnail||'';
-              u=u.replace(/^http:/,'https:').replace('&edge=curl','').replace('zoom=1','zoom=2');
-              if(u){
-                debugLog('    URL обложки: '+u);
-                if(await imageLoads(u))return {url:u};
-              }
-            }
-          }
-        }
-      }
-    }catch(e){debugLog('    Ошибка: '+e.message,'err');}
-  }
-  
-  debugLog('  ❌ Обложка не найдена','err');
+
+  debugLog('  ❌ не найдено','err');
   return {url:''};
 }
 
@@ -659,57 +628,38 @@ async function loadCovers(){
   if(coversRunning)return;
   const targets=library.filter(b=>!b.coverUrl);
   if(!targets.length){showToast('У всех книг уже есть обложки');return;}
-  
   clearDebug();
   document.getElementById('debugPanel').classList.add('open');
-  debugLog('🚀 Начинаю загрузку обложек: '+targets.length+' книг');
-  debugLog('⚠️ Задержка 6 сек между запросами (чтобы не было 429)');
-  
+  debugLog('🚀 Старт: '+targets.length+' книг. Google Books через прокси (обход 429).');
   coversRunning=true;coversStopped=false;
   let done=0,found=0;const total=targets.length;
-  showToast('Ищу обложки: 0/'+total+' (6 сек/книгу)');
-  
   const stopBtn=document.createElement('button');
   stopBtn.textContent='⏹ Остановить';
   stopBtn.style.cssText='position:fixed;bottom:250px;left:50%;transform:translateX(-50%);z-index:100;padding:10px 20px;background:var(--crimson);color:#fff;border:1px solid var(--gold);border-radius:10px;font-size:13px;cursor:pointer;';
   stopBtn.onclick=()=>{coversStopped=true;stopBtn.remove();};
   document.body.appendChild(stopBtn);
-  
   for(const b of targets){
     if(coversStopped)break;
-    debugLog('\n📚 Книга '+(done+1)+'/'+total+': '+b.title);
+    debugLog('── Книга '+(done+1)+'/'+total);
     const res=await findCover(b);
-    if(res.url){b.coverUrl=res.url;found++;debugLog('  ✅ НАШЁЛ!','ok');}
+    if(res.url){b.coverUrl=res.url;found++;}
     done++;
-    if(done%3===0||done===total){saveLibrary();if(activeTab==='library')renderLibrary();showToast('Обложки: '+done+'/'+total+' (найдено: '+found+')');}
-    await delay(6000); // 6 секунд между запросами
+    if(done%5===0||done===total){saveLibrary();if(activeTab==='library')renderLibrary();showToast('Обложки: '+done+'/'+total+' (найдено: '+found+')');}
+    await delay(1500);
   }
-  
   stopBtn.remove();saveLibrary();if(activeTab==='library')renderLibrary();
   coversRunning=false;
-  debugLog('\n🏁 ЗАВЕРШЕНО. Найдено: '+found+' из '+total,'ok');
+  debugLog('🏁 Готово: '+found+' из '+total,'ok');
   showToast(coversStopped?'Остановлено':'Готово: '+found+' из '+total);
 }
 
 async function searchBooks(query){
   try{
-    const res=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(query)+'&maxResults=10');
-    if(!res.ok)return [];
-    const data=await res.json();
-    if(!data.items)return [];
-    return data.items.map(item=>{
+    const items=await googleBooksSearch(query);
+    return items.map(item=>{
       const v=item.volumeInfo;
       const isbn=(v.industryIdentifiers||[]).find(i=>i.type==='ISBN_13')?.identifier||'';
-      return{
-        title:v.title||'',
-        authors:(v.authors||[]).join(', '),
-        publisher:v.publisher||'',
-        year:(v.publishedDate||'').substring(0,4),
-        pages:v.pageCount||'',
-        isbn:isbn,
-        genre:(v.categories||[])[0]||'',
-        coverUrl:v.imageLinks?.thumbnail||v.imageLinks?.smallThumbnail||''
-      };
+      return{title:v.title||'',authors:(v.authors||[]).join(', '),publisher:v.publisher||'',year:(v.publishedDate||'').substring(0,4),pages:v.pageCount||'',isbn:isbn,genre:(v.categories||[])[0]||'',coverUrl:v.imageLinks?.thumbnail||v.imageLinks?.smallThumbnail||''};
     });
   }catch(e){return [];}
 }
@@ -751,7 +701,7 @@ function renderSettings(){
   const modeHtml=Object.keys(FAIRY_MODES).map(k=>'<button type="button" class="theme-option '+(settings.fairyMode===k?'active':'')+'" data-mode="'+k+'">'+FAIRY_MODES[k]+'</button>').join('');
   const themeHtml=['auto','morning','day','evening','night'].map(m=>{const l={auto:'Авто',morning:'Утро',day:'День',evening:'Вечер',night:'Ночь'};return '<button type="button" class="theme-option '+(settings.theme===m?'active':'')+'" data-theme="'+m+'">'+l[m]+'</button>';}).join('');
   const noCover=library.filter(b=>!b.coverUrl).length;
-  c.innerHTML='<div class="settings-section"><h3>Цвет дерева полок</h3><div class="wood-options">'+woodHtml+'</div></div><div class="settings-section"><h3>Цвет гирлянды</h3><div class="theme-options">'+colorHtml+'</div></div><div class="settings-section"><h3>Режим мигания</h3><div class="theme-options">'+modeHtml+'</div></div><div class="settings-section"><h3>Атмосфера времени суток</h3><div class="theme-options">'+themeHtml+'</div></div><div class="settings-section"><h3>Библиотека</h3><div class="settings-row"><div><div class="settings-row-label">Импорт из CSV / JSON</div><div class="settings-row-desc">Экспорт Bookmory (CSV) или наш JSON. Дубли склеиваются по ISBN.</div></div><button type="button" class="btn-secondary" id="importLibBtn" style="padding:8px 14px;font-size:12px;">Импорт</button></div><div class="settings-row"><div><div class="settings-row-label">Подтянуть обложки (ИСПРАВЛЕНО)</div><div class="settings-row-desc">Без обложек: '+noCover+'. Теперь проверяет размер картинки (не 1x1) и ждёт 6 сек между запросами.</div></div><button type="button" class="btn-secondary" id="coversBtn" style="padding:8px 14px;font-size:12px;">Обложки</button></div><div class="settings-row"><div><div class="settings-row-label">Показать/скрыть отладку</div><div class="settings-row-desc">Панель с логами загрузки.</div></div><button type="button" class="btn-secondary" id="toggleDebugBtn" style="padding:8px 14px;font-size:12px;">Отладка</button></div><div class="settings-row"><div><div class="settings-row-label">Экспорт библиотеки</div><div class="settings-row-desc">Сохранить каталог в JSON (с обложками).</div></div><button type="button" class="btn-secondary" id="exportLibBtn" style="padding:8px 14px;font-size:12px;">Экспорт</button></div><div class="settings-row"><div><div class="settings-row-label">Очистить библиотеку</div><div class="settings-row-desc">Удалить все книги каталога (полки не трогает).</div></div><button type="button" class="btn-danger" id="clearLibBtn" style="padding:8px 14px;font-size:12px;">Очистить</button></div></div><div class="settings-section"><h3>Данные полок</h3><div class="settings-row"><div><div class="settings-row-label">Экспорт полок</div><div class="settings-row-desc">Книги на полках и позиции.</div></div><button type="button" class="btn-secondary" id="exportBtn" style="padding:8px 14px;font-size:12px;">Экспорт</button></div><div class="settings-row"><div><div class="settings-row-label">Сбросить полки</div><div class="settings-row-desc">Вернуть пустые полки по умолчанию.</div></div><button type="button" class="btn-danger" id="resetBtn" style="padding:8px 14px;font-size:12px;">Сбросить</button></div></div>';
+  c.innerHTML='<div class="settings-section"><h3>Цвет дерева полок</h3><div class="wood-options">'+woodHtml+'</div></div><div class="settings-section"><h3>Цвет гирлянды</h3><div class="theme-options">'+colorHtml+'</div></div><div class="settings-section"><h3>Режим мигания</h3><div class="theme-options">'+modeHtml+'</div></div><div class="settings-section"><h3>Атмосфера времени суток</h3><div class="theme-options">'+themeHtml+'</div></div><div class="settings-section"><h3>Библиотека</h3><div class="settings-row"><div><div class="settings-row-label">Импорт из CSV / JSON</div><div class="settings-row-desc">Экспорт Bookmory (CSV) или наш JSON. Дубли склеиваются по ISBN.</div></div><button type="button" class="btn-secondary" id="importLibBtn" style="padding:8px 14px;font-size:12px;">Импорт</button></div><div class="settings-row"><div><div class="settings-row-label">Подтянуть обложки (через прокси)</div><div class="settings-row-desc">Без обложек: '+noCover+'. Обходит блокировку 429.</div></div><button type="button" class="btn-secondary" id="coversBtn" style="padding:8px 14px;font-size:12px;">Обложки</button></div><div class="settings-row"><div><div class="settings-row-label">Показать/скрыть отладку</div><div class="settings-row-desc">Панель с логами.</div></div><button type="button" class="btn-secondary" id="toggleDebugBtn" style="padding:8px 14px;font-size:12px;">Отладка</button></div><div class="settings-row"><div><div class="settings-row-label">Экспорт библиотеки</div><div class="settings-row-desc">Сохранить каталог в JSON (с обложками).</div></div><button type="button" class="btn-secondary" id="exportLibBtn" style="padding:8px 14px;font-size:12px;">Экспорт</button></div><div class="settings-row"><div><div class="settings-row-label">Очистить библиотеку</div><div class="settings-row-desc">Удалить все книги каталога (полки не трогает).</div></div><button type="button" class="btn-danger" id="clearLibBtn" style="padding:8px 14px;font-size:12px;">Очистить</button></div></div><div class="settings-section"><h3>Данные полок</h3><div class="settings-row"><div><div class="settings-row-label">Экспорт полок</div><div class="settings-row-desc">Книги на полках и позиции.</div></div><button type="button" class="btn-secondary" id="exportBtn" style="padding:8px 14px;font-size:12px;">Экспорт</button></div><div class="settings-row"><div><div class="settings-row-label">Сбросить полки</div><div class="settings-row-desc">Вернуть пустые полки по умолчанию.</div></div><button type="button" class="btn-danger" id="resetBtn" style="padding:8px 14px;font-size:12px;">Сбросить</button></div></div>';
   c.querySelectorAll('[data-wood]').forEach(b=>b.addEventListener('click',()=>{settings.wood=b.dataset.wood;saveSettings();applyWoodStyle();renderBookcase();renderSettings();showToast('Цвет дерева: '+WOOD_PALETTES[settings.wood]);}));
   c.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{settings.fairyColor=b.dataset.color;saveSettings();renderBookcase();renderSettings();showToast('Цвет гирлянды обновлён');}));
   c.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{settings.fairyMode=b.dataset.mode;saveSettings();renderBookcase();renderSettings();showToast('Режим: '+FAIRY_MODES[settings.fairyMode]);}));
@@ -825,7 +775,7 @@ document.getElementById('closeActionModal').addEventListener('click',()=>documen
 document.getElementById('closeBookDetail').addEventListener('click',()=>document.getElementById('bookDetailModal').classList.remove('open'));
 document.getElementById('closeLibraryBookModal').addEventListener('click',()=>document.getElementById('libraryBookModal').classList.remove('open'));
 document.getElementById('debugClose').addEventListener('click',()=>document.getElementById('debugPanel').classList.remove('open'));
-document.getElementById('addLibraryBookBtn').addEventListener('click',()=>{document.getElementById('libTitle').value='';document.getElementById('libAuthor').value='';document.getElementById('libPublisher').value='';document.getElementById('libYear').value='';document.getElementById('libPages').value='';document.getElementById('libISBN').value='';document.getElementById('libGenre').value='';document.getElementById('libCoverUrl').value='';document.getElementById('libraryBookModal').classList.add('open');});
+document.getElementById('addLibraryBookBtn').addEventListener('click',()=>{document.getElementById('libTitle').value='';document.getElementById('libAuthor').value='';document.getElementById('libPublisher').value='';document.getElementById('libYear').value='';document.getElementById('libPages').value='';document.getElementById('libISBN').value='';document.getElementById('libGenre').value='';document.getElementById('libCoverUrl').value='';document.getElementById('librarySearchResults').classList.add('hidden');document.getElementById('libraryBookModal').classList.add('open');});
 document.getElementById('libraryBookForm').addEventListener('submit',e=>{e.preventDefault();const book={id:'lib-'+Date.now(),title:document.getElementById('libTitle').value.trim(),author:document.getElementById('libAuthor').value.trim(),publisher:document.getElementById('libPublisher').value.trim(),year:document.getElementById('libYear').value.trim(),pages:document.getElementById('libPages').value,isbn:document.getElementById('libISBN').value.trim(),genre:document.getElementById('libGenre').value.trim(),coverUrl:document.getElementById('libCoverUrl').value.trim(),rating:'',readTime:''};if(!book.title)return showToast('Введите название');library.push(book);saveLibrary();renderLibrary();document.getElementById('libraryBookModal').classList.remove('open');showToast('Книга добавлена в библиотеку');});
 document.getElementById('searchLibraryBookBtn').addEventListener('click',()=>{const q=document.getElementById('libTitle').value.trim();if(!q)return showToast('Введите название');showSearchResults(q,'librarySearchResults','libraryBookForm');});
 document.getElementById('lookupByTitleBtn').addEventListener('click',()=>{const q=document.getElementById('titleInput').value.trim();if(!q)return showToast('Введите название');showSearchResults(q,'searchResults','bookForm');});
@@ -838,7 +788,7 @@ document.getElementById('detailSearchBtn').addEventListener('click',async()=>{
   showToast('Ищу обложку...');
   const r=await findCover(b);
   if(r.url){b.coverUrl=r.url;saveLibrary();renderLibrary();openBookDetail(currentBookId);showToast('Обложка найдена!');}
-  else showToast('Не найдено — смотри логи в панели отладки');
+  else showToast('Не найдено — вставь URL вручную');
 });
 document.getElementById('editBookBtn').addEventListener('click',()=>{const b=state.books.find(x=>x.id===currentBookId);if(b){document.getElementById('bookActionModal').classList.remove('open');openBookForm(b);}});
 document.getElementById('deleteBookBtn').addEventListener('click',()=>{if(confirm('Удалить эту книгу с полки?')){state.books=state.books.filter(b=>b.id!==currentBookId);saveState();renderBookcase();document.getElementById('bookActionModal').classList.remove('open');showToast('Книга убрана с полки');}});
