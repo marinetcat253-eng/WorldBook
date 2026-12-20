@@ -302,7 +302,10 @@ input,select,textarea{font-family:inherit;}
       <div class="library-container">
         <div class="library-header">
           <h2 class="library-title">Моя библиотека<span class="library-count" id="libraryCount"></span></h2>
-          <div class="library-search"><input type="text" id="librarySearch" placeholder="Поиск по названию или автору..." autocomplete="off" /></div>
+          <div style="display:flex;gap:10px;align-items:center;flex:1;justify-content:flex-end;">
+            <div class="library-search" style="max-width:300px;"><input type="text" id="librarySearch" placeholder="Поиск..." autocomplete="off" /></div>
+            <button type="button" class="btn-primary" id="addLibraryBookBtn" style="padding:10px 16px;font-size:13px;">+ Добавить в библиотеку</button>
+          </div>
         </div>
         <div class="library-grid" id="libraryGrid"></div>
       </div>
@@ -311,7 +314,7 @@ input,select,textarea{font-family:inherit;}
   </main>
   <div class="bottom-dock">
     <button type="button" class="btn-secondary" id="addShelfBtn" style="padding:13px 16px;">+ Полка</button>
-    <button type="button" class="btn-primary" id="openAddBookBtn">+ Добавить книгу</button>
+    <button type="button" class="btn-primary" id="openAddBookBtn">+ Добавить на полку</button>
   </div>
 </div>
 
@@ -381,12 +384,36 @@ input,select,textarea{font-family:inherit;}
   </div>
 </div>
 
+<div class="modal-backdrop" id="libraryBookModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><h2 class="sheet-title">Добавить в библиотеку</h2><button type="button" class="close-btn" id="closeLibraryBookModal">✕</button></div>
+    <form id="libraryBookForm">
+      <div class="form-group"><label class="form-label">Название *</label><input type="text" class="form-input" id="libTitle" required /></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Автор</label><input type="text" class="form-input" id="libAuthor" /></div>
+        <div class="form-group"><label class="form-label">Издательство</label><input type="text" class="form-input" id="libPublisher" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Год</label><input type="text" class="form-input" id="libYear" /></div>
+        <div class="form-group"><label class="form-label">Страницы</label><input type="number" class="form-input" id="libPages" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">ISBN</label><input type="text" class="form-input" id="libISBN" /></div>
+        <div class="form-group"><label class="form-label">Жанр</label><input type="text" class="form-input" id="libGenre" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">URL обложки</label><input type="url" class="form-input" id="libCoverUrl" placeholder="https://..." /></div>
+      <button type="submit" class="btn-primary">Добавить</button>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY='nocturne_shelf_v20';
-const SETTINGS_KEY='nocturne_settings_v20';
-const LIBRARY_KEY='nocturne_library_v5';
+const STORAGE_KEY='nocturne_shelf_v21';
+const SETTINGS_KEY='nocturne_settings_v21';
+const LIBRARY_KEY='nocturne_library_v6';
 const DEFAULT_STATE={
   shelves:[
     {id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},
@@ -544,7 +571,7 @@ function handleLibraryFile(file){
   r.readAsText(file,'utf-8');
 }
 
-/* ===== ОБЛОЖКИ: Open Library с проверкой автора ===== */
+/* ===== ОБЛОЖКИ: Open Library + Litres + Google Books ===== */
 function imageLoads(url){
   return new Promise(resolve=>{
     const img=new Image();
@@ -554,26 +581,36 @@ function imageLoads(url){
   });
 }
 
-/* Проверяем, совпадает ли автор найденной книги с нашим */
-function authorMatches(foundAuthor, ourAuthor){
-  if(!foundAuthor||!ourAuthor)return false;
-  const fa=String(foundAuthor).toLowerCase().trim();
-  const oa=String(ourAuthor).toLowerCase().trim();
-  if(!fa||!oa)return false;
-  // Берём первое слово (фамилию или имя) из нашего автора
-  const ourFirstWord=oa.split(/[\s,]+/)[0];
-  if(!ourFirstWord)return false;
-  // Проверяем, содержится ли первое слово нашего автора в найденном
-  return fa.includes(ourFirstWord)||ourFirstWord.includes(fa.split(/[\s,]+/)[0]);
-}
-
 async function findCover(book){
   /* 1. Open Library по ISBN */
   if(book.isbn&&(book.isbn.length===10||book.isbn.length===13)){
     const olUrl='https://covers.openlibrary.org/b/isbn/'+book.isbn+'-M.jpg';
     if(await imageLoads(olUrl)) return {url:olUrl};
   }
-  /* 2. Open Library по названию + автору */
+  /* 2. Litres по ISBN (для российских книг) */
+  if(book.isbn&&(book.isbn.length===10||book.isbn.length===13)){
+    const litresUrl='https://www.litres.ru/pub/c/cover_200/'+book.isbn+'.jpg';
+    if(await imageLoads(litresUrl)) return {url:litresUrl};
+  }
+  /* 3. Google Books по ISBN (с задержкой) */
+  if(book.isbn&&(book.isbn.length===10||book.isbn.length===13)){
+    try{
+      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q=isbn:'+encodeURIComponent(book.isbn)+'&maxResults=1');
+      if(res.ok){
+        const data=await res.json();
+        const it=data.items&&data.items[0];
+        if(it){
+          const links=it.volumeInfo&&it.volumeInfo.imageLinks;
+          if(links){
+            let url=links.thumbnail||links.smallThumbnail||'';
+            url=url.replace(/^http:/,'https:').replace('&edge=curl','').replace('zoom=1','zoom=2');
+            if(url&&await imageLoads(url)) return {url:url};
+          }
+        }
+      }
+    }catch(e){console.error('Google Books ISBN error:',e);}
+  }
+  /* 4. Open Library по названию+автору */
   if(book.title){
     try{
       const query=book.author?book.title+' '+book.author:book.title;
@@ -581,22 +618,34 @@ async function findCover(book){
       if(res.ok){
         const data=await res.json();
         if(data.docs&&data.docs.length>0){
-          // Ищем совпадение по автору
           for(const doc of data.docs){
-            if(doc.cover_i&&authorMatches(doc.author_name?doc.author_name[0]:'',book.author)){
+            if(doc.cover_i){
               const olUrl='https://covers.openlibrary.org/b/id/'+doc.cover_i+'-M.jpg';
               if(await imageLoads(olUrl)) return {url:olUrl};
             }
           }
-          // Если автор не совпал, берём первый результат с обложкой (на свой страх и риск)
-          const firstWithCover=data.docs.find(d=>d.cover_i);
-          if(firstWithCover){
-            const olUrl='https://covers.openlibrary.org/b/id/'+firstWithCover.cover_i+'-M.jpg';
-            if(await imageLoads(olUrl)) return {url:olUrl};
-          }
         }
       }
     }catch(e){console.error('Open Library search error:',e);}
+  }
+  /* 5. Google Books по названию+автору (с задержкой) */
+  if(book.title){
+    try{
+      const query=[book.title.replace(/\s*\(#\d+\)\s*/g,'').trim(),book.author].filter(Boolean).join(' ');
+      const res=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent(query)+'&maxResults=1&printType=books');
+      if(res.ok){
+        const data=await res.json();
+        const it=data.items&&data.items[0];
+        if(it){
+          const links=it.volumeInfo&&it.volumeInfo.imageLinks;
+          if(links){
+            let url=links.thumbnail||links.smallThumbnail||'';
+            url=url.replace(/^http:/,'https:').replace('&edge=curl','').replace('zoom=1','zoom=2');
+            if(url&&await imageLoads(url)) return {url:url};
+          }
+        }
+      }
+    }catch(e){console.error('Google Books search error:',e);}
   }
   return {url:''};
 }
@@ -613,12 +662,12 @@ async function loadCovers(){
     const res=await findCover(b);
     if(res.url){b.coverUrl=res.url;found++;}
     done++;
-    if(done%10===0||done===total){
+    if(done%5===0||done===total){
       saveLibrary();
       if(activeTab==='library')renderLibrary();
       showToast('Обложки: '+done+'/'+total+' (найдено: '+found+')');
     }
-    await delay(100);
+    await delay(1500);
   }
   saveLibrary();
   if(activeTab==='library')renderLibrary();
@@ -683,7 +732,7 @@ function renderSettings(){
   '<div class="settings-section"><h3>Атмосфера времени суток</h3><div class="theme-options">'+themeHtml+'</div></div>'+
   '<div class="settings-section"><h3>Библиотека</h3>'+
     '<div class="settings-row"><div><div class="settings-row-label">Импорт из CSV / JSON</div><div class="settings-row-desc">Экспорт Bookmory (CSV) или наш JSON. Дубли склеиваются по ISBN.</div></div><button type="button" class="btn-secondary" id="importLibBtn" style="padding:8px 14px;font-size:12px;">Импорт</button></div>'+
-    '<div class="settings-row"><div><div class="settings-row-label">Подтянуть обложки (Open Library)</div><div class="settings-row-desc">Без обложек сейчас: '+noCover+'. Ищет по ISBN, потом по названию+автору.</div></div><button type="button" class="btn-secondary" id="coversBtn" style="padding:8px 14px;font-size:12px;">Обложки</button></div>'+
+    '<div class="settings-row"><div><div class="settings-row-label">Подтянуть обложки</div><div class="settings-row-desc">Open Library + Litres + Google Books. Без обложек: '+noCover+'</div></div><button type="button" class="btn-secondary" id="coversBtn" style="padding:8px 14px;font-size:12px;">Обложки</button></div>'+
     '<div class="settings-row"><div><div class="settings-row-label">Экспорт библиотеки</div><div class="settings-row-desc">Сохранить каталог в JSON (с обложками).</div></div><button type="button" class="btn-secondary" id="exportLibBtn" style="padding:8px 14px;font-size:12px;">Экспорт</button></div>'+
     '<div class="settings-row"><div><div class="settings-row-label">Очистить библиотеку</div><div class="settings-row-desc">Удалить все книги каталога (полки не трогает).</div></div><button type="button" class="btn-danger" id="clearLibBtn" style="padding:8px 14px;font-size:12px;">Очистить</button></div>'+
   '</div>'+
@@ -906,6 +955,39 @@ document.getElementById('openAddBookBtn').addEventListener('click',()=>openBookF
 document.getElementById('closeFormModal').addEventListener('click',()=>document.getElementById('bookFormModal').classList.remove('open'));
 document.getElementById('closeActionModal').addEventListener('click',()=>document.getElementById('bookActionModal').classList.remove('open'));
 document.getElementById('closeBookDetail').addEventListener('click',()=>document.getElementById('bookDetailModal').classList.remove('open'));
+document.getElementById('closeLibraryBookModal').addEventListener('click',()=>document.getElementById('libraryBookModal').classList.remove('open'));
+document.getElementById('addLibraryBookBtn').addEventListener('click',()=>{
+  document.getElementById('libTitle').value='';
+  document.getElementById('libAuthor').value='';
+  document.getElementById('libPublisher').value='';
+  document.getElementById('libYear').value='';
+  document.getElementById('libPages').value='';
+  document.getElementById('libISBN').value='';
+  document.getElementById('libGenre').value='';
+  document.getElementById('libCoverUrl').value='';
+  document.getElementById('libraryBookModal').classList.add('open');
+});
+document.getElementById('libraryBookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const book={
+    id:'lib-'+Date.now(),
+    title:document.getElementById('libTitle').value.trim(),
+    author:document.getElementById('libAuthor').value.trim(),
+    publisher:document.getElementById('libPublisher').value.trim(),
+    year:document.getElementById('libYear').value.trim(),
+    pages:document.getElementById('libPages').value,
+    isbn:document.getElementById('libISBN').value.trim(),
+    genre:document.getElementById('libGenre').value.trim(),
+    coverUrl:document.getElementById('libCoverUrl').value.trim(),
+    rating:'',readTime:''
+  };
+  if(!book.title)return showToast('Введите название');
+  library.push(book);
+  saveLibrary();
+  renderLibrary();
+  document.getElementById('libraryBookModal').classList.remove('open');
+  showToast('Книга добавлена в библиотеку');
+});
 document.getElementById('detailDeleteBtn').addEventListener('click',()=>{
   if(confirm('Удалить эту книгу из библиотеки?')){
     library=library.filter(b=>b.id!==currentBookId);saveLibrary();renderLibrary();
@@ -921,7 +1003,7 @@ document.getElementById('detailCoverBtn').addEventListener('click',()=>{
 });
 document.getElementById('detailSearchBtn').addEventListener('click',async()=>{
   const b=library.find(x=>x.id===currentBookId);if(!b)return;
-  showToast('Ищу обложку в Open Library...');
+  showToast('Ищу обложку...');
   const r=await findCover(b);
   if(r.url){b.coverUrl=r.url;saveLibrary();renderLibrary();openBookDetail(currentBookId);showToast('Обложка найдена!');}
   else showToast('Не найдено — вставь URL вручную');
