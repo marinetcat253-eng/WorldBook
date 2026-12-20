@@ -384,9 +384,9 @@ input,select,textarea{font-family:inherit;}
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY='nocturne_shelf_v19';
-const SETTINGS_KEY='nocturne_settings_v19';
-const LIBRARY_KEY='nocturne_library_v4';
+const STORAGE_KEY='nocturne_shelf_v20';
+const SETTINGS_KEY='nocturne_settings_v20';
+const LIBRARY_KEY='nocturne_library_v5';
 const DEFAULT_STATE={
   shelves:[
     {id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},
@@ -544,7 +544,7 @@ function handleLibraryFile(file){
   r.readAsText(file,'utf-8');
 }
 
-/* ===== ОБЛОЖКИ: только Open Library ===== */
+/* ===== ОБЛОЖКИ: Open Library с проверкой автора ===== */
 function imageLoads(url){
   return new Promise(resolve=>{
     const img=new Image();
@@ -553,28 +553,54 @@ function imageLoads(url){
     img.src=url;
   });
 }
+
+/* Проверяем, совпадает ли автор найденной книги с нашим */
+function authorMatches(foundAuthor, ourAuthor){
+  if(!foundAuthor||!ourAuthor)return false;
+  const fa=String(foundAuthor).toLowerCase().trim();
+  const oa=String(ourAuthor).toLowerCase().trim();
+  if(!fa||!oa)return false;
+  // Берём первое слово (фамилию или имя) из нашего автора
+  const ourFirstWord=oa.split(/[\s,]+/)[0];
+  if(!ourFirstWord)return false;
+  // Проверяем, содержится ли первое слово нашего автора в найденном
+  return fa.includes(ourFirstWord)||ourFirstWord.includes(fa.split(/[\s,]+/)[0]);
+}
+
 async function findCover(book){
   /* 1. Open Library по ISBN */
   if(book.isbn&&(book.isbn.length===10||book.isbn.length===13)){
     const olUrl='https://covers.openlibrary.org/b/isbn/'+book.isbn+'-M.jpg';
     if(await imageLoads(olUrl)) return {url:olUrl};
   }
-  /* 2. Open Library по названию */
+  /* 2. Open Library по названию + автору */
   if(book.title){
     try{
-      const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(book.title)+'&limit=1');
+      const query=book.author?book.title+' '+book.author:book.title;
+      const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(query)+'&limit=5');
       if(res.ok){
         const data=await res.json();
-        if(data.docs&&data.docs.length>0&&data.docs[0].cover_i){
-          const coverId=data.docs[0].cover_i;
-          const olUrl='https://covers.openlibrary.org/b/id/'+coverId+'-M.jpg';
-          if(await imageLoads(olUrl)) return {url:olUrl};
+        if(data.docs&&data.docs.length>0){
+          // Ищем совпадение по автору
+          for(const doc of data.docs){
+            if(doc.cover_i&&authorMatches(doc.author_name?doc.author_name[0]:'',book.author)){
+              const olUrl='https://covers.openlibrary.org/b/id/'+doc.cover_i+'-M.jpg';
+              if(await imageLoads(olUrl)) return {url:olUrl};
+            }
+          }
+          // Если автор не совпал, берём первый результат с обложкой (на свой страх и риск)
+          const firstWithCover=data.docs.find(d=>d.cover_i);
+          if(firstWithCover){
+            const olUrl='https://covers.openlibrary.org/b/id/'+firstWithCover.cover_i+'-M.jpg';
+            if(await imageLoads(olUrl)) return {url:olUrl};
+          }
         }
       }
     }catch(e){console.error('Open Library search error:',e);}
   }
   return {url:''};
 }
+
 async function loadCovers(){
   if(coversRunning)return;
   const targets=library.filter(b=>!b.coverUrl);
@@ -657,7 +683,7 @@ function renderSettings(){
   '<div class="settings-section"><h3>Атмосфера времени суток</h3><div class="theme-options">'+themeHtml+'</div></div>'+
   '<div class="settings-section"><h3>Библиотека</h3>'+
     '<div class="settings-row"><div><div class="settings-row-label">Импорт из CSV / JSON</div><div class="settings-row-desc">Экспорт Bookmory (CSV) или наш JSON. Дубли склеиваются по ISBN.</div></div><button type="button" class="btn-secondary" id="importLibBtn" style="padding:8px 14px;font-size:12px;">Импорт</button></div>'+
-    '<div class="settings-row"><div><div class="settings-row-label">Подтянуть обложки (Open Library)</div><div class="settings-row-desc">Без обложек сейчас: '+noCover+'. Без лимитов, только прямые https-ссылки.</div></div><button type="button" class="btn-secondary" id="coversBtn" style="padding:8px 14px;font-size:12px;">Обложки</button></div>'+
+    '<div class="settings-row"><div><div class="settings-row-label">Подтянуть обложки (Open Library)</div><div class="settings-row-desc">Без обложек сейчас: '+noCover+'. Ищет по ISBN, потом по названию+автору.</div></div><button type="button" class="btn-secondary" id="coversBtn" style="padding:8px 14px;font-size:12px;">Обложки</button></div>'+
     '<div class="settings-row"><div><div class="settings-row-label">Экспорт библиотеки</div><div class="settings-row-desc">Сохранить каталог в JSON (с обложками).</div></div><button type="button" class="btn-secondary" id="exportLibBtn" style="padding:8px 14px;font-size:12px;">Экспорт</button></div>'+
     '<div class="settings-row"><div><div class="settings-row-label">Очистить библиотеку</div><div class="settings-row-desc">Удалить все книги каталога (полки не трогает).</div></div><button type="button" class="btn-danger" id="clearLibBtn" style="padding:8px 14px;font-size:12px;">Очистить</button></div>'+
   '</div>'+
