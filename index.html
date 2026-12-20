@@ -1,54 +1,1048 @@
-function todayIsoDate() {
-  return new Date().toISOString().slice(0, 10);
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b090c" />
+<title>Nocturne Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-void:#0b0908;--bg-velvet:#120e10;--bg-card:#181315;--bg-elevated:#211a1d;
+  --crimson:#7a1c2b;--crimson-bright:#a6263b;--crimson-glow:rgba(166,38,59,0.28);
+  --gold:#c9a25e;--text-main:#f3ece8;--text-muted:#b3a4a8;--text-dim:#79696f;
+  --border-subtle:rgba(201,162,94,0.16);--radius-lg:18px;--radius-md:12px;
+  --safe-bottom:env(safe-area-inset-bottom,16px);--safe-top:env(safe-area-inset-top,12px);
+  --ambient-bg:
+    radial-gradient(ellipse 80% 50% at 50% 0%,rgba(140,28,50,0.28),transparent 62%),
+    radial-gradient(ellipse 60% 45% at 85% 95%,rgba(90,54,132,0.16),transparent 60%),
+    linear-gradient(180deg,#0f0a10 0%,#080508 55%,#050406 100%);
+  --plank-top:#d2a86e;--plank-front-light:#b98a52;--plank-front:#a0703c;--plank-dark:#6f4a24;
+  --spark-color:rgba(201,162,94,0.55);
+}
+body[data-theme="morning"]{
+  --spark-color:rgba(218,228,245,0.55);
+  --ambient-bg:
+    radial-gradient(ellipse 75% 55% at 20% 0%,rgba(190,204,228,0.22),transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 15%,rgba(220,192,168,0.14),transparent 58%),
+    linear-gradient(180deg,#1a1e28 0%,#101218 55%,#0a0b10 100%);
+}
+body[data-theme="day"]{
+  --spark-color:rgba(235,196,125,0.6);
+  --ambient-bg:
+    radial-gradient(ellipse 80% 55% at 50% -5%,rgba(218,176,108,0.24),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 90%,rgba(140,72,58,0.14),transparent 60%),
+    linear-gradient(180deg,#1f1512 0%,#120b0a 55%,#0b0707 100%);
+}
+body[data-theme="evening"]{
+  --spark-color:rgba(214,84,112,0.6);
+  --ambient-bg:
+    radial-gradient(ellipse 78% 58% at 50% 4%,rgba(176,36,64,0.34),transparent 58%),
+    radial-gradient(ellipse 55% 45% at 10% 80%,rgba(116,66,92,0.18),transparent 58%),
+    linear-gradient(180deg,#190a10 0%,#0d0609 58%,#070406 100%);
+}
+body[data-theme="night"]{
+  --spark-color:rgba(196,68,128,0.58);
+  --ambient-bg:
+    radial-gradient(ellipse 70% 50% at 50% 6%,rgba(128,24,46,0.32),transparent 56%),
+    radial-gradient(ellipse 60% 50% at 82% 22%,rgba(92,58,140,0.24),transparent 58%),
+    linear-gradient(180deg,#0e0812 0%,#08050b 55%,#040305 100%);
+}
+body[data-wood="oak"]{--plank-top:#d2a86e;--plank-front-light:#b98a52;--plank-front:#a0703c;--plank-dark:#6f4a24;}
+body[data-wood="walnut"]{--plank-top:#8a6440;--plank-front-light:#6f4c2e;--plank-front:#5a3b22;--plank-dark:#38220f;}
+body[data-wood="ebony"]{--plank-top:#4a4348;--plank-front-light:#373136;--plank-front:#2a2529;--plank-dark:#171316;}
+body[data-wood="ash"]{--plank-top:#d8cdb4;--plank-front-light:#c2b598;--plank-front:#a99a7c;--plank-dark:#7d6f52;}
+body[data-wood="mahogany"]{--plank-top:#96543f;--plank-front-light:#7c4030;--plank-front:#653226;--plank-dark:#40190f;}
+body[data-wood="cherry"]{--plank-top:#a86844;--plank-front-light:#8d5233;--plank-front:#74402a;--plank-dark:#4b2413;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
+html,body{background:var(--ambient-bg);background-attachment:fixed;color:var(--text-main);font-family:'Inter',-apple-system,sans-serif;min-height:100dvh;overflow-x:hidden;transition:background .6s ease;}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select,textarea{font-family:inherit;}
+
+.welcome-screen{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--safe-top)+18px) 20px calc(var(--safe-bottom)+20px);background:var(--ambient-bg);overflow-y:auto;transition:opacity .4s ease,transform .4s ease,visibility .4s;}
+.welcome-screen::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 28%,rgba(0,0,0,0.72) 100%);z-index:0;}
+.welcome-screen.hidden{opacity:0;transform:scale(1.02);visibility:hidden;pointer-events:none;}
+#dustCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.85;}
+.welcome-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2;}
+.time-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(20,14,22,0.55);border:1px solid rgba(201,162,94,0.26);color:var(--gold);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;backdrop-filter:blur(8px);}
+.clock-pill{font-size:12px;color:var(--text-muted);font-variant-numeric:tabular-nums;background:rgba(20,14,22,0.48);border:1px solid var(--border-subtle);padding:6px 11px;border-radius:999px;backdrop-filter:blur(8px);}
+.welcome-hero{position:relative;z-index:2;max-width:540px;margin:auto;text-align:center;padding:22px 14px;transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .25s ease-out;}
+.welcome-frame{position:relative;border:1px solid rgba(201,162,94,0.22);border-radius:22px;padding:24px 16px 20px;background:linear-gradient(180deg,rgba(24,11,16,0.58),rgba(10,7,11,0.76));box-shadow:0 24px 60px rgba(0,0,0,0.65),inset 0 0 40px rgba(166,38,59,0.12);}
+.welcome-frame::before,.welcome-frame::after{content:"✦";position:absolute;color:var(--gold);font-size:12px;opacity:.75;}
+.welcome-frame::before{top:10px;left:14px;}
+.welcome-frame::after{bottom:10px;right:14px;}
+.wax-seal{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c8334b,#6d1222 72%,#3d0710);border:1px solid rgba(235,196,125,0.45);box-shadow:0 8px 24px rgba(166,38,59,0.45),inset 0 0 10px rgba(0,0,0,0.5);color:#f6dfc2;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;font-weight:700;}
+.welcome-vow{font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:rgba(232,190,198,0.72);margin-bottom:8px;}
+.welcome-greeting{margin:0 0 16px;font-size:clamp(34px,8.6vw,52px);font-weight:600;line-height:1.02;color:var(--text-main);text-shadow:0 10px 34px rgba(0,0,0,0.75);}
+.welcome-greeting span{display:block;font-style:italic;color:var(--crimson-bright);}
+.quote-box{position:relative;margin:0 auto 18px;max-width:460px;padding:14px 38px 14px 16px;border-top:1px solid rgba(201,162,94,0.24);border-bottom:1px solid rgba(201,162,94,0.24);background:rgba(14,10,16,0.38);border-radius:10px;}
+.welcome-quote{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(18px,4.4vw,22px);line-height:1.42;color:rgba(243,236,232,0.95);}
+.quote-reroll{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1px solid rgba(201,162,94,0.3);color:var(--gold);font-size:14px;display:grid;place-items:center;background:rgba(24,19,21,0.75);}
+.cabinet-picker-card{text-align:left;background:rgba(18,12,20,0.68);border:1px solid rgba(201,162,94,0.20);border-radius:var(--radius-lg);padding:13px;margin-bottom:14px;backdrop-filter:blur(10px);}
+.picker-section-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.wood-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+@media(min-width:480px){.wood-row{grid-template-columns:repeat(3,1fr);}}
+.wood-option{background:rgba(29,21,33,0.82);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:9px 8px;color:var(--text-main);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:11px;transition:all .18s ease;}
+.wood-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);box-shadow:0 0 0 1px rgba(201,162,94,0.24);}
+.wood-swatch{width:22px;height:22px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,0.3);}
+.welcome-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.w-stat{background:rgba(18,12,20,0.52);border:1px solid rgba(201,162,94,0.14);border-radius:var(--radius-md);padding:9px 8px;backdrop-filter:blur(8px);}
+.w-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);line-height:1.1;}
+.w-stat span{font-size:11px;color:var(--text-muted);}
+.btn-enter{width:100%;padding:14px 18px;border-radius:15px;border:1px solid rgba(201,162,94,0.52);background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;font-size:15px;font-weight:600;letter-spacing:0.03em;box-shadow:0 12px 30px var(--crimson-glow);transition:transform .16s;}
+.btn-enter:active{transform:scale(0.98);}
+.welcome-bottom{position:relative;z-index:2;max-width:540px;width:100%;margin:8px auto 0;}
+.theme-switcher-label{text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px;}
+.theme-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;}
+.theme-pill{padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.09);background:rgba(20,15,24,0.62);color:var(--text-muted);font-size:11px;cursor:pointer;transition:all .18s;}
+.theme-pill.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
+
+.app-header{position:sticky;top:0;z-index:30;padding:calc(var(--safe-top)+10px) 16px 12px;background:linear-gradient(180deg,rgba(11,9,8,0.94) 0%,rgba(11,9,8,0) 100%);backdrop-filter:blur(10px);}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.brand-title{font-size:23px;font-weight:600;color:var(--text-main);}
+.brand-title span{color:var(--crimson-bright);font-style:italic;}
+.view-tabs{display:inline-flex;background:rgba(25,19,28,0.92);border:1px solid var(--border-subtle);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap;}
+.view-tab{padding:7px 10px;border-radius:9px;font-size:12px;font-weight:500;color:var(--text-muted);transition:all .2s ease;}
+.view-tab.active{background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;box-shadow:0 4px 12px var(--crimson-glow);}
+.icon-btn{background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--text-main);border-radius:var(--radius-md);height:36px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;}
+.icon-btn.active{border-color:var(--crimson-bright);background:rgba(122,28,43,0.25);color:#ffd6de;}
+.main-content{padding:8px 12px calc(104px + var(--safe-bottom));max-width:900px;margin:0 auto;}
+.tab-panel.hidden{display:none;}
+
+.library-container{padding:16px 0;}
+.library-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
+.library-title{font-size:22px;font-weight:600;color:var(--text-main);}
+.library-count{font-size:12px;color:var(--gold);margin-left:8px;}
+.library-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.library-subtabs{display:inline-flex;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:3px;gap:4px;}
+.library-subtab{padding:7px 14px;border-radius:9px;font-size:12px;font-weight:500;color:var(--text-muted);}
+.library-subtab.active{background:rgba(201,162,94,0.18);color:var(--gold);border:1px solid rgba(201,162,94,0.35);}
+.series-sort-wrap{display:flex;align-items:center;gap:8px;}
+.series-sort-wrap label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;}
+.library-search{flex:1;max-width:300px;position:relative;}
+.library-search input{width:100%;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:10px 12px 10px 34px;color:var(--text-main);font-size:14px;outline:none;}
+.library-search input:focus{border-color:var(--gold);}
+.library-search::before{content:"🔍";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.7;}
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;}
+.library-book{cursor:pointer;transition:transform .2s ease;}
+.library-book:hover{transform:translateY(-4px);}
+.library-book-cover{width:100%;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#241a20,#140d12);border:1px solid var(--border-subtle);box-shadow:0 6px 14px rgba(0,0,0,.6);}
+.library-book-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.no-cover{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--text-dim);}
+.library-book-title{margin-top:7px;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--text-main);line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.library-book-author{font-size:11px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.library-book-rating{font-size:10px;color:var(--gold);margin-top:2px;}
+.library-empty{grid-column:1/-1;text-align:center;color:var(--text-dim);font-style:italic;padding:40px 16px;border:1px dashed rgba(201,162,94,0.18);border-radius:var(--radius-md);}
+
+/* Series cards inside Library */
+.series-list{display:flex;flex-direction:column;gap:14px;}
+.series-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:16px;}
+.series-card-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.series-card-title{font-size:20px;font-weight:600;color:var(--gold);}
+.series-card-badge{font-size:11px;color:var(--text-muted);background:var(--bg-elevated);border:1px solid var(--border-subtle);padding:4px 10px;border-radius:999px;}
+.series-books-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;}
+.series-mini-book{width:84px;flex-shrink:0;cursor:pointer;}
+.series-mini-cover{width:84px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;border:1px solid var(--border-subtle);background:var(--bg-elevated);position:relative;}
+.series-mini-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.series-vol-badge{position:absolute;top:4px;left:4px;background:rgba(11,9,8,0.86);border:1px solid rgba(201,162,94,0.45);color:var(--gold);font-size:9px;padding:1px 5px;border-radius:4px;}
+.series-mini-title{font-size:11px;color:var(--text-main);margin-top:5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+
+/* Memory Jar tab */
+.jar-wrap{padding:16px 0;}
+.jar-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.jar-title{font-size:24px;font-weight:600;color:var(--text-main);}
+.jar-subtitle{font-size:12px;color:var(--gold);}
+.jar-vessel{position:relative;border-radius:28px 28px 36px 36px;padding:24px 18px 28px;background:linear-gradient(180deg,rgba(255,245,230,0.08) 0%,rgba(24,19,21,0.78) 16%,rgba(16,11,14,0.92) 100%);border:2px solid rgba(226,204,175,0.28);box-shadow:inset 0 0 38px rgba(255,230,195,0.08),0 20px 50px rgba(0,0,0,0.72);}
+.jar-lid{width:76%;max-width:340px;height:18px;margin:-34px auto 18px;border-radius:8px;background:linear-gradient(180deg,#d8b878,#8a6532);border:1px solid rgba(255,236,196,0.45);box-shadow:0 6px 16px rgba(0,0,0,0.65);}
+.jar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px;align-items:end;}
+.jar-item{position:relative;cursor:pointer;transition:transform .2s ease;}
+.jar-item:hover{transform:translateY(-5px) rotate(0deg) !important;z-index:3;}
+.jar-item:nth-child(3n+1){transform:rotate(-3deg);}
+.jar-item:nth-child(3n+2){transform:rotate(2.5deg);}
+.jar-item:nth-child(3n){transform:rotate(-1.5deg);}
+.jar-cover{width:100%;aspect-ratio:2/3;border-radius:8px;overflow:hidden;border:1px solid rgba(201,162,94,0.35);background:var(--bg-elevated);box-shadow:0 8px 18px rgba(0,0,0,0.75);}
+.jar-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.jar-stars{margin-top:4px;font-size:10px;text-align:center;color:var(--gold);}
+
+/* Journal & 6 Emotions inside book detail */
+.journal-box{margin-top:14px;padding:14px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border-subtle);}
+.journal-box h3{font-size:17px;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+.days-pill{font-family:'Inter',sans-serif;font-size:11px;color:var(--text-main);background:rgba(166,38,59,0.28);border:1px solid rgba(201,162,94,0.35);padding:3px 9px;border-radius:999px;}
+.star-picker{display:flex;gap:6px;margin-bottom:12px;}
+.star-btn{font-size:22px;color:var(--text-dim);transition:transform .12s ease;}
+.star-btn.active{color:var(--gold);transform:scale(1.08);}
+.emotions-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px;}
+@media(min-width:480px){.emotions-grid{grid-template-columns:1fr 1fr;}}
+.emotion-row{background:var(--bg-elevated);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:8px 10px;}
+.emotion-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:6px;}
+.emotion-label strong{color:var(--gold);}
+.emotion-rects{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+.emotion-rect{height:16px;border-radius:4px;background:rgba(255,255,255,0.08);border:1px solid rgba(201,162,94,0.18);transition:all .14s ease;}
+.emotion-rect.filled{background:linear-gradient(135deg,var(--crimson-bright),var(--gold));border-color:rgba(235,196,125,0.65);}
+.check-inline{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-main);margin-bottom:10px;cursor:pointer;}
+.check-inline input{accent-color:var(--crimson-bright);width:16px;height:16px;}
+
+.scroll-top-btn{position:fixed;right:16px;bottom:calc(78px + var(--safe-bottom));z-index:45;width:44px;height:44px;border-radius:50%;background:rgba(24,19,21,0.94);border:1px solid var(--gold);color:var(--gold);font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,0.65);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .22s ease,transform .22s ease;}
+.scroll-top-btn.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+
+.book-detail-modal{position:fixed;inset:0;z-index:70;background:rgba(4,3,6,0.9);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px;}
+.book-detail-modal.open{display:flex;}
+.book-detail-content{background:var(--bg-velvet);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);max-width:580px;width:100%;max-height:92dvh;overflow-y:auto;padding:22px;position:relative;}
+.book-detail-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-muted);font-size:15px;}
+.book-detail-header{display:flex;gap:18px;margin-bottom:14px;}
+.book-detail-cover{width:124px;flex-shrink:0;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--bg-card);border:1px solid var(--border-subtle);}
+.book-detail-cover img{width:100%;height:100%;object-fit:cover;}
+.detail-side-tabs{display:flex;gap:6px;margin-bottom:12px;}
+.detail-side-tab{flex:1;padding:6px 8px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-muted);font-size:11px;}
+.detail-side-tab.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
+.book-detail-info{flex:1;min-width:0;}
+.book-detail-title{font-size:21px;font-weight:600;color:var(--text-main);margin-bottom:6px;line-height:1.2;}
+.book-detail-author{font-size:14px;color:var(--gold);margin-bottom:10px;}
+.book-detail-meta{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--text-muted);}
+.book-detail-meta strong{color:var(--text-main);font-weight:600;}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+.detail-actions button{flex:1;min-width:120px;}
+
+.inline-url-editor{display:none;margin-top:14px;padding:14px;border-radius:14px;background:var(--bg-card);border:1px solid rgba(201,162,94,0.32);}
+.inline-url-editor.open{display:block;}
+.inline-url-editor h3{font-size:16px;color:var(--gold);margin-bottom:10px;}
+.url-row{display:flex;gap:6px;align-items:center;}
+.url-row .form-input{flex:1;padding:9px 10px;font-size:13px;}
+.mini-url-btn{padding:9px 9px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--gold);font-size:11px;white-space:nowrap;}
+
+.bookcase{position:relative;background:linear-gradient(180deg,#15100d 0%,#1a1410 45%,#120d0a 100%);border-radius:12px;padding:18px 10px 30px;box-shadow:inset 0 0 60px rgba(0,0,0,0.85),0 14px 36px rgba(0,0,0,0.65);border:1px solid rgba(255,255,255,0.04);}
+.shelf-unit{position:relative;margin-bottom:52px;}
+.shelf-unit:last-child{margin-bottom:6px;}
+.shelf-label{display:flex;justify-content:space-between;align-items:center;padding:0 14px 6px;font-size:10px;color:rgba(201,162,94,0.6);letter-spacing:0.14em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;font-weight:600;cursor:pointer;}
+.shelf-row{position:relative;z-index:7;min-height:220px;padding:20px 0 0;margin-bottom:-7px;background:linear-gradient(90deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0) 7%,rgba(0,0,0,0) 93%,rgba(0,0,0,0.55) 100%),radial-gradient(ellipse at 50% 100%,rgba(255,180,80,0.05),transparent 60%),linear-gradient(180deg,#0e0a08 0%,#17110d 55%,rgba(13,9,7,0.85) 82%,rgba(13,9,7,0) 100%);box-shadow:inset 0 16px 26px rgba(0,0,0,0.75);}
+.shelf-plank-wrap{position:relative;height:34px;margin:0 6px;z-index:6;}
+.shelf-plank-top{position:absolute;top:0;left:0;right:0;height:16px;clip-path:polygon(3.2% 0,96.8% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(15,9,4,0.55) 0%,rgba(15,9,4,0.18) 45%,rgba(255,240,205,0.10) 78%,rgba(255,240,205,0.22) 100%),linear-gradient(180deg,var(--plank-top) 0%,var(--plank-front-light) 100%);}
+.shelf-plank-front{position:absolute;top:16px;left:0;right:0;height:18px;border-radius:0 0 4px 4px;background:linear-gradient(180deg,var(--plank-front-light) 0%,var(--plank-front) 45%,var(--plank-dark) 100%);box-shadow:0 10px 16px rgba(0,0,0,0.85),0 24px 44px rgba(0,0,0,0.5);}
+.contact-shadow{position:absolute;top:3px;height:8px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(10,6,3,0.55) 0%,rgba(10,6,3,0.28) 45%,transparent 75%);filter:blur(1.5px);pointer-events:none;}
+.shelf-tags{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:12;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:none;}
+.shelf-tag{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:10px;line-height:1.3;color:#4a3413;letter-spacing:0.02em;background:linear-gradient(180deg,#f2e3b6 0%,#d9c48e 60%,#c3ab72 100%);padding:1px 8px 2px;border-radius:2px;border:1px solid rgba(120,90,40,0.55);white-space:nowrap;}
+.fairy-lights-wrap{position:relative;height:30px;margin:0 10px;z-index:4;pointer-events:none;}
+.fairy-lights-wrap::after{content:"";position:absolute;top:6px;left:0;right:0;height:58px;background:radial-gradient(ellipse at 50% 0%,rgba(255,190,90,0.30) 0%,rgba(255,160,40,0.10) 45%,transparent 72%);z-index:-1;}
+.fairy-wire{position:absolute;top:3px;left:1%;right:1%;height:2px;background:linear-gradient(180deg,#2c2015 0%,#150e08 100%);border-radius:1px;opacity:0.9;}
+.fairy-lights{position:absolute;top:2px;left:2%;right:2%;height:22px;display:flex;justify-content:space-around;align-items:flex-start;}
+.fairy-light{position:relative;width:10px;height:16px;}
+.fairy-light::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:2.5px;height:4px;background:#1f140b;border-radius:1px;}
+.fairy-light::after{content:"";position:absolute;top:3px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fffef2 0%,#ffefb5 30%,#ffbe47 70%,#eb820f 100%);box-shadow:0 0 6px 2px rgba(255,214,120,0.85),0 0 14px 4px rgba(255,170,60,0.5);}
+.fairy-lights[data-color="warm-white"] .fairy-light::after{background:radial-gradient(circle at 38% 32%,#ffffff 0%,#fff8e7 30%,#fff4d6 70%,#f5e6c8 100%);}
+.fairy-lights[data-color="ruby"] .fairy-light::after{background:radial-gradient(circle at 38% 32%,#ff6b6b 0%,#c92a2a 30%,#a61e1e 70%,#7a1c2b 100%);}
+.fairy-lights[data-color="stained-glass"] .fairy-light:nth-child(4n+1)::after{background:radial-gradient(circle at 38% 32%,#ff6b6b 0%,#c92a2a 70%);}
+.fairy-lights[data-color="stained-glass"] .fairy-light:nth-child(4n+2)::after{background:radial-gradient(circle at 38% 32%,#ffe066 0%,#fab005 70%);}
+.fairy-lights[data-color="stained-glass"] .fairy-light:nth-child(4n+3)::after{background:radial-gradient(circle at 38% 32%,#69db7c 0%,#2f9e44 70%);}
+.fairy-lights[data-color="stained-glass"] .fairy-light:nth-child(4n)::after{background:radial-gradient(circle at 38% 32%,#da77f2 0%,#9c36b5 70%);}
+.fairy-lights[data-color="off"] .fairy-light::after{opacity:0.14;box-shadow:none;}
+.fairy-lights[data-mode="breath"] .fairy-light::after{animation:breath 4s ease-in-out infinite;}
+.fairy-lights[data-mode="twinkle"] .fairy-light::after{animation:twinkle 2s ease-in-out infinite;}
+.fairy-lights[data-mode="wave"] .fairy-light::after{animation:wave 2.4s ease-in-out infinite;}
+.fairy-lights[data-mode="candle"] .fairy-light::after{animation:candle 3s ease-in-out infinite;}
+@keyframes breath{0%,100%{opacity:0.4;transform:translateX(-50%) scale(0.85);}50%{opacity:1;transform:translateX(-50%) scale(1.15);}}
+@keyframes twinkle{0%,100%{opacity:0.55;transform:translateX(-50%) scale(0.92);}50%{opacity:1;transform:translateX(-50%) scale(1.1);}}
+@keyframes wave{0%,100%{opacity:0.32;transform:translateX(-50%) scale(0.88);}50%{opacity:1;transform:translateX(-50%) scale(1.14);}}
+@keyframes candle{0%,100%{opacity:0.7;transform:translateX(-50%) scale(0.95);}50%{opacity:1;transform:translateX(-50%) scale(1.1);}}
+
+.shelf-book{position:absolute;bottom:0;cursor:grab;user-select:none;-webkit-user-select:none;flex-shrink:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.85));transition:transform .22s cubic-bezier(0.22,1,0.36,1),left .18s ease,bottom .18s ease,filter .2s;z-index:2;}
+.shelf-book.dragging{z-index:60;cursor:grabbing;transition:none;transform:scale(1.05);}
+.book-visual{width:100%;height:100%;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:5px 6px 14px rgba(0,0,0,0.9),inset 3px 0 5px rgba(255,255,255,0.1),inset -3px 0 7px rgba(0,0,0,0.72);border:1px solid rgba(201,162,94,0.16);background:linear-gradient(145deg,#2a1218,#120b12);display:flex;flex-direction:column;justify-content:space-between;}
+.book-visual img{width:100%;height:100%;object-fit:cover;display:block;}
+.book-spine-fallback{width:100%;height:100%;padding:9px 5px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:linear-gradient(90deg,rgba(0,0,0,0.68) 0%,rgba(255,255,255,0.06) 18%,rgba(0,0,0,0.58) 100%),var(--book-accent,#3b111a);}
+.book-spine-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:12px;line-height:1.1;color:#f6ede8;writing-mode:vertical-rl;transform:rotate(180deg);max-height:112px;overflow:hidden;}
+.book-spine-gold{width:72%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:4px 0;}
+.book-spine-author{font-size:9px;color:rgba(243,236,232,0.68);writing-mode:vertical-rl;transform:rotate(180deg);max-height:46px;overflow:hidden;}
+.pose-pages .book-spine-title,.pose-pages .book-spine-author,.pose-back .book-spine-title,.pose-back .book-spine-author{writing-mode:horizontal-tb;transform:none;max-height:none;max-width:100%;}
+.pose-lie-spine .book-spine-fallback{flex-direction:row;padding:4px 10px;}
+.pose-lie-spine .book-spine-title,.pose-lie-spine .book-spine-author{writing-mode:horizontal-tb;transform:none;max-height:none;max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pose-lean-left{transform:rotate(-20deg);transform-origin:bottom left;z-index:3;}
+.pose-lean-right{transform:rotate(20deg);transform-origin:bottom right;z-index:3;}
+.empty-shelf{width:100%;padding:34px 16px;text-align:center;color:var(--text-dim);font-size:13px;font-style:italic;border:1px dashed rgba(201,162,94,0.18);border-radius:var(--radius-md);background:rgba(0,0,0,0.22);}
+.reorder-controls{position:absolute;top:-10px;left:50%;transform:translateX(-50%);display:flex;gap:3px;z-index:20;}
+.reorder-mini-btn{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);background:rgba(18,14,20,0.95);color:var(--gold);font-size:12px;display:grid;place-items:center;}
+
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(4,3,6,0.84);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;}
+.modal-backdrop.open{display:flex;}
+.modal-sheet{width:100%;max-width:640px;max-height:92dvh;background:var(--bg-velvet);border-top:1px solid rgba(201,162,94,0.35);border-radius:24px 24px 0 0;padding:12px 18px calc(var(--safe-bottom)+22px);overflow-y:auto;animation:slideUp .28s cubic-bezier(0.22,1,0.36,1);}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.sheet-handle{width:42px;height:4px;border-radius:999px;background:rgba(201,162,94,0.3);margin:0 auto 14px;}
+.sheet-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sheet-title{margin:0;font-size:24px;font-weight:600;color:var(--text-main);}
+.close-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-muted);font-size:16px;}
+.form-group{margin-bottom:12px;position:relative;}
+.form-label{display:block;font-size:12px;color:var(--gold);margin-bottom:5px;letter-spacing:0.04em;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:10px 12px;color:var(--text-main);font-size:13.5px;outline:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-textarea{min-height:76px;resize:vertical;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn-primary{width:100%;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));border:1px solid rgba(201,162,94,0.45);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 24px var(--crimson-glow);}
+.btn-secondary{background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--gold);border-radius:14px;padding:13px 14px;font-size:14px;font-weight:500;}
+.btn-danger{background:rgba(166,38,59,0.16);border:1px solid rgba(166,38,59,0.45);color:#ff9eb0;border-radius:14px;padding:13px 14px;font-size:14px;font-weight:500;}
+.btn-lookup-inline{margin-top:7px;background:rgba(201,162,94,0.12);border:1px solid rgba(201,162,94,0.35);color:var(--gold);border-radius:8px;padding:7px 11px;font-size:12px;font-weight:500;}
+.search-results-dropdown{margin-top:8px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);max-height:240px;overflow-y:auto;}
+.search-result-item{display:flex;gap:10px;align-items:center;padding:8px 10px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.05);}
+.search-result-cover{width:38px;height:56px;object-fit:cover;border-radius:4px;flex-shrink:0;background:var(--bg-elevated);}
+.search-result-info{min-width:0;flex:1;}
+.search-result-title{font-size:13px;font-weight:600;color:var(--text-main);}
+.search-result-author{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.action-buttons{display:flex;gap:10px;margin-top:16px;}
+.pose-options{display:none;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.pose-options.open{display:flex;}
+.pose-chip{padding:8px 12px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-muted);font-size:12px;}
+.pose-chip.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
+.pose-hint{font-size:11px;color:var(--text-dim);margin-top:10px;line-height:1.45;}
+.bottom-dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(var(--safe-bottom)+10px);background:linear-gradient(180deg,rgba(11,9,8,0) 0%,rgba(11,9,8,0.99) 100%);display:flex;gap:10px;align-items:center;}
+.toast{position:fixed;left:50%;bottom:calc(76px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);background:var(--bg-elevated);border:1px solid var(--gold);color:var(--text-main);padding:8px 14px;border-radius:999px;font-size:12px;z-index:90;opacity:0;pointer-events:none;transition:all .22s ease;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.settings-section{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;}
+.settings-section h3{font-size:18px;color:var(--gold);margin-bottom:12px;font-weight:600;}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);gap:10px;flex-wrap:wrap;}
+.settings-row:last-child{border-bottom:none;}
+.settings-row-label{font-size:14px;color:var(--text-main);}
+.settings-row-desc{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.wood-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;}
+.wood-option-s{padding:10px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-main);font-size:12px;}
+.wood-option-s.active{border-color:var(--gold);background:rgba(201,162,94,0.16);}
+.theme-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.theme-option{padding:8px 14px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-muted);font-size:12px;}
+.theme-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
+.storage-keys-box{font-family:monospace;font-size:11px;color:var(--text-muted);background:var(--bg-elevated);border-radius:10px;padding:10px;margin-top:8px;max-height:150px;overflow-y:auto;line-height:1.45;}
+.hidden{display:none !important;}
+</style>
+</head>
+<body data-theme="night" data-wood="oak">
+<section class="welcome-screen" id="welcomeScreen">
+  <canvas id="dustCanvas"></canvas>
+  <div class="welcome-top">
+    <div class="time-badge" id="timePeriodBadge">☾ Полночь в кабинете</div>
+    <div class="clock-pill" id="liveClock">00:00</div>
+  </div>
+  <div class="welcome-hero" id="welcomeHero">
+    <div class="welcome-frame">
+      <div class="wax-seal">N</div>
+      <div class="welcome-vow">Вход только по собственному желанию</div>
+      <h1 class="welcome-greeting"><span id="greetingTitle">Доброй ночи</span> в Nocturne Shelf</h1>
+      <div class="quote-box">
+        <blockquote class="welcome-quote" id="welcomeQuote"></blockquote>
+        <button type="button" class="quote-reroll" id="rerollQuoteBtn" title="Другая цитата">↻</button>
+      </div>
+      <div class="cabinet-picker-card" id="firstTimeWoodCard">
+        <div class="picker-section-title"><span>Цвет дерева полок</span><span id="selectedWoodLabel">Тёплый дуб</span></div>
+        <div class="wood-row" id="welcomeWoodRow">
+          <button type="button" class="wood-option active" data-wood="oak"><span class="wood-swatch" style="background:linear-gradient(135deg,#d2a86e,#6f4a24)"></span><span>Тёплый дуб</span></button>
+          <button type="button" class="wood-option" data-wood="walnut"><span class="wood-swatch" style="background:linear-gradient(135deg,#8a6440,#38220f)"></span><span>Тёмный орех</span></button>
+          <button type="button" class="wood-option" data-wood="ebony"><span class="wood-swatch" style="background:linear-gradient(135deg,#4a4348,#171316)"></span><span>Эбеновое</span></button>
+          <button type="button" class="wood-option" data-wood="ash"><span class="wood-swatch" style="background:linear-gradient(135deg,#d8cdb4,#7d6f52)"></span><span>Ясень</span></button>
+          <button type="button" class="wood-option" data-wood="mahogany"><span class="wood-swatch" style="background:linear-gradient(135deg,#96543f,#40190f)"></span><span>Красное дерево</span></button>
+          <button type="button" class="wood-option" data-wood="cherry"><span class="wood-swatch" style="background:linear-gradient(135deg,#a86844,#4b2413)"></span><span>Вишня</span></button>
+        </div>
+      </div>
+      <div class="welcome-stats">
+        <div class="w-stat"><strong id="menuTotalCount">0</strong><span>Всего томов</span></div>
+        <div class="w-stat"><strong id="menuReadingCount">0</strong><span>Читаю сейчас</span></div>
+        <div class="w-stat"><strong id="menuFinishedCount">0</strong><span>Прочитано</span></div>
+      </div>
+      <div><button type="button" class="btn-enter" id="enterShelfBtn">Переступить порог →</button></div>
+    </div>
+  </div>
+  <div class="welcome-bottom">
+    <div class="theme-switcher-label">Атмосфера времени суток</div>
+    <div class="theme-pills" id="themePills">
+      <button type="button" class="theme-pill active" data-mode="auto">Авто</button>
+      <button type="button" class="theme-pill" data-mode="morning">Утро</button>
+      <button type="button" class="theme-pill" data-mode="day">День</button>
+      <button type="button" class="theme-pill" data-mode="evening">Вечер</button>
+      <button type="button" class="theme-pill" data-mode="night">Ночь</button>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-title">Nocturne <span>Shelf</span></div>
+      <nav class="view-tabs">
+        <button type="button" class="view-tab active" data-tab="shelf">Шкаф</button>
+        <button type="button" class="view-tab" data-tab="library">📚 Библиотека</button>
+        <button type="button" class="view-tab" data-tab="jar">🫙 Банка</button>
+        <button type="button" class="view-tab" data-tab="settings">⚙ Настройки</button>
+      </nav>
+      <button type="button" class="icon-btn" id="reorderToggleBtn"><span id="reorderLabel">⇅ Порядок</span></button>
+    </div>
+  </header>
+  <main class="main-content">
+    <section class="tab-panel" id="shelfPanel"><div class="bookcase" id="bookcase"></div></section>
+    <section class="tab-panel hidden" id="libraryPanel">
+      <div class="library-container">
+        <div class="library-header">
+          <h2 class="library-title">Моя библиотека<span class="library-count" id="libraryCount"></span></h2>
+          <div style="display:flex;gap:10px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap;">
+            <div class="library-search"><input type="text" id="librarySearch" placeholder="Поиск..." autocomplete="off"/></div>
+            <button type="button" class="btn-primary" id="addLibraryBookBtn" style="padding:10px 16px;font-size:13px;width:auto;">+ Добавить</button>
+          </div>
+        </div>
+        <div class="library-toolbar">
+          <div class="library-subtabs" id="librarySubtabs">
+            <button type="button" class="library-subtab active" data-subtab="all">Все книги</button>
+            <button type="button" class="library-subtab" data-subtab="series">Серии</button>
+          </div>
+          <div class="series-sort-wrap hidden" id="seriesSortWrap">
+            <label for="seriesSortSelect">Сортировка:</label>
+            <select id="seriesSortSelect" class="form-select" style="padding:7px 10px;font-size:12px;width:auto;">
+              <option value="volume-asc">Том: 1 → N</option>
+              <option value="volume-desc">Том: N → 1</option>
+              <option value="year-asc">Год издания</option>
+              <option value="title-asc">По алфавиту</option>
+            </select>
+          </div>
+        </div>
+        <div class="library-grid" id="libraryGrid"></div>
+        <div class="series-list hidden" id="seriesList"></div>
+      </div>
+    </section>
+    <section class="tab-panel hidden" id="jarPanel">
+      <div class="jar-wrap">
+        <div class="jar-header">
+          <h2 class="jar-title">Банка воспоминаний</h2>
+          <span class="jar-subtitle" id="jarCount">0 прочитанных томов</span>
+        </div>
+        <div class="jar-vessel">
+          <div class="jar-lid"></div>
+          <div class="jar-grid" id="jarGrid"></div>
+        </div>
+      </div>
+    </section>
+    <section class="tab-panel hidden" id="settingsPanel"><div id="settingsContainer"></div></section>
+  </main>
+  <div class="bottom-dock">
+    <button type="button" class="btn-secondary" id="addShelfBtn" style="padding:13px 16px;">+ Полка</button>
+    <button type="button" class="btn-primary" id="openAddBookBtn">+ Добавить на полку</button>
+  </div>
+</div>
+
+<input type="file" id="importLibraryFileInput" accept=".csv,.json,text/csv,application/json" style="display:none"/>
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх">↑</button>
+
+<div class="modal-backdrop" id="bookFormModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><h2 class="sheet-title" id="formModalTitle">Новая книга</h2><button type="button" class="close-btn" id="closeFormModal">✕</button></div>
+    <form id="bookForm">
+      <input type="hidden" id="bookIdInput"/>
+      <div class="form-group">
+        <label class="form-label" for="titleInput">Название *</label>
+        <input type="text" class="form-input" id="titleInput" required placeholder="Например: Восхитительная ведьма"/>
+        <button type="button" class="btn-lookup-inline" id="lookupByTitleBtn">🔍 Найти книгу</button>
+        <div class="search-results-dropdown hidden" id="searchResults"></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label" for="authorInput">Автор</label><input type="text" class="form-input" id="authorInput" placeholder="Автор"/></div>
+        <div class="form-group"><label class="form-label" for="seriesInput">Серия</label><input type="text" class="form-input" id="seriesInput" placeholder="Восхитительная ведьма"/></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label" for="genreInput">Жанр</label><input type="text" class="form-input" id="genreInput" placeholder="Dark romance"/></div>
+        <div class="form-group"><label class="form-label" for="pagesInput">Страницы</label><input type="number" class="form-input" id="pagesInput" placeholder="480"/></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label" for="statusInput">Статус</label><select class="form-select" id="statusInput"><option value="reading">Читаю сейчас</option><option value="want">В планах</option><option value="finished">Прочитано</option></select></div>
+        <div class="form-group"><label class="form-label" for="shelfSelect">Полка</label><select class="form-select" id="shelfSelect"></select></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="coverUrlInput">URL обложки (лицевая)</label>
+        <div class="url-row"><input type="url" class="form-input" id="coverUrlInput" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="coverUrlInput">Вставить</button></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="spineUrlInput">URL корешка</label>
+        <div class="url-row"><input type="url" class="form-input" id="spineUrlInput" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="spineUrlInput">Вставить</button></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="backCoverUrlInput">URL задней стороны</label>
+        <div class="url-row"><input type="url" class="form-input" id="backCoverUrlInput" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="backCoverUrlInput">Вставить</button></div>
+      </div>
+      <div class="form-group"><label class="form-label" for="notesInput">Заметки / ISBN</label><textarea class="form-textarea" id="notesInput" placeholder="Впечатления или ISBN..."></textarea></div>
+      <button type="submit" class="btn-primary">Сохранить</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="bookActionModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><h2 class="sheet-title" id="actionModalTitle">Действия с книгой</h2><button type="button" class="close-btn" id="closeActionModal">✕</button></div>
+    <div id="actionModalContent">
+      <div class="action-buttons">
+        <button type="button" class="btn-primary" id="editBookBtn">Редактировать</button>
+        <button type="button" class="btn-danger" id="deleteBookBtn">Удалить</button>
+      </div>
+      <button type="button" class="btn-secondary" id="poseToggleBtn" style="width:100%;margin-top:10px;">📐 Расположение</button>
+      <div class="pose-options" id="poseOptions">
+        <button type="button" class="pose-chip" data-pose="stand">Корешками</button>
+        <button type="button" class="pose-chip" data-pose="pages">Обложкой</button>
+        <button type="button" class="pose-chip" data-pose="back">Задней стороной</button>
+        <button type="button" class="pose-chip" data-pose="lie-spine">Горизонтально</button>
+        <button type="button" class="pose-chip" data-pose="lean-left">Наклон 20° влево</button>
+        <button type="button" class="pose-chip" data-pose="lean-right">Наклон 20° вправо</button>
+      </div>
+      <div class="pose-hint">Тап — смена позы. Удержание — меню. Удержание + движение — перенос с физикой стопок.</div>
+    </div>
+  </div>
+</div>
+
+<div class="book-detail-modal" id="bookDetailModal">
+  <div class="book-detail-content">
+    <button type="button" class="book-detail-close" id="closeBookDetail">✕</button>
+    <div class="detail-side-tabs" id="detailSideTabs">
+      <button type="button" class="detail-side-tab active" data-side="cover">Обложка</button>
+      <button type="button" class="detail-side-tab" data-side="spine">Корешок</button>
+      <button type="button" class="detail-side-tab" data-side="back">Задняя</button>
+    </div>
+    <div class="book-detail-header">
+      <div class="book-detail-cover" id="bookDetailCover"></div>
+      <div class="book-detail-info">
+        <h2 class="book-detail-title" id="bookDetailTitle"></h2>
+        <div class="book-detail-author" id="bookDetailAuthor"></div>
+        <div class="book-detail-meta" id="bookDetailMeta"></div>
+      </div>
+    </div>
+
+    <div class="journal-box">
+      <h3>
+        <span>Журнал чтения и эмоции</span>
+        <span class="days-pill" id="readingDaysPill">Дни: —</span>
+      </h3>
+      <label class="check-inline">
+        <input type="checkbox" id="detailFinishedCheck"/>
+        <span>Прочитано (синхронизировать с «Банкой воспоминаний» и полкой)</span>
+      </label>
+      <div class="form-group">
+        <label class="form-label" for="detailSeriesInput">Серия</label>
+        <input type="text" class="form-input" id="detailSeriesInput" placeholder="Например: Восхитительная ведьма"/>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="detailStartDate">Начало</label>
+          <input type="date" class="form-input" id="detailStartDate"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="detailEndDate">Конец</label>
+          <input type="date" class="form-input" id="detailEndDate"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Общая оценка (1–5 звёзд)</label>
+        <div class="star-picker" id="detailStarPicker">
+          <button type="button" class="star-btn" data-star="1">★</button>
+          <button type="button" class="star-btn" data-star="2">★</button>
+          <button type="button" class="star-btn" data-star="3">★</button>
+          <button type="button" class="star-btn" data-star="4">★</button>
+          <button type="button" class="star-btn" data-star="5">★</button>
+        </div>
+      </div>
+      <div class="emotions-grid" id="emotionsGrid"></div>
+      <button type="button" class="btn-primary" id="saveJournalBtn" style="margin-top:12px;">Сохранить журнал и эмоции</button>
+    </div>
+
+    <button type="button" class="btn-secondary" id="detailToShelfBtn" style="width:100%;margin-top:10px;">📚 Поставить на полку</button>
+    <div class="detail-actions">
+      <button type="button" class="btn-secondary" id="detailImagesBtn">🖼 Вставить URL (3)</button>
+      <button type="button" class="btn-secondary" id="detailSearchBtn">🔍 Найти обложку</button>
+      <button type="button" class="btn-danger" id="detailDeleteBtn">Удалить</button>
+    </div>
+
+    <div class="inline-url-editor" id="inlineUrlEditor">
+      <h3>Ссылки на стороны книги</h3>
+      <div class="form-group">
+        <label class="form-label" for="inlineCoverUrl">Обложка (URL)</label>
+        <div class="url-row"><input type="url" class="form-input" id="inlineCoverUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineCoverUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineCoverUrl">✕</button></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inlineSpineUrl">Корешок (URL)</label>
+        <div class="url-row"><input type="url" class="form-input" id="inlineSpineUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineSpineUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineSpineUrl">✕</button></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="inlineBackUrl">Задняя сторона (URL)</label>
+        <div class="url-row"><input type="url" class="form-input" id="inlineBackUrl" placeholder="https://..."/><button type="button" class="mini-url-btn" data-paste="inlineBackUrl">Вставить</button><button type="button" class="mini-url-btn" data-clear="inlineBackUrl">✕</button></div>
+      </div>
+      <button type="button" class="btn-primary" id="saveInlineUrlsBtn">Применить ссылки</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="moveToShelfModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><h2 class="sheet-title">Поставить на полку</h2><button type="button" class="close-btn" id="closeMoveToShelfModal">✕</button></div>
+    <form id="moveToShelfForm">
+      <div class="form-group"><label class="form-label" for="moveShelfSelect">Выберите полку</label><select class="form-select" id="moveShelfSelect"></select></div>
+      <div class="form-group"><label class="form-label" for="moveStatusSelect">Статус чтения</label><select class="form-select" id="moveStatusSelect"><option value="reading">Читаю сейчас</option><option value="want">В планах</option><option value="finished">Прочитано</option></select></div>
+      <button type="submit" class="btn-primary">Перенести на полку</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="libraryBookModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><h2 class="sheet-title">Добавить в библиотеку</h2><button type="button" class="close-btn" id="closeLibraryBookModal">✕</button></div>
+    <form id="libraryBookForm">
+      <div class="form-group">
+        <label class="form-label">Название *</label>
+        <input type="text" class="form-input" id="libTitle" required/>
+        <button type="button" class="btn-lookup-inline" id="searchLibraryBookBtn">🔍 Найти книгу</button>
+        <div class="search-results-dropdown hidden" id="librarySearchResults"></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Автор</label><input type="text" class="form-input" id="libAuthor"/></div>
+        <div class="form-group"><label class="form-label">Серия</label><input type="text" class="form-input" id="libSeries"/></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Издательство</label><input type="text" class="form-input" id="libPublisher"/></div>
+        <div class="form-group"><label class="form-label">Год</label><input type="text" class="form-input" id="libYear"/></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Страницы</label><input type="number" class="form-input" id="libPages"/></div>
+        <div class="form-group"><label class="form-label">Жанр</label><input type="text" class="form-input" id="libGenre"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">ISBN</label><input type="text" class="form-input" id="libISBN"/></div>
+      <div class="form-group"><label class="form-label" for="libCoverUrl">URL обложки</label><div class="url-row"><input type="url" class="form-input" id="libCoverUrl"/><button type="button" class="mini-url-btn" data-paste="libCoverUrl">Вставить</button></div></div>
+      <button type="submit" class="btn-primary">Добавить</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+const STORAGE_KEY='nocturne_shelf_v32';
+const SETTINGS_KEY='nocturne_settings_v32';
+const LIBRARY_KEY='nocturne_library_v17';
+const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези',tags:[]}],books:[]};
+const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false};
+const WOOD_PALETTES={oak:'Тёплый дуб',walnut:'Тёмный орех',ebony:'Эбеновое дерево',ash:'Ясень',mahogany:'Красное дерево',cherry:'Вишня'};
+const POSES=['stand','pages','back','lie-spine','lean-left','lean-right'];
+const POSE_LABELS={stand:'Корешками',pages:'Обложкой',back:'Задней стороной','lie-spine':'Горизонтально','lean-left':'Наклон 20° влево','lean-right':'Наклон 20° вправо'};
+const FAIRY_COLORS={amber:'🕯 Янтарный','warm-white':'🤍 Тёплый белый',ruby:'🔴 Рубиновый','stained-glass':'💎 Витраж',off:'⚫ Выключено'};
+const FAIRY_MODES={steady:'● Постоянно',breath:'~ Дыхание',twinkle:'✦ Мерцание',wave:'〰 Волна',candle:'🕯 Свеча'};
+const EMOTION_KEYS=[['love','Любовь'],['plot','Сюжет'],['glass','Стекло'],['chemistry','Химия'],['humor','Юмор'],['tension','Напряжение']];
+const QUOTES={
+  morning:['«Если она — тот самый свет, ради которого стоит просыпаться, я готов забыть, как красиво звучит ночь».','«Самые тихие рассветы случаются после самых безрассудных ночей».'],
+  day:['«Самая опасная нежность — та, в которой ты сама не замечаешь, как перестаёшь сопротивляться».','«Порой самое красивое в человеке — это та часть его души, которую он прячет от солнечного света».'],
+  evening:['«Не всякое падение ведёт в бездну; порой это единственный способ оказаться в его руках».','«Тьма не обязательно хочет тебя сломать — иногда она просто хочет, чтобы ты перестала её бояться».'],
+  night:['«Он не пытался стать для неё спасением — он просто сделал так, чтобы ей больше не от кого было спасаться».','«Некоторые проклятия выглядят настолько притягательно, что ты добровольно произносишь их вслух».']
+};
+
+function escapeHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cleanCoverUrl(u){if(!u)return '';return String(u).trim().replace(/^http:/i,'https:').replace(/&edge=curl/gi,'').replace(/zoom=1/gi,'zoom=2');}
+function normalizeTitle(t){return String(t||'').replace(/\u00A0/g,' ').replace(/[«»“”"]/g,'').replace(/\s+/g,' ').trim();}
+function tokenizeMatch(str){return String(str||'').toLowerCase().replace(/[^a-zа-яё0-9]+/gi,' ').split(/\s+/).filter(w=>w.length>=3);}
+function isTitleMatch(q,c){const qt=tokenizeMatch(q);if(!qt.length)return true;const cl=String(c||'').toLowerCase();return qt.filter(w=>cl.includes(w)).length>=(qt.length===1?1:Math.ceil(qt.length*0.5));}
+function looseTitleMatch(q,c){const qt=tokenizeMatch(q);if(!qt.length)return true;const cl=String(c||'').toLowerCase();return qt.some(w=>cl.includes(w));}
+function pickCoverFromOLDoc(doc){if(doc.cover_i)return 'https://covers.openlibrary.org/b/id/'+doc.cover_i+'-L.jpg';if(Array.isArray(doc.isbn)&&doc.isbn.length)return 'https://covers.openlibrary.org/b/isbn/'+doc.isbn[0]+'-L.jpg';return '';}
+function parseCSV(text){text=text.replace(/^\uFEFF/,'');const rows=[];let row=[],field='',inQ=false;for(let i=0;i<text.length;i++){const c=text[i];if(inQ){if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else inQ=false;}else field+=c;}else{if(c==='"')inQ=true;else if(c===','){row.push(field);field='';}else if(c==='\n'){row.push(field);rows.push(row);row=[];field='';}else if(c!=='\r')field+=c;}}if(field!==''||row.length){row.push(field);rows.push(row);}return rows.filter(r=>r.length>1||r[0]!=='');}
+function findCol(headers,names){for(const n of names){const i=headers.findIndex(h=>h.trim().toLowerCase()===n.toLowerCase());if(i!==-1)return i;}for(const n of names){const i=headers.findIndex(h=>h.toLowerCase().includes(n.toLowerCase()));if(i!==-1)return i;}return -1;}
+function cleanPages(v){const m=String(v||'').replace(/\u00A0/g,'').replace(/[^\d]/g,'');return m?parseInt(m,10):'';}
+function cleanYear(v){const m=String(v||'').match(/\d{4}/);return m?m[0]:'';}
+function firstTag(v){const raw=String(v||'').trim();if(!raw)return '';return raw.split(/[\s,]+/).map(t=>t.replace(/^#/,'').trim()).filter(Boolean)[0]||'';}
+function todayIsoDate(){return new Date().toISOString().slice(0,10);}
+function defaultJournal(b){const prev=b&&b.journal?b.journal:{};const emotions=Object.assign({love:0,plot:0,glass:0,chemistry:0,humor:0,tension:0},prev.emotions||{});const endDate=prev.endDate||'';return{startDate:prev.startDate||'',endDate,finished:prev.finished!=null?Boolean(prev.finished):Boolean(endDate),stars:Number(prev.stars||b&&b.rating||0)||0,emotions};}
+function mapRowToBook(row,headers){const g=n=>{const i=findCol(headers,n);return i>=0?(row[i]||'').trim():'';};const isbn=g(['ISBN']).replace(/[^0-9Xx]/g,'').toUpperCase();const title=normalizeTitle(g(['Название','Title','title'])||'Без названия')||'Без названия';return{id:'lib-'+(isbn||Math.random().toString(36).slice(2,8)),title,author:g(['Авторы','Автор','Author','author']),series:g(['Серия','Series','Цикл']),publisher:g(['Издательство','Publisher','publisher']),year:cleanYear(g(['Дата публикации','Year','year','Год'])),pages:cleanPages(g(['Всего страниц','Страницы','Pages','pages'])),isbn,genre:firstTag(g(['Используемые теги','Теги','Жанр','Genre','genre'])),rating:g(['Журнал чтения 1 - Оценка','Оценка','Rating','rating']),readTime:g(['Журнал чтения 1 - Время чтения','Время чтения','readTime']),coverUrl:'',spineUrl:'',backCoverUrl:'',journal:defaultJournal({})};}
+function dedupeKey(b){if(b.isbn&&(b.isbn.length===10||b.isbn.length===13))return 'isbn:'+b.isbn;return 'ta:'+(b.title||'').toLowerCase().trim()+'|'+(b.author||'').toLowerCase().trim();}
+
+function findMatchingLibraryBook(title,author=''){
+  const t=String(title||'').toLowerCase().trim();
+  const a=String(author||'').toLowerCase().trim();
+  if(!t)return null;
+  return library.find(b=>b.title.toLowerCase().trim()===t&&(!a||String(b.author||'').toLowerCase().trim()===a))
+    ||library.find(b=>b.title.toLowerCase().trim()===t)
+    ||null;
 }
 
-function findMatchingLibraryBook(title, author = '') {
-  const t = String(title || '').toLowerCase().trim();
-  const a = String(author || '').toLowerCase().trim();
-  if (!t) return null;
-  return (
-    library.find(b => b.title.toLowerCase().trim() === t && (!a || String(b.author || '').toLowerCase().trim() === a)) ||
-    library.find(b => b.title.toLowerCase().trim() === t) ||
-    null
-  );
-}
-
-function syncFinishedStatusToLibrary({ title, author, status, shelfId, id }) {
-  const libBook = findMatchingLibraryBook(title, author);
-  if (libBook) {
-    libBook.journal = defaultJournal(libBook);
-    if (status === 'finished') {
-      libBook.journal.finished = true;
-      if (!libBook.journal.endDate) libBook.journal.endDate = todayIsoDate();
-    } else if (status && libBook.journal.finished) {
-      // Снимаем флаг только если на полках больше нет «Прочитано» для этой книги
-      const stillFinished = state.books.some(
-        b => b.id !== id && b.title.toLowerCase().trim() === title.toLowerCase().trim() && b.status === 'finished'
-      );
-      if (!stillFinished) libBook.journal.finished = false;
+function syncFinishedStatusToLibrary({id,title,author,status,shelfId,coverUrl,spineUrl,backCoverUrl,series,genre,pages,notes}){
+  const t=String(title||'').trim();
+  if(!t)return;
+  const libBook=findMatchingLibraryBook(t,author);
+  if(libBook){
+    libBook.journal=defaultJournal(libBook);
+    if(status==='finished'){
+      libBook.journal.finished=true;
+      if(!libBook.journal.endDate)libBook.journal.endDate=todayIsoDate();
+    }else if(status&&libBook.journal.finished){
+      const stillFinished=state.books.some(b=>b.id!==id&&b.title.toLowerCase().trim()===t.toLowerCase()&&b.status==='finished');
+      if(!stillFinished)libBook.journal.finished=false;
     }
+    if(series&&!libBook.series)libBook.series=series;
+    if(coverUrl&&!libBook.coverUrl)libBook.coverUrl=cleanCoverUrl(coverUrl);
+    if(spineUrl&&!libBook.spineUrl)libBook.spineUrl=cleanCoverUrl(spineUrl);
+    if(backCoverUrl&&!libBook.backCoverUrl)libBook.backCoverUrl=cleanCoverUrl(backCoverUrl);
     saveLibrary();
-  }
-
-  // Также учитываем статус напрямую для карточек на полке в «Банке воспоминаний»
-  if (status === 'finished' && shelfId && !libBook) {
+  }else if(status==='finished'&&shelfId){
     library.push({
-      id: 'lib-shelf-' + (id || Date.now()),
-      title,
-      author: author || '',
-      series: '',
-      publisher: '',
-      year: '',
-      pages: '',
-      isbn: '',
-      genre: '',
-      rating: '',
-      readTime: '',
-      coverUrl: '',
-      spineUrl: '',
-      backCoverUrl: '',
-      journal: { ...defaultJournal({}), finished: true, endDate: todayIsoDate() }
+      id:'lib-shelf-'+(id||Date.now()),
+      title:t,
+      author:author||'',
+      series:series||'',
+      publisher:'',
+      year:'',
+      pages:pages||'',
+      isbn:'',
+      genre:genre||'',
+      rating:'',
+      readTime:'',
+      coverUrl:cleanCoverUrl(coverUrl||''),
+      spineUrl:cleanCoverUrl(spineUrl||''),
+      backCoverUrl:cleanCoverUrl(backCoverUrl||''),
+      journal:{...defaultJournal({}),finished:true,endDate:todayIsoDate()}
     });
     saveLibrary();
   }
 }
+
+function syncLibraryFinishedToShelves(libBook){
+  const t=String(libBook.title||'').toLowerCase().trim();
+  if(!t)return;
+  let changed=false;
+  state.books.forEach(sb=>{
+    if(sb.title.toLowerCase().trim()===t){
+      if(libBook.journal.finished&&sb.status!=='finished'){sb.status='finished';changed=true;}
+      if(!libBook.journal.finished&&sb.status==='finished'){sb.status='reading';changed=true;}
+    }
+  });
+  if(changed)saveState();
+}
+
+function scanLegacyStorage(){
+  const found={shelfKeys:[],libraryKeys:[],settingsKeys:[],allCounts:{}};
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);if(!k||!/nocturne/i.test(k))continue;
+    try{const p=JSON.parse(localStorage.getItem(k));if(p&&Array.isArray(p.books)&&Array.isArray(p.shelves)){found.shelfKeys.push(k);found.allCounts[k]='полки:'+p.shelves.length+', книг:'+p.books.length;}else if(Array.isArray(p)){found.libraryKeys.push(k);found.allCounts[k]='библиотека:'+p.length;}else if(p&&typeof p==='object'){found.settingsKeys.push(k);found.allCounts[k]='настройки';}}catch(_){}
+  }
+  return found;
+}
+function recoverFromAllLegacy(notify=false){
+  const scan=scanLegacyStorage();let libMerged=0,shelfMerged=0;
+  const curLib=loadLibrary();const libMap=new Map();curLib.forEach(b=>libMap.set(dedupeKey(b),b));
+  for(const k of scan.libraryKeys){if(k===LIBRARY_KEY)continue;try{const arr=JSON.parse(localStorage.getItem(k))||[];for(const b of arr){if(!b||!b.title)continue;const key=dedupeKey(b);if(!libMap.has(key)){libMap.set(key,{id:b.id||('lib-'+Date.now()+'-'+Math.random().toString(36).slice(2,5)),title:b.title,author:b.author||'',series:b.series||'',publisher:b.publisher||'',year:b.year||'',pages:b.pages||'',isbn:b.isbn||'',genre:b.genre||'',rating:b.rating||'',readTime:b.readTime||'',coverUrl:cleanCoverUrl(b.coverUrl||''),spineUrl:cleanCoverUrl(b.spineUrl||''),backCoverUrl:cleanCoverUrl(b.backCoverUrl||''),journal:defaultJournal(b)});libMerged++;}else{const old=libMap.get(key);['coverUrl','spineUrl','backCoverUrl','series'].forEach(f=>{if(!old[f]&&b[f])old[f]=f==='series'?b[f]:cleanCoverUrl(b[f]);});}}}catch(_){}}
+  const recoveredLib=Array.from(libMap.values()).map(b=>({...b,journal:defaultJournal(b)}));
+  localStorage.setItem(LIBRARY_KEY,JSON.stringify(recoveredLib));
+  const curState=loadState();const shelfIds=new Set(curState.shelves.map(s=>s.id));const bookIds=new Set(curState.books.map(b=>b.id));
+  for(const k of scan.shelfKeys){if(k===STORAGE_KEY)continue;try{const st=JSON.parse(localStorage.getItem(k));(st.shelves||[]).forEach(s=>{if(!shelfIds.has(s.id)){curState.shelves.push(s);shelfIds.add(s.id);}});(st.books||[]).forEach(b=>{if(!bookIds.has(b.id)){curState.books.push(b);bookIds.add(b.id);shelfMerged++;}});}catch(_){}}
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(curState));
+  state=curState;library=recoveredLib;
+  state.books.filter(b=>b.status==='finished').forEach(b=>syncFinishedStatusToLibrary(b));
+  if(notify)showToast('Восстановлено: +'+libMerged+' в библиотеку, +'+shelfMerged+' на полки');
+}
+recoverFromAllLegacy(false);
+
+let settings=loadSettings();
+let activeTab='shelf';let librarySubtab='all';let seriesSortMode='volume-asc';
+let longPressTimer=null;let suppressClick=false;
+let currentBookId=null;let currentDetailSide='cover';let reorderMode=false;let drag=null;
+let librarySearchQuery='';let lastQuoteTheme=null;
+let draftJournal=defaultJournal({});
+
+function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);if(!r)return structuredClone(DEFAULT_STATE);const p=JSON.parse(r);return p.shelves&&p.books?p:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}}
+function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+function loadSettings(){try{const r=localStorage.getItem(SETTINGS_KEY);if(!r)return {...DEFAULT_SETTINGS};return {...DEFAULT_SETTINGS,...JSON.parse(r)};}catch{return {...DEFAULT_SETTINGS};}}
+function saveSettings(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}
+function loadLibrary(){try{const r=localStorage.getItem(LIBRARY_KEY);if(!r)return[];const p=JSON.parse(r);return Array.isArray(p)?p:[];}catch{return[];}}
+function saveLibrary(){localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2600);}
+function detectTimePeriod(){const h=new Date().getHours();if(h>=5&&h<12)return'morning';if(h>=12&&h<17)return'day';if(h>=17&&h<23)return'evening';return'night';}
+function normalizePose(p){if(p==='lean')return 'lean-left';return POSES.indexOf(p)!==-1?p:'stand';}
+function seedOf(id){return String(id).split('').reduce((a,c)=>a+c.charCodeAt(0),0);}
+function standSize(id){const s=seedOf(id);return{width:28+(s%14),height:142+((s*7)%44)};}
+function coverSize(id){const s=seedOf(id);const h=118+(s%22);return{width:Math.round(h*0.68)+(s%6-3),height:h};}
+function pileSize(id){const s=seedOf(id);return{width:128+(s%24),height:26+(s%8)};}
+function bookDimensions(book){const pose=normalizePose(book.pose);if(pose==='pages'||pose==='back')return coverSize(book.id);if(pose==='lie-spine')return pileSize(book.id);return standSize(book.id);}
+
+function calcReadingDays(startDate,endDate){
+  if(!startDate||!endDate)return null;
+  const s=new Date(startDate+'T00:00:00'),e=new Date(endDate+'T00:00:00');
+  if(isNaN(s)||isNaN(e))return null;
+  const diff=Math.round((e-s)/86400000)+1;
+  return diff>0?diff:1;
+}
+
+function extractVolumeNumber(book){
+  const sources=[book.title,book.notes,book.series];
+  for(const src of sources){
+    const s=String(src||'');
+    const m=s.match(/(?:том|кн\.?|книга|vol\.?|book|#|№)\s*(\d+(?:[.,]\d+)?)/i)||s.match(/[-–—:]\s*(\d{1,2})\s*$/);
+    if(m)return parseFloat(m[1].replace(',','.'));
+  }
+  return Number.POSITIVE_INFINITY;
+}
+
+function sortSeriesBooks(books,mode=seriesSortMode){
+  const copy=[...books];
+  copy.sort((a,b)=>{
+    if(mode==='title-asc')return a.title.localeCompare(b.title,'ru');
+    if(mode==='year-asc'){
+      const ya=parseInt(a.year,10)||9999,yb=parseInt(b.year,10)||9999;
+      return ya-yb||a.title.localeCompare(b.title,'ru');
+    }
+    const va=extractVolumeNumber(a),vb=extractVolumeNumber(b);
+    if(va!==vb)return mode==='volume-desc'?vb-va:va-vb;
+    return (parseInt(a.year,10)||9999)-(parseInt(b.year,10)||9999)||a.title.localeCompare(b.title,'ru');
+  });
+  return copy;
+}
+
+function mergeBooks(newBooks){const map=new Map();library.forEach(b=>map.set(dedupeKey(b),b));let added=0,updated=0;newBooks.forEach(nb=>{const k=dedupeKey(nb);if(map.has(k)){const old=map.get(k);['author','series','publisher','year','pages','genre','rating','readTime','spineUrl','backCoverUrl','coverUrl'].forEach(f=>{if(!old[f]&&nb[f])old[f]=nb[f];});updated++;}else{nb.journal=defaultJournal(nb);map.set(k,nb);library.push(nb);added++;}});return{added,updated};}
+function handleLibraryFile(file){const r=new FileReader();r.onload=ev=>{try{const text=String(ev.target.result);let newBooks=[];const isJson=file.name.toLowerCase().endsWith('.json')||/^\s*[\[{]/.test(text);if(isJson){const data=JSON.parse(text);const arr=Array.isArray(data)?data:(data.library||data.books||[]);newBooks=arr.map(b=>({id:b.id||('lib-'+Date.now()+'-'+Math.random().toString(36).slice(2,5)),title:b.title||'Без названия',author:b.author||'',series:b.series||'',publisher:b.publisher||'',year:b.year||'',pages:b.pages||'',isbn:b.isbn||'',genre:b.genre||'',rating:b.rating||'',readTime:b.readTime||'',coverUrl:cleanCoverUrl(b.coverUrl||''),spineUrl:cleanCoverUrl(b.spineUrl||''),backCoverUrl:cleanCoverUrl(b.backCoverUrl||''),journal:defaultJournal(b)}));}else{const rows=parseCSV(text);if(rows.length<2)throw new Error('empty');newBooks=rows.slice(1).map(row=>mapRowToBook(row,rows[0])).filter(b=>b.title&&b.title!=='Без названия');}if(!newBooks.length)return showToast('Файл пуст');const res=mergeBooks(newBooks);saveLibrary();renderLibrary();renderJar();if(activeTab==='settings')renderSettings();showToast('+'+res.added+' новых, '+res.updated+' дополнено');}catch{showToast('Не удалось прочитать файл');}};r.readAsText(file,'utf-8');}
+function exportBackup(){const payload={exportedAt:new Date().toISOString(),state,library,settings};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nocturne-shelf-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('Резервная копия скачана');}
+
+function imageLoads(url){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(img.naturalWidth>=100&&img.naturalHeight>=100);img.onerror=()=>resolve(false);img.src=url;});}
+async function tryOpenLibrarySearch(q,matchTitle){try{const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=8&fields=title,author_name,cover_i,isbn');if(!res.ok)return '';const data=await res.json();const docs=Array.isArray(data.docs)?data.docs:[];const sorted=[...docs.filter(d=>d.cover_i&&(!matchTitle||isTitleMatch(matchTitle,d.title||''))),...docs.filter(d=>d.cover_i&&(!matchTitle||looseTitleMatch(matchTitle,d.title||'')))];for(const doc of sorted){const url=pickCoverFromOLDoc(doc);if(url&&await imageLoads(url))return url;}}catch(_){}return '';}
+async function findCover(book){const title=normalizeTitle(book.title),isbn=String(book.isbn||'').replace(/[^0-9Xx]/g,'').toUpperCase();if(isbn&&(isbn.length===10||isbn.length===13)){const d='https://covers.openlibrary.org/b/isbn/'+isbn+'-L.jpg';if(await imageLoads(d))return{url:d};const o=await tryOpenLibrarySearch(isbn,'');if(o)return{url:o};}if(title){const o=await tryOpenLibrarySearch(title,title);if(o)return{url:o};}return{url:''};}
+async function searchBooks(query){try{const res=await fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(normalizeTitle(query)||query)+'&limit=8');if(!res.ok)return[];const data=await res.json();return(data.docs||[]).map(doc=>({title:doc.title||'',authors:Array.isArray(doc.author_name)?doc.author_name.join(', '):'',publisher:Array.isArray(doc.publisher)?doc.publisher[0]:'',year:doc.first_publish_year?String(doc.first_publish_year):'',pages:doc.number_of_pages_median||'',isbn:Array.isArray(doc.isbn)?(doc.isbn[0]||''):'',genre:Array.isArray(doc.subject)?doc.subject[0]:'',coverUrl:pickCoverFromOLDoc(doc)}));}catch(_){return[];}}
+
+function renderLibrary(){
+  const grid=document.getElementById('libraryGrid');
+  const seriesList=document.getElementById('seriesList');
+  const sortWrap=document.getElementById('seriesSortWrap');
+  const q=librarySearchQuery.toLowerCase().trim();
+  const list=library.filter(b=>!q||b.title.toLowerCase().includes(q)||String(b.author||'').toLowerCase().includes(q)||String(b.series||'').toLowerCase().includes(q));
+  document.getElementById('libraryCount').textContent=library.length?' · '+library.length+' книг':'';
+  document.querySelectorAll('#librarySubtabs .library-subtab').forEach(t=>t.classList.toggle('active',t.dataset.subtab===librarySubtab));
+  sortWrap.classList.toggle('hidden',librarySubtab!=='series');
+
+  if(librarySubtab==='series'){
+    grid.classList.add('hidden');seriesList.classList.remove('hidden');
+    const groups=new Map();
+    list.forEach(b=>{const name=(b.series||'').trim()||'Без серии';if(!groups.has(name))groups.set(name,[]);groups.get(name).push(b);});
+    if(!groups.size){seriesList.innerHTML='<div class="library-empty">Серий пока нет</div>';return;}
+    seriesList.innerHTML=Array.from(groups.entries()).map(([name,books])=>{
+      const sorted=sortSeriesBooks(books,seriesSortMode);
+      return `
+      <div class="series-card">
+        <div class="series-card-header">
+          <div class="series-card-title">${escapeHtml(name)}</div>
+          <span class="series-card-badge">${sorted.length} ${sorted.length===1?'том':sorted.length<5?'тома':'томов'}</span>
+        </div>
+        <div class="series-books-row">
+          ${sorted.map(b=>{
+            const vol=extractVolumeNumber(b);
+            const volBadge=Number.isFinite(vol)?`<span class="series-vol-badge">т. ${vol}</span>`:'';
+            return `
+            <div class="series-mini-book" data-id="${escapeHtml(b.id)}">
+              <div class="series-mini-cover">${volBadge}${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="" loading="lazy">`:'<div class="no-cover">📖</div>'}</div>
+              <div class="series-mini-title">${escapeHtml(b.title)}</div>
+            </div>
+          `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+    }).join('');
+    seriesList.querySelectorAll('.series-mini-book').forEach(el=>el.addEventListener('click',()=>openBookDetail(el.dataset.id)));
+    return;
+  }
+
+  grid.classList.remove('hidden');seriesList.classList.add('hidden');
+  if(!list.length){grid.innerHTML='<div class="library-empty">'+(library.length?'Ничего не найдено':'Библиотека пуста')+'</div>';return;}
+  grid.innerHTML=list.map(b=>{
+    const stars=Number(b.journal&&b.journal.stars||0);
+    const cover=b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="no-cover" style="display:none">📖</div>`:'<div class="no-cover">📖</div>';
+    return `<div class="library-book" data-id="${escapeHtml(b.id)}"><div class="library-book-cover">${cover}</div><div class="library-book-title">${escapeHtml(b.title)}</div><div class="library-book-author">${escapeHtml(b.author||'—')}</div>${stars?`<div class="library-book-rating">${'★'.repeat(stars)}</div>`:''}</div>`;
+  }).join('');
+  grid.querySelectorAll('.library-book').forEach(el=>el.addEventListener('click',()=>openBookDetail(el.dataset.id)));
+}
+
+function getFinishedBooksForJar(){
+  const byKey=new Map();
+  library.forEach(b=>{
+    const j=b.journal||{};
+    if(j.finished||j.endDate)byKey.set(dedupeKey(b),b);
+  });
+  state.books.filter(b=>b.status==='finished').forEach(sb=>{
+    const k=dedupeKey(sb);
+    if(!byKey.has(k)){
+      byKey.set(k,{id:sb.id,title:sb.title,author:sb.author||'',coverUrl:sb.coverUrl||'',journal:defaultJournal({rating:sb.rating,finished:true})});
+    }
+  });
+  return Array.from(byKey.values());
+}
+
+function renderJar(){
+  const jarGrid=document.getElementById('jarGrid');
+  const finished=getFinishedBooksForJar();
+  document.getElementById('jarCount').textContent=finished.length+' прочитанных томов';
+  if(!finished.length){jarGrid.innerHTML='<div class="library-empty">Отметьте книгу как «Прочитано» на полке или в журнале — и она появится в банке.</div>';return;}
+  jarGrid.innerHTML=finished.map(b=>{
+    const stars=Number(b.journal&&b.journal.stars||0);
+    return `<div class="jar-item" data-id="${escapeHtml(b.id)}"><div class="jar-cover">${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="" loading="lazy">`:'<div class="no-cover">📖</div>'}</div>${stars?`<div class="jar-stars">${'★'.repeat(stars)}</div>`:''}</div>`;
+  }).join('');
+  jarGrid.querySelectorAll('.jar-item').forEach(el=>el.addEventListener('click',()=>openBookDetail(el.dataset.id)));
+}
+
+function renderJournalControls(){
+  const days=calcReadingDays(document.getElementById('detailStartDate').value,document.getElementById('detailEndDate').value);
+  document.getElementById('readingDaysPill').textContent=days?'Прочитано за '+days+' дн.':'Дни: —';
+  document.querySelectorAll('#detailStarPicker .star-btn').forEach(btn=>btn.classList.toggle('active',Number(btn.dataset.star)<=draftJournal.stars));
+  const grid=document.getElementById('emotionsGrid');
+  grid.innerHTML=EMOTION_KEYS.map(([key,label])=>{
+    const val=Number(draftJournal.emotions[key]||0);
+    return `<div class="emotion-row"><div class="emotion-label"><span>${label}</span><strong>${val}/5</strong></div><div class="emotion-rects">${[1,2,3,4,5].map(n=>`<button type="button" class="emotion-rect ${n<=val?'filled':''}" data-ekey="${key}" data-eval="${n}"></button>`).join('')}</div></div>`;
+  }).join('');
+  grid.querySelectorAll('.emotion-rect').forEach(btn=>btn.addEventListener('click',()=>{
+    const k=btn.dataset.ekey,v=Number(btn.dataset.eval);
+    draftJournal.emotions[k]=draftJournal.emotions[k]===v?0:v;
+    renderJournalControls();
+  }));
+}
+
+function renderDetailSideImage(b){const url=currentDetailSide==='spine'?b.spineUrl:(currentDetailSide==='back'?b.backCoverUrl:b.coverUrl);const cover=document.getElementById('bookDetailCover');cover.innerHTML=url?`<img src="${escapeHtml(url)}" alt="" onerror="this.parentElement.innerHTML='<div class=\\'no-cover\\'>📖</div>'">`:'<div class="no-cover">'+(currentDetailSide==='spine'?'📏':currentDetailSide==='back'?'🔙':'📖')+'</div>';document.querySelectorAll('#detailSideTabs .detail-side-tab').forEach(t=>t.classList.toggle('active',t.dataset.side===currentDetailSide));}
+function openBookDetail(id){
+  const b=library.find(x=>x.id===id);if(!b)return;
+  currentBookId=id;currentDetailSide='cover';
+  document.getElementById('inlineUrlEditor').classList.remove('open');
+  document.getElementById('bookDetailTitle').textContent=b.title;
+  document.getElementById('bookDetailAuthor').textContent=b.author||'Автор не указан';
+  renderDetailSideImage(b);
+  const rows=[];
+  if(b.series)rows.push('<span><strong>Серия:</strong> '+escapeHtml(b.series)+'</span>');
+  if(b.publisher)rows.push('<span><strong>Издательство:</strong> '+escapeHtml(b.publisher)+'</span>');
+  if(b.year)rows.push('<span><strong>Год:</strong> '+escapeHtml(b.year)+'</span>');
+  if(b.pages)rows.push('<span><strong>Страниц:</strong> '+escapeHtml(b.pages)+'</span>');
+  if(b.isbn)rows.push('<span><strong>ISBN:</strong> '+escapeHtml(b.isbn)+'</span>');
+  document.getElementById('bookDetailMeta').innerHTML=rows.join('');
+  draftJournal=defaultJournal(b);
+  document.getElementById('detailFinishedCheck').checked=Boolean(draftJournal.finished||draftJournal.endDate);
+  document.getElementById('detailSeriesInput').value=b.series||'';
+  document.getElementById('detailStartDate').value=draftJournal.startDate||'';
+  document.getElementById('detailEndDate').value=draftJournal.endDate||'';
+  renderJournalControls();
+  document.getElementById('bookDetailModal').classList.add('open');
+}
+
+function renderSettings(){
+  const container=document.getElementById('settingsContainer');if(!container)return;
+  const scan=scanLegacyStorage();
+  const keysLines=Object.entries(scan.allCounts).map(([k,v])=>escapeHtml(k)+' → '+escapeHtml(v)).join('<br>')||'Ключей Nocturne не найдено';
+  container.innerHTML=`
+    <div class="settings-section">
+      <h3>Восстановление и импорт данных</h3>
+      <div class="settings-row"><div><div class="settings-row-label">Импорт библиотеки (CSV / JSON)</div><div class="settings-row-desc">Новые книги добавятся поверх существующих</div></div><button type="button" class="btn-primary" id="settingsImportBtn" style="width:auto;padding:10px 16px;">Выбрать файл</button></div>
+      <div class="settings-row"><div><div class="settings-row-label">Восстановить из старых ключей</div><div class="settings-row-desc">Склеить библиотеки и полки из прошлых версий</div></div><button type="button" class="btn-secondary" id="settingsRecoverBtn" style="padding:10px 14px;">Восстановить</button></div>
+      <div class="settings-row"><div><div class="settings-row-label">Экспорт резервной копии</div><div class="settings-row-desc">Книг в библиотеке: ${library.length}, на полках: ${state.books.length}</div></div><button type="button" class="btn-secondary" id="settingsExportBtn" style="padding:10px 14px;">Скачать JSON</button></div>
+      <div class="storage-keys-box">${keysLines}</div>
+    </div>
+    <div class="settings-section">
+      <h3>Дерево полок</h3>
+      <div class="wood-options" id="settingsWoodGrid">${Object.entries(WOOD_PALETTES).map(([k,label])=>`<button type="button" class="wood-option-s ${settings.wood===k?'active':''}" data-wood="${k}">${escapeHtml(label)}</button>`).join('')}</div>
+    </div>
+    <div class="settings-section">
+      <h3>Гирлянда на полках</h3>
+      <div class="theme-options" id="fairyColorGrid">${Object.entries(FAIRY_COLORS).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyColor||'amber')===k?'active':''}" data-fcolor="${k}">${escapeHtml(label)}</button>`).join('')}</div>
+      <div class="theme-options" id="fairyModeGrid" style="margin-top:10px;">${Object.entries(FAIRY_MODES).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyMode||'twinkle')===k?'active':''}" data-fmode="${k}">${escapeHtml(label)}</button>`).join('')}</div>
+    </div>`;
+  document.getElementById('settingsImportBtn').addEventListener('click',()=>document.getElementById('importLibraryFileInput').click());
+  document.getElementById('settingsRecoverBtn').addEventListener('click',()=>{recoverFromAllLegacy(true);renderLibrary();renderJar();renderBookcase();updateStats();renderSettings();});
+  document.getElementById('settingsExportBtn').addEventListener('click',exportBackup);
+  document.getElementById('settingsWoodGrid').addEventListener('click',e=>{const b=e.target.closest('[data-wood]');if(!b)return;settings.wood=b.dataset.wood;saveSettings();applyWoodStyle();renderBookcase();renderSettings();});
+  document.getElementById('fairyColorGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fcolor]');if(!b)return;settings.fairyColor=b.dataset.fcolor;saveSettings();renderBookcase();renderSettings();});
+  document.getElementById('fairyModeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fmode]');if(!b)return;settings.fairyMode=b.dataset.fmode;saveSettings();renderBookcase();renderSettings();});
+}
+
+function resolveBookPhysics(movedBook,rowWidth){const movedDim=bookDimensions(movedBook),movedPose=normalizePose(movedBook.pose);const others=state.books.filter(b=>b.shelfId===movedBook.shelfId&&b.id!==movedBook.id);let x=Math.max(2,Math.min(rowWidth-movedDim.width-2,Math.round(movedBook.x||0)));let y=Math.max(0,Math.round(movedBook.y||0));let stacked=false;if(movedPose==='lie-spine'){const cands=others.filter(o=>{const od=bookDimensions(o),ox=o.x||0;return Math.min(x+movedDim.width,ox+od.width)-Math.max(x,ox)>Math.min(movedDim.width,od.width)*0.35;});if(cands.length){cands.sort((a,b)=>((b.y||0)+bookDimensions(b).height)-((a.y||0)+bookDimensions(a).height));const base=cands[0],baseTop=(base.y||0)+bookDimensions(base).height;if(y>=baseTop-34||normalizePose(base.pose)==='lie-spine'){y=baseTop;const bd=bookDimensions(base);x=Math.max(2,Math.min(rowWidth-movedDim.width-2,Math.round((base.x||0)+(bd.width-movedDim.width)/2)));stacked=true;}}if(!stacked)y=0;}else{const sup=others.filter(o=>{if(normalizePose(o.pose)!=='lie-spine')return false;const od=bookDimensions(o),ox=o.x||0;return Math.min(x+movedDim.width,ox+od.width)-Math.max(x,ox)>movedDim.width*0.45&&y>=(o.y||0)+od.height-20;});if(sup.length){sup.sort((a,b)=>((b.y||0)+bookDimensions(b).height)-((a.y||0)+bookDimensions(a).height));y=(sup[0].y||0)+bookDimensions(sup[0]).height;stacked=true;}else y=0;for(const o of others){const oy=o.y||0,od=bookDimensions(o);if(Math.min(y+movedDim.height,oy+od.height)-Math.max(y,oy)<=6)continue;const ox=o.x||0;if(Math.min(x+movedDim.width,ox+od.width)-Math.max(x,ox)>2){if(x+movedDim.width/2<ox+od.width/2)x=Math.max(2,ox-movedDim.width-3);else x=Math.min(rowWidth-movedDim.width-2,ox+od.width+3);}}}movedBook.x=Math.round(x);movedBook.y=Math.round(y);return stacked;}
+function applyWoodStyle(){document.body.dataset.wood=settings.wood||'oak';document.querySelectorAll('#welcomeWoodRow .wood-option').forEach(b=>b.classList.toggle('active',b.dataset.wood===settings.wood));const l=document.getElementById('selectedWoodLabel');if(l)l.textContent=WOOD_PALETTES[settings.wood]||'Тёплый дуб';const card=document.getElementById('firstTimeWoodCard');if(card)card.classList.toggle('hidden',!!settings.woodChosen);}
+function applyTheme(forceQuote=false){const theme=settings.theme==='auto'?detectTimePeriod():settings.theme;document.body.dataset.theme=theme;const h=new Date().getHours();let g='Доброй ночи';if(h>=5&&h<12)g='Доброе утро';else if(h>=12&&h<17)g='Добрый день';else if(h>=17&&h<23)g='Добрый вечер';const ge=document.getElementById('greetingTitle');if(ge)ge.textContent=g;const labels={morning:'🌫 Утренний туман',day:'🕯 Сумрак библиотеки',evening:'🥀 Багровые сумерки',night:'☾ Полночь в кабинете'};const be=document.getElementById('timePeriodBadge');if(be)be.textContent=labels[theme]||'☾ Полночь в кабинете';const now=new Date();const ce=document.getElementById('liveClock');if(ce)ce.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');document.querySelectorAll('#themePills .theme-pill').forEach(b=>b.classList.toggle('active',b.dataset.mode===settings.theme));if(forceQuote||lastQuoteTheme!==theme){const pool=QUOTES[theme]||QUOTES.night;const qe=document.getElementById('welcomeQuote');if(qe)qe.textContent=pool[Math.floor(Math.random()*pool.length)];lastQuoteTheme=theme;}}
+function updateStats(){document.getElementById('menuTotalCount').textContent=state.books.length;document.getElementById('menuReadingCount').textContent=state.books.filter(b=>b.status==='reading').length;document.getElementById('menuFinishedCount').textContent=state.books.filter(b=>b.status==='finished').length;}
+function updateScrollTopBtn(){const btn=document.getElementById('scrollTopBtn');if(!btn)return;btn.classList.toggle('show',activeTab==='library'&&window.scrollY>320);}
+function paintContactShadows(root){root.querySelectorAll('.shelf-unit').forEach(unit=>{const row=unit.querySelector('.shelf-row');const top=unit.querySelector('.shelf-plank-top');if(!row||!top)return;top.querySelectorAll('.contact-shadow').forEach(s=>s.remove());row.querySelectorAll('.shelf-book').forEach(b=>{if((parseInt(b.style.bottom,10)||0)>6)return;const s=document.createElement('div');s.className='contact-shadow';s.style.left=Math.max(0,b.offsetLeft-6)+'px';s.style.width=b.offsetWidth+'px';top.appendChild(s);});});}
+function getBookImageForPose(book,pose){if(pose==='pages')return book.coverUrl||'';if(pose==='back')return book.backCoverUrl||book.coverUrl||'';return book.spineUrl||'';}
+function makeBookEl(book){const pose=normalizePose(book.pose);const el=document.createElement('div');el.className='shelf-book pose-'+pose;el.dataset.bookId=book.id;const sz=bookDimensions(book);el.style.width=sz.width+'px';el.style.height=sz.height+'px';el.style.left=(book.x||0)+'px';el.style.bottom=(book.y||0)+'px';const sc=escapeHtml(book.color||'#2a1c22');const rawUrl=getBookImageForPose(book,pose);const url=rawUrl&&rawUrl.indexOf('http')===0?rawUrl:'';const fallback='<div class="book-spine-fallback" style="--book-accent:'+sc+'"><span class="book-spine-title">'+escapeHtml(book.title)+'</span><span class="book-spine-gold"></span><span class="book-spine-author">'+escapeHtml(book.author||'')+'</span></div>';const inner=url?'<img src="'+escapeHtml(url)+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';"><div class="book-spine-fallback" style="display:none;--book-accent:'+sc+'"><span class="book-spine-title">'+escapeHtml(book.title)+'</span><span class="book-spine-gold"></span><span class="book-spine-author">'+escapeHtml(book.author||'')+'</span></div>':fallback;el.innerHTML='<div class="book-visual" style="--book-accent:'+sc+'">'+inner+'</div>';if(reorderMode){const c=document.createElement('div');c.className='reorder-controls';c.innerHTML='<button type="button" class="reorder-mini-btn" data-move="left" data-id="'+book.id+'">‹</button><button type="button" class="reorder-mini-btn" data-move="right" data-id="'+book.id+'">›</button>';el.appendChild(c);}return el;}
+function renderBookcase(){const bc=document.getElementById('bookcase');const frag=document.createDocumentFragment();const mode=settings.fairyMode||'twinkle';const color=settings.fairyColor||'amber';state.shelves.forEach(shelf=>{const books=state.books.filter(b=>b.shelfId===shelf.id);const unit=document.createElement('section');unit.className='shelf-unit';const label=document.createElement('div');label.className='shelf-label';label.innerHTML='<span>'+escapeHtml(shelf.title)+'</span><span>'+books.length+' том.</span>';const row=document.createElement('div');row.className='shelf-row';row.dataset.shelfId=shelf.id;if(!books.length)row.innerHTML='<div class="empty-shelf">Полка ждёт свои первые истории...</div>';else{let cursor=22;books.forEach(book=>{if(book.x==null){book.x=cursor;cursor+=bookDimensions(book).width+8;}else cursor=Math.max(cursor,book.x+bookDimensions(book).width+8);row.appendChild(makeBookEl(book));});}const plank=document.createElement('div');plank.className='shelf-plank-wrap';plank.innerHTML='<div class="shelf-plank-top"></div><div class="shelf-plank-front"></div>';const tags=document.createElement('div');tags.className='shelf-tags';const tl=(shelf.tags&&shelf.tags.length)?shelf.tags:[shelf.title.split('•')[0].trim()];tl.forEach(t=>{const s=document.createElement('span');s.className='shelf-tag';s.textContent=t;tags.appendChild(s);});plank.appendChild(tags);const lw=document.createElement('div');lw.className='fairy-lights-wrap';lw.innerHTML='<div class="fairy-wire"></div>';const lights=document.createElement('div');lights.className='fairy-lights';lights.dataset.mode=mode;lights.dataset.color=color;for(let k=0;k<16;k++){const d=document.createElement('div');d.className='fairy-light';lights.appendChild(d);}lw.appendChild(lights);unit.append(label,row,plank,lw);frag.appendChild(unit);});bc.innerHTML='';bc.appendChild(frag);paintContactShadows(bc);}
+function moveBook(id,dir){const idx=state.books.findIndex(b=>b.id===id);if(idx===-1)return;const same=state.books.map((b,i)=>(b.shelfId===state.books[idx].shelfId?i:-1)).filter(i=>i!==-1);const pos=same.indexOf(idx);const tp=dir==='left'?pos-1:pos+1;if(tp<0||tp>=same.length)return;const ti=same[tp];const a=state.books[idx],b=state.books[ti];const tx=a.x;a.x=b.x;b.x=tx;state.books.splice(idx,1);state.books.splice(ti,0,a);saveState();renderBookcase();showToast('Книга перемещена');}
+function setBookPose(id,pose){const b=state.books.find(x=>x.id===id);if(!b)return;b.pose=pose;const rowEl=document.querySelector('.shelf-row[data-shelf-id="'+b.shelfId+'"]');if(rowEl)resolveBookPhysics(b,rowEl.clientWidth);saveState();renderBookcase();showToast('Поза: '+POSE_LABELS[pose]);}
+function cyclePose(id){const b=state.books.find(x=>x.id===id);if(!b)return;const cur=POSES.indexOf(normalizePose(b.pose));setBookPose(id,POSES[(cur+1)%POSES.length]);}
+function pointerX(e){return e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX;}
+function pointerY(e){return e.touches&&e.touches[0]?e.touches[0].clientY:e.clientY;}
+function pressStart(e){const bookEl=e.target.closest('.shelf-book');if(!bookEl||reorderMode)return;suppressClick=false;clearTimeout(longPressTimer);const startX=pointerX(e),startY=pointerY(e);const grabOffsetX=startX-bookEl.getBoundingClientRect().left;const grabOffsetY=bookEl.getBoundingClientRect().bottom-startY;longPressTimer=setTimeout(()=>{suppressClick=true;drag={bookEl,bookId:bookEl.dataset.bookId,grabOffsetX,grabOffsetY,startX,startY,moved:false,rowEl:bookEl.parentElement,rowWidth:bookEl.parentElement.clientWidth};bookEl.classList.add('dragging');if(navigator.vibrate)navigator.vibrate(45);},450);}
+function pressMove(e){if(!drag)return;if(e.cancelable)e.preventDefault();const px=pointerX(e),py=pointerY(e);if(Math.abs(px-drag.startX)>8||Math.abs(py-drag.startY)>8)drag.moved=true;let x=px-drag.rowEl.getBoundingClientRect().left-drag.grabOffsetX;let y=drag.rowEl.getBoundingClientRect().bottom-py-drag.grabOffsetY;x=Math.max(2,Math.min(drag.rowWidth-parseInt(drag.bookEl.style.width)-2,x));y=Math.max(0,y);drag.bookEl.style.left=x+'px';drag.bookEl.style.bottom=y+'px';}
+function pressEnd(){clearTimeout(longPressTimer);if(!drag)return;const d=drag;drag=null;d.bookEl.classList.remove('dragging');if(!d.moved){openBookActionModal(d.bookId);return;}const x=Math.round(parseInt(d.bookEl.style.left,10)||0);const y=Math.round(parseInt(d.bookEl.style.bottom,10)||0);const b=state.books.find(bb=>bb.id===d.bookId);if(b){b.x=x;b.y=y;const stacked=resolveBookPhysics(b,d.rowWidth);saveState();renderBookcase();showToast(stacked?'Книга легла в стопку':'Книга перемещена');}}
+function populateShelfSelect(sel){const s=document.getElementById('shelfSelect');s.innerHTML=state.shelves.map(x=>'<option value="'+x.id+'" '+(x.id===sel?'selected':'')+'>'+escapeHtml(x.title)+'</option>').join('');}
+function openBookForm(book){document.getElementById('formModalTitle').textContent=book?'Редактировать книгу':'Новая книга';document.getElementById('bookIdInput').value=book?book.id:'';document.getElementById('titleInput').value=book?book.title:'';document.getElementById('authorInput').value=book?book.author:'';document.getElementById('seriesInput').value=book?book.series||'':'';document.getElementById('genreInput').value=book?book.genre:'';document.getElementById('pagesInput').value=book?book.pages:'';document.getElementById('statusInput').value=book?book.status:'reading';document.getElementById('coverUrlInput').value=book?book.coverUrl||'':'';document.getElementById('spineUrlInput').value=book?book.spineUrl||'':'';document.getElementById('backCoverUrlInput').value=book?book.backCoverUrl||'':'';document.getElementById('notesInput').value=book?book.notes:'';document.getElementById('searchResults').classList.add('hidden');populateShelfSelect(book?book.shelfId:state.shelves[0].id);document.getElementById('bookFormModal').classList.add('open');}
+function openBookActionModal(id){const b=state.books.find(x=>x.id===id);if(!b)return;currentBookId=id;document.getElementById('actionModalTitle').textContent=b.title;const cur=normalizePose(b.pose);document.querySelectorAll('#poseOptions .pose-chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.pose===cur));document.getElementById('poseOptions').classList.remove('open');document.getElementById('bookActionModal').classList.add('open');}
+async function showSearchResults(query,resultsContainerId,formId){const container=document.getElementById(resultsContainerId);if(!container)return;container.innerHTML='<div style="padding:16px;text-align:center;color:var(--text-muted);">Ищу...</div>';container.classList.remove('hidden');const results=await searchBooks(query);if(!results.length){container.innerHTML='<div style="padding:16px;text-align:center;color:var(--text-dim);">Ничего не найдено</div>';return;}container.innerHTML=results.map((r,i)=>`<div class="search-result-item" data-index="${i}"><img class="search-result-cover" src="${escapeHtml(r.coverUrl||'')}" alt=""><div class="search-result-info"><div class="search-result-title">${escapeHtml(r.title)}</div><div class="search-result-author">${escapeHtml(r.authors||'—')}</div></div></div>`).join('');container.querySelectorAll('.search-result-item').forEach((el,i)=>el.addEventListener('click',()=>{const book=results[i];if(formId==='bookForm'){document.getElementById('titleInput').value=book.title;document.getElementById('authorInput').value=book.authors;document.getElementById('genreInput').value=book.genre;document.getElementById('pagesInput').value=book.pages;document.getElementById('coverUrlInput').value=book.coverUrl;document.getElementById('notesInput').value=book.isbn?'ISBN: '+book.isbn:'';}else{document.getElementById('libTitle').value=book.title;document.getElementById('libAuthor').value=book.authors;document.getElementById('libGenre').value=book.genre;document.getElementById('libPages').value=book.pages;document.getElementById('libCoverUrl').value=book.coverUrl;document.getElementById('libISBN').value=book.isbn;document.getElementById('libYear').value=book.year;document.getElementById('libPublisher').value=book.publisher;}container.classList.add('hidden');showToast('Данные подставлены');}));}
+
+document.addEventListener('click',async e=>{
+  const pBtn=e.target.closest('[data-paste]');
+  if(pBtn){const inp=document.getElementById(pBtn.dataset.paste);if(!inp)return;inp.focus();try{if(navigator.clipboard&&navigator.clipboard.readText){const txt=(await navigator.clipboard.readText()).trim();if(txt){inp.value=txt;inp.dispatchEvent(new Event('input',{bubbles:true}));showToast('URL вставлен');return;}}}catch(_){}try{if(document.execCommand('paste')){showToast('URL вставлен');return;}}catch(_){}showToast('Вставьте ссылку вручную');return;}
+  const cBtn=e.target.closest('[data-clear]');
+  if(cBtn){const inp=document.getElementById(cBtn.dataset.clear);if(!inp)return;inp.value='';inp.focus();showToast('Очищено');}
+});
+
+(function initDustAndParallax(){
+  const canvas=document.getElementById('dustCanvas'),hero=document.getElementById('welcomeHero'),screen=document.getElementById('welcomeScreen');
+  if(canvas){const ctx=canvas.getContext('2d');let w=0,h=0;const resize=()=>{w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;};resize();window.addEventListener('resize',resize);const particles=Array.from({length:28},()=>({x:Math.random()*w,y:Math.random()*h,r:0.9+Math.random()*2.1,vx:(Math.random()-0.5)*0.22,vy:-0.12-Math.random()*0.25,a:0.2+Math.random()*0.6}));const tick=()=>{if(!screen.classList.contains('hidden')){ctx.clearRect(0,0,w,h);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--spark-color').trim()||'rgba(201,162,94,0.5)';for(const p of particles){p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;ctx.globalAlpha=p.a*(0.65+0.35*Math.sin(Date.now()*0.002+p.x));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}requestAnimationFrame(tick);};tick();}
+  if(screen&&hero){const setTilt=(cx,cy)=>{hero.style.setProperty('--px',((cx/window.innerWidth-0.5)*-14).toFixed(1)+'px');hero.style.setProperty('--py',((cy/window.innerHeight-0.5)*-10).toFixed(1)+'px');};screen.addEventListener('mousemove',e=>setTilt(e.clientX,e.clientY),{passive:true});screen.addEventListener('touchmove',e=>{if(e.touches[0])setTilt(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});}
+})();
+
+document.getElementById('importLibraryFileInput').addEventListener('change',e=>{if(e.target.files[0])handleLibraryFile(e.target.files[0]);e.target.value='';});
+document.getElementById('rerollQuoteBtn').addEventListener('click',()=>applyTheme(true));
+document.getElementById('enterShelfBtn').addEventListener('click',()=>{if(!settings.woodChosen){settings.woodChosen=true;saveSettings();applyWoodStyle();}document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');applyTheme();applyWoodStyle();renderBookcase();updateScrollTopBtn();});
+document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.view-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');activeTab=tab.dataset.tab;document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));document.getElementById(activeTab+'Panel').classList.remove('hidden');if(activeTab==='settings')renderSettings();if(activeTab==='library')renderLibrary();if(activeTab==='jar')renderJar();updateScrollTopBtn();}));
+document.getElementById('librarySubtabs').addEventListener('click',e=>{const btn=e.target.closest('.library-subtab');if(!btn)return;librarySubtab=btn.dataset.subtab;renderLibrary();});
+document.getElementById('seriesSortSelect').addEventListener('change',e=>{seriesSortMode=e.target.value;renderLibrary();});
+document.getElementById('scrollTopBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll',updateScrollTopBtn,{passive:true});
+document.getElementById('reorderToggleBtn').addEventListener('click',()=>{reorderMode=!reorderMode;document.getElementById('reorderToggleBtn').classList.toggle('active',reorderMode);document.getElementById('reorderLabel').textContent=reorderMode?'Готово':'⇅ Порядок';renderBookcase();});
+document.getElementById('openAddBookBtn').addEventListener('click',()=>openBookForm(null));
+document.getElementById('closeFormModal').addEventListener('click',()=>document.getElementById('bookFormModal').classList.remove('open'));
+document.getElementById('closeActionModal').addEventListener('click',()=>document.getElementById('bookActionModal').classList.remove('open'));
+document.getElementById('closeBookDetail').addEventListener('click',()=>document.getElementById('bookDetailModal').classList.remove('open'));
+document.getElementById('closeMoveToShelfModal').addEventListener('click',()=>document.getElementById('moveToShelfModal').classList.remove('open'));
+document.getElementById('closeLibraryBookModal').addEventListener('click',()=>document.getElementById('libraryBookModal').classList.remove('open'));
+document.getElementById('detailSideTabs').addEventListener('click',e=>{const t=e.target.closest('.detail-side-tab');if(!t)return;const b=library.find(x=>x.id===currentBookId);if(!b)return;currentDetailSide=t.dataset.side;renderDetailSideImage(b);});
+document.getElementById('detailStartDate').addEventListener('change',renderJournalControls);
+document.getElementById('detailEndDate').addEventListener('change',()=>{
+  const endVal=document.getElementById('detailEndDate').value;
+  if(endVal)document.getElementById('detailFinishedCheck').checked=true;
+  renderJournalControls();
+});
+document.getElementById('detailStarPicker').addEventListener('click',e=>{const btn=e.target.closest('.star-btn');if(!btn)return;const s=Number(btn.dataset.star);draftJournal.stars=draftJournal.stars===s?0:s;renderJournalControls();});
+document.getElementById('saveJournalBtn').addEventListener('click',()=>{
+  const b=library.find(x=>x.id===currentBookId);if(!b)return;
+  const finished=document.getElementById('detailFinishedCheck').checked;
+  let endDate=document.getElementById('detailEndDate').value;
+  if(finished&&!endDate){endDate=todayIsoDate();document.getElementById('detailEndDate').value=endDate;}
+  b.series=document.getElementById('detailSeriesInput').value.trim();
+  b.journal={startDate:document.getElementById('detailStartDate').value,endDate,finished,stars:draftJournal.stars,emotions:{...draftJournal.emotions}};
+  b.rating=draftJournal.stars?String(draftJournal.stars):'';
+  saveLibrary();
+  syncLibraryFinishedToShelves(b);
+  updateStats();renderBookcase();renderLibrary();renderJar();showToast('Журнал и статус синхронизированы');
+});
+document.getElementById('detailImagesBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;const box=document.getElementById('inlineUrlEditor');document.getElementById('inlineCoverUrl').value=b.coverUrl||'';document.getElementById('inlineSpineUrl').value=b.spineUrl||'';document.getElementById('inlineBackUrl').value=b.backCoverUrl||'';box.classList.toggle('open');});
+document.getElementById('saveInlineUrlsBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;b.coverUrl=cleanCoverUrl(document.getElementById('inlineCoverUrl').value);b.spineUrl=cleanCoverUrl(document.getElementById('inlineSpineUrl').value);b.backCoverUrl=cleanCoverUrl(document.getElementById('inlineBackUrl').value);saveLibrary();renderLibrary();renderJar();renderDetailSideImage(b);document.getElementById('inlineUrlEditor').classList.remove('open');showToast('Ссылки сохранены');});
+document.getElementById('addLibraryBookBtn').addEventListener('click',()=>{['libTitle','libAuthor','libSeries','libPublisher','libYear','libPages','libISBN','libGenre','libCoverUrl'].forEach(id=>document.getElementById(id).value='');document.getElementById('librarySearchResults').classList.add('hidden');document.getElementById('libraryBookModal').classList.add('open');});
+document.getElementById('libraryBookForm').addEventListener('submit',e=>{e.preventDefault();const book={id:'lib-'+Date.now(),title:document.getElementById('libTitle').value.trim(),author:document.getElementById('libAuthor').value.trim(),series:document.getElementById('libSeries').value.trim(),publisher:document.getElementById('libPublisher').value.trim(),year:document.getElementById('libYear').value.trim(),pages:document.getElementById('libPages').value,isbn:document.getElementById('libISBN').value.trim(),genre:document.getElementById('libGenre').value.trim(),coverUrl:cleanCoverUrl(document.getElementById('libCoverUrl').value.trim()),spineUrl:'',backCoverUrl:'',rating:'',readTime:'',journal:defaultJournal({})};if(!book.title)return showToast('Введите название');library.push(book);saveLibrary();renderLibrary();document.getElementById('libraryBookModal').classList.remove('open');showToast('Книга добавлена');});
+document.getElementById('searchLibraryBookBtn').addEventListener('click',()=>{const q=document.getElementById('libTitle').value.trim();if(!q)return showToast('Введите название');showSearchResults(q,'librarySearchResults','libraryBookForm');});
+document.getElementById('lookupByTitleBtn').addEventListener('click',()=>{const q=document.getElementById('titleInput').value.trim();if(!q)return showToast('Введите название');showSearchResults(q,'searchResults','bookForm');});
+document.getElementById('detailToShelfBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);const sel=document.getElementById('moveShelfSelect');sel.innerHTML=state.shelves.map(s=>'<option value="'+escapeHtml(s.id)+'">'+escapeHtml(s.title)+'</option>').join('');document.getElementById('moveStatusSelect').value=(b&&b.journal&&b.journal.finished)?'finished':'reading';document.getElementById('moveToShelfModal').classList.add('open');});
+document.getElementById('moveToShelfForm').addEventListener('submit',e=>{e.preventDefault();const b=library.find(x=>x.id===currentBookId);if(!b)return;const status=document.getElementById('moveStatusSelect').value;const shelfId=document.getElementById('moveShelfSelect').value;const shelfBook={id:'b-'+Date.now(),title:b.title,author:b.author||'',series:b.series||'',genre:b.genre||'',pages:b.pages||'',status,shelfId,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),coverUrl:cleanCoverUrl(b.coverUrl||''),spineUrl:cleanCoverUrl(b.spineUrl||''),backCoverUrl:cleanCoverUrl(b.backCoverUrl||''),notes:b.isbn?'ISBN: '+b.isbn:'',pose:'stand',x:null,y:0};state.books.push(shelfBook);saveState();syncFinishedStatusToLibrary(shelfBook);updateStats();renderBookcase();renderJar();document.getElementById('moveToShelfModal').classList.remove('open');document.getElementById('bookDetailModal').classList.remove('open');showToast('Поставлена на полку');});
+document.getElementById('detailDeleteBtn').addEventListener('click',()=>{if(confirm('Удалить эту книгу из библиотеки?')){library=library.filter(b=>b.id!==currentBookId);saveLibrary();renderLibrary();renderJar();document.getElementById('bookDetailModal').classList.remove('open');showToast('Удалено');}});
+document.getElementById('detailSearchBtn').addEventListener('click',async()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;showToast('Ищу обложку...');const r=await findCover(b);if(r.url){b.coverUrl=r.url;saveLibrary();renderLibrary();renderJar();renderDetailSideImage(b);showToast('Обложка найдена');}else showToast('Не найдено');});
+document.getElementById('editBookBtn').addEventListener('click',()=>{const b=state.books.find(x=>x.id===currentBookId);if(b){document.getElementById('bookActionModal').classList.remove('open');openBookForm(b);}});
+document.getElementById('deleteBookBtn').addEventListener('click',()=>{if(confirm('Удалить эту книгу с полки?')){const removed=state.books.find(b=>b.id===currentBookId);state.books=state.books.filter(b=>b.id!==currentBookId);saveState();if(removed&&removed.status==='finished')syncFinishedStatusToLibrary({...removed,status:'want'});updateStats();renderBookcase();renderJar();document.getElementById('bookActionModal').classList.remove('open');showToast('Убрана с полки');}});
+document.getElementById('poseToggleBtn').addEventListener('click',()=>document.getElementById('poseOptions').classList.toggle('open'));
+document.getElementById('poseOptions').addEventListener('click',e=>{const chip=e.target.closest('.pose-chip');if(!chip)return;setBookPose(currentBookId,chip.dataset.pose);document.getElementById('bookActionModal').classList.remove('open');});
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('bookIdInput').value;const payload={id:id||'b-'+Date.now(),title:document.getElementById('titleInput').value.trim(),author:document.getElementById('authorInput').value.trim(),series:document.getElementById('seriesInput').value.trim(),genre:document.getElementById('genreInput').value.trim(),pages:document.getElementById('pagesInput').value,status:document.getElementById('statusInput').value,shelfId:document.getElementById('shelfSelect').value,color:'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0'),coverUrl:cleanCoverUrl(document.getElementById('coverUrlInput').value.trim()),spineUrl:cleanCoverUrl(document.getElementById('spineUrlInput').value.trim()),backCoverUrl:cleanCoverUrl(document.getElementById('backCoverUrlInput').value.trim()),notes:document.getElementById('notesInput').value.trim(),pose:'stand',x:null,y:0};if(id){const idx=state.books.findIndex(b=>b.id===id);if(idx!==-1){payload.pose=normalizePose(state.books[idx].pose);payload.x=state.books[idx].x;payload.y=state.books[idx].y;state.books[idx]=payload;}}else state.books.push(payload);saveState();syncFinishedStatusToLibrary(payload);updateStats();renderBookcase();renderLibrary();renderJar();document.getElementById('bookFormModal').classList.remove('open');showToast('Сохранено');});
+document.getElementById('addShelfBtn').addEventListener('click',()=>{const n=prompt('✦ Назовите новую полку:');if(!n||!n.trim())return;state.shelves.push({id:'shelf-'+Date.now(),title:n.trim(),tags:[n.trim().split('•')[0].trim()]});saveState();renderBookcase();showToast('Полка добавлена');});
+document.getElementById('librarySearch').addEventListener('input',e=>{librarySearchQuery=e.target.value;renderLibrary();});
+const bc=document.getElementById('bookcase');
+bc.addEventListener('click',e=>{const mb=e.target.closest('.reorder-mini-btn');if(mb){e.stopPropagation();moveBook(mb.dataset.id,mb.dataset.move);return;}if(reorderMode)return;if(suppressClick){suppressClick=false;return;}const be=e.target.closest('.shelf-book');if(!be)return;cyclePose(be.dataset.bookId);});
+bc.addEventListener('mousedown',pressStart);bc.addEventListener('touchstart',pressStart,{passive:true});
+document.addEventListener('mousemove',pressMove);document.addEventListener('touchmove',pressMove,{passive:false});
+document.addEventListener('mouseup',pressEnd);document.addEventListener('touchend',pressEnd);document.addEventListener('touchcancel',pressEnd);
+document.getElementById('welcomeWoodRow').addEventListener('click',e=>{const b=e.target.closest('.wood-option');if(!b||!WOOD_PALETTES[b.dataset.wood])return;settings.wood=b.dataset.wood;saveSettings();applyWoodStyle();});
+document.getElementById('themePills').addEventListener('click',e=>{const p=e.target.closest('.theme-pill');if(!p)return;settings.theme=p.dataset.mode;saveSettings();applyTheme(true);});
+window.addEventListener('resize',()=>{if(activeTab==='shelf')paintContactShadows(document.getElementById('bookcase'));});
+applyTheme(true);applyWoodStyle();updateStats();setInterval(()=>applyTheme(false),60000);
+</script>
+</body>
+</html>
