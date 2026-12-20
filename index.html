@@ -70,23 +70,17 @@ input,select,textarea{font-family:inherit;}
 .time-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(20,14,22,0.55);border:1px solid rgba(201,162,94,0.26);color:var(--gold);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;backdrop-filter:blur(8px);}
 .clock-pill{font-size:12px;color:var(--text-muted);font-variant-numeric:tabular-nums;background:rgba(20,14,22,0.48);border:1px solid var(--border-subtle);padding:6px 11px;border-radius:999px;backdrop-filter:blur(8px);}
 .welcome-hero{position:relative;z-index:2;max-width:540px;margin:auto;text-align:center;padding:22px 14px;transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .25s ease-out;}
-.welcome-frame{position:relative;border:1px solid rgba(201,162,94,0.22);border-radius:22px;padding:22px 16px 18px;background:linear-gradient(180deg,rgba(24,11,16,0.58),rgba(10,7,11,0.76));box-shadow:0 24px 60px rgba(0,0,0,0.65),inset 0 0 40px rgba(166,38,59,0.12);}
+.welcome-frame{position:relative;border:1px solid rgba(201,162,94,0.22);border-radius:22px;padding:24px 16px 20px;background:linear-gradient(180deg,rgba(24,11,16,0.58),rgba(10,7,11,0.76));box-shadow:0 24px 60px rgba(0,0,0,0.65),inset 0 0 40px rgba(166,38,59,0.12);}
 .welcome-frame::before,.welcome-frame::after{content:"✦";position:absolute;color:var(--gold);font-size:12px;opacity:.75;}
 .welcome-frame::before{top:10px;left:14px;}
 .welcome-frame::after{bottom:10px;right:14px;}
 .wax-seal{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c8334b,#6d1222 72%,#3d0710);border:1px solid rgba(235,196,125,0.45);box-shadow:0 8px 24px rgba(166,38,59,0.45),inset 0 0 10px rgba(0,0,0,0.5);color:#f6dfc2;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;font-weight:700;}
 .welcome-vow{font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:rgba(232,190,198,0.72);margin-bottom:8px;}
-.welcome-greeting{margin:0 0 14px;font-size:clamp(34px,8.6vw,52px);font-weight:600;line-height:1.02;color:var(--text-main);text-shadow:0 10px 34px rgba(0,0,0,0.75);}
+.welcome-greeting{margin:0 0 16px;font-size:clamp(34px,8.6vw,52px);font-weight:600;line-height:1.02;color:var(--text-main);text-shadow:0 10px 34px rgba(0,0,0,0.75);}
 .welcome-greeting span{display:block;font-style:italic;color:var(--crimson-bright);}
-.mood-strip{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
-.mood-chip{padding:5px 10px;border-radius:999px;border:1px solid rgba(201,162,94,0.22);background:rgba(26,12,18,0.65);color:var(--text-muted);font-size:11px;transition:all .18s;}
-.mood-chip.active{border-color:var(--crimson-bright);background:rgba(166,38,59,0.26);color:#ffdce3;}
-.quote-box{position:relative;margin:0 auto 16px;max-width:460px;padding:12px 36px 12px 14px;border-top:1px solid rgba(201,162,94,0.24);border-bottom:1px solid rgba(201,162,94,0.24);background:rgba(14,10,16,0.38);border-radius:10px;}
-.welcome-quote{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,4.2vw,21px);line-height:1.4;color:rgba(243,236,232,0.95);}
+.quote-box{position:relative;margin:0 auto 18px;max-width:460px;padding:14px 38px 14px 16px;border-top:1px solid rgba(201,162,94,0.24);border-bottom:1px solid rgba(201,162,94,0.24);background:rgba(14,10,16,0.38);border-radius:10px;}
+.welcome-quote{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(18px,4.4vw,22px);line-height:1.42;color:rgba(243,236,232,0.95);}
 .quote-reroll{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1px solid rgba(201,162,94,0.3);color:var(--gold);font-size:14px;display:grid;place-items:center;background:rgba(24,19,21,0.75);}
-.spine-preview-strip{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;padding:8px 12px;border-radius:12px;background:rgba(12,8,12,0.62);border:1px solid rgba(201,162,94,0.16);}
-.demo-spine{width:28px;height:66px;border-radius:2px 4px 4px 2px;background:linear-gradient(90deg,rgba(0,0,0,0.65),rgba(255,255,255,0.08),rgba(0,0,0,0.55)),linear-gradient(180deg,#5b1322,#280810);border:1px solid rgba(201,162,94,0.45);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Cormorant Garamond',serif;font-size:10px;color:#f4e3c1;letter-spacing:.08em;}
-.demo-plank{flex:1;max-width:220px;height:14px;border-radius:3px;background:linear-gradient(180deg,var(--plank-top),var(--plank-dark));box-shadow:0 6px 14px rgba(0,0,0,0.7);}
 .cabinet-picker-card{text-align:left;background:rgba(18,12,20,0.68);border:1px solid rgba(201,162,94,0.20);border-radius:var(--radius-lg);padding:13px;margin-bottom:14px;backdrop-filter:blur(10px);}
 .picker-section-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
 .wood-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
@@ -269,7 +263,7 @@ input,select,textarea{font-family:inherit;}
 .debug-close{position:absolute;top:8px;right:12px;color:#fff;font-size:18px;}
 </style>
 </head>
-<body data-theme="night" data-wood="oak" data-mood="velvet">
+<body data-theme="night" data-wood="oak">
 <section class="welcome-screen" id="welcomeScreen">
   <canvas id="dustCanvas"></canvas>
   <div class="welcome-top">
@@ -281,18 +275,9 @@ input,select,textarea{font-family:inherit;}
       <div class="wax-seal">N</div>
       <div class="welcome-vow">Вход только по собственному желанию</div>
       <h1 class="welcome-greeting"><span id="greetingTitle">Доброй ночи</span> в Nocturne Shelf</h1>
-      <div class="mood-strip" id="moodStrip">
-        <button type="button" class="mood-chip active" data-mood="velvet">🥀 Бархатный шёпот</button>
-        <button type="button" class="mood-chip" data-mood="oath">🕯 Клятва у камина</button>
-        <button type="button" class="mood-chip" data-mood="rain">🌧 Дождь за стеклом</button>
-      </div>
       <div class="quote-box">
         <blockquote class="welcome-quote" id="welcomeQuote"></blockquote>
         <button type="button" class="quote-reroll" id="rerollQuoteBtn" title="Другая цитата">↻</button>
-      </div>
-      <div class="spine-preview-strip">
-        <div class="demo-spine">NOCTURNE</div>
-        <div class="demo-plank"></div>
       </div>
       <div class="cabinet-picker-card" id="firstTimeWoodCard">
         <div class="picker-section-title"><span>Цвет дерева полок</span><span id="selectedWoodLabel">Тёплый дуб</span></div>
@@ -568,37 +553,53 @@ input,select,textarea{font-family:inherit;}
 
 <div class="toast" id="toast"></div>
 <script>
-const STORAGE_KEY='nocturne_shelf_v31';
-const SETTINGS_KEY='nocturne_settings_v31';
-const LIBRARY_KEY='nocturne_library_v16';
+const STORAGE_KEY='nocturne_shelf_v32';
+const SETTINGS_KEY='nocturne_settings_v32';
+const LIBRARY_KEY='nocturne_library_v17';
+const LEGACY_STATE_KEYS=['nocturne_shelf_v31','nocturne_shelf_v30'];
+const LEGACY_SETTINGS_KEYS=['nocturne_settings_v31','nocturne_settings_v30'];
+const LEGACY_LIBRARY_KEYS=['nocturne_library_v16','nocturne_library_v15'];
 const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези',tags:[]}],books:[]};
-const DEFAULT_SETTINGS={wood:'oak',theme:'auto',mood:'velvet',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false};
+const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false};
 const WOOD_PALETTES={oak:'Тёплый дуб',walnut:'Тёмный орех',ebony:'Эбеновое дерево',ash:'Ясень',mahogany:'Красное дерево',cherry:'Вишня'};
 const POSES=['stand','pages','back','lie-spine','lean-left','lean-right'];
 const POSE_LABELS={stand:'Корешками',pages:'Обложкой',back:'Задней стороной','lie-spine':'Горизонтально','lean-left':'Наклон 20° влево','lean-right':'Наклон 20° вправо'};
 const FAIRY_COLORS={amber:'🕯 Янтарный','warm-white':'🤍 Тёплый белый',ruby:'🔴 Рубиновый','stained-glass':'💎 Витраж',off:'⚫ Выключено'};
 const FAIRY_MODES={steady:'● Постоянно',breath:'~ Дыхание',twinkle:'✦ Мерцание',wave:'〰 Волна',candle:'🕯 Свеча'};
-const MOOD_QUOTES={
-  velvet:[
-    '«Он не пытался стать для неё спасением — он просто сделал так, чтобы ей больше не от кого было спасаться».',
+const QUOTES={
+  morning:[
+    '«Если она — тот самый свет, ради которого стоит просыпаться, я готов забыть, как красиво звучит ночь».',
+    '«Самые тихие рассветы случаются после самых безрассудных ночей».'
+  ],
+  day:[
     '«Самая опасная нежность — та, в которой ты сама не замечаешь, как перестаёшь сопротивляться».',
     '«Порой самое красивое в человеке — это та часть его души, которую он прячет от солнечного света».'
   ],
-  oath:[
-    '«Некоторые проклятия выглядят настолько притягательно, что ты добровольно произносишь их вслух».',
-    '«Для всего мира он был чудовищем, и только она знала, как нежно он умеет держать то, что считает своим».',
-    '«Если она — тот самый свет, ради которого стоит просыпаться, я готов забыть, как красиво звучит ночь».'
-  ],
-  rain:[
+  evening:[
     '«Не всякое падение ведёт в бездну; порой это единственный способ оказаться в его руках».',
-    '«Тьма не обязательно хочет тебя сломать — иногда она просто хочет, чтобы ты перестала её бояться».',
-    '«Самые тихие рассветы случаются после самых безрассудных ночей».'
+    '«Тьма не обязательно хочет тебя сломать — иногда она просто хочет, чтобы ты перестала её бояться».'
+  ],
+  night:[
+    '«Он не пытался стать для неё спасением — он просто сделал так, чтобы ей больше не от кого было спасаться».',
+    '«Некоторые проклятия выглядят настолько притягательно, что ты добровольно произносишь их вслух».'
   ]
 };
+
+function migrateKey(targetKey, legacyKeys){
+  if(localStorage.getItem(targetKey))return;
+  for(const k of legacyKeys){
+    const raw=localStorage.getItem(k);
+    if(raw){localStorage.setItem(targetKey,raw);break;}
+  }
+}
+migrateKey(STORAGE_KEY,LEGACY_STATE_KEYS);
+migrateKey(SETTINGS_KEY,LEGACY_SETTINGS_KEYS);
+migrateKey(LIBRARY_KEY,LEGACY_LIBRARY_KEYS);
+
 let state=loadState();let settings=loadSettings();let library=loadLibrary();
 let activeTab='shelf';let longPressTimer=null;let suppressClick=false;
 let currentBookId=null;let currentDetailSide='cover';let reorderMode=false;let drag=null;
-let librarySearchQuery='';let coversRunning=false;let coversStopped=false;let googleRateLimitedUntil=0;
+let librarySearchQuery='';let coversRunning=false;let coversStopped=false;let googleRateLimitedUntil=0;let lastQuoteTheme=null;
 
 function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);if(!r)return structuredClone(DEFAULT_STATE);const p=JSON.parse(r);return p.shelves&&p.books?p:structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}}
 function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
@@ -674,10 +675,9 @@ function toggleInlineUrlEditor(){
 }
 
 function applyWoodStyle(){document.body.dataset.wood=settings.wood||'oak';document.querySelectorAll('#welcomeWoodRow .wood-option').forEach(b=>b.classList.toggle('active',b.dataset.wood===settings.wood));const l=document.getElementById('selectedWoodLabel');if(l)l.textContent=WOOD_PALETTES[settings.wood]||'Тёплый дуб';const card=document.getElementById('firstTimeWoodCard');if(card)card.classList.toggle('hidden',!!settings.woodChosen);}
-function applyMood(forceQuote=false){const mood=settings.mood||'velvet';document.body.dataset.mood=mood;document.querySelectorAll('#moodStrip .mood-chip').forEach(c=>c.classList.toggle('active',c.dataset.mood===mood));if(forceQuote){const pool=MOOD_QUOTES[mood]||MOOD_QUOTES.velvet;const qe=document.getElementById('welcomeQuote');if(qe)qe.textContent=pool[Math.floor(Math.random()*pool.length)];}}
-function applyTheme(forceQuote=false){const theme=settings.theme==='auto'?detectTimePeriod():settings.theme;document.body.dataset.theme=theme;const h=new Date().getHours();let g='Доброй ночи';if(h>=5&&h<12)g='Доброе утро';else if(h>=12&&h<17)g='Добрый день';else if(h>=17&&h<23)g='Добрый вечер';const ge=document.getElementById('greetingTitle');if(ge)ge.textContent=g;const labels={morning:'🌫 Утренний туман',day:'🕯 Сумрак библиотеки',evening:'🥀 Багровые сумерки',night:'☾ Полночь в кабинете'};const be=document.getElementById('timePeriodBadge');if(be)be.textContent=labels[theme]||'☾ Полночь в кабинете';const now=new Date();const ce=document.getElementById('liveClock');if(ce)ce.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');document.querySelectorAll('#themePills .theme-pill').forEach(b=>b.classList.toggle('active',b.dataset.mode===settings.theme));applyMood(forceQuote);}
+function applyTheme(forceQuote=false){const theme=settings.theme==='auto'?detectTimePeriod():settings.theme;document.body.dataset.theme=theme;const h=new Date().getHours();let g='Доброй ночи';if(h>=5&&h<12)g='Доброе утро';else if(h>=12&&h<17)g='Добрый день';else if(h>=17&&h<23)g='Добрый вечер';const ge=document.getElementById('greetingTitle');if(ge)ge.textContent=g;const labels={morning:'🌫 Утренний туман',day:'🕯 Сумрак библиотеки',evening:'🥀 Багровые сумерки',night:'☾ Полночь в кабинете'};const be=document.getElementById('timePeriodBadge');if(be)be.textContent=labels[theme]||'☾ Полночь в кабинете';const now=new Date();const ce=document.getElementById('liveClock');if(ce)ce.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');document.querySelectorAll('#themePills .theme-pill').forEach(b=>b.classList.toggle('active',b.dataset.mode===settings.theme));if(forceQuote||lastQuoteTheme!==theme){const pool=QUOTES[theme]||QUOTES.night;const qe=document.getElementById('welcomeQuote');if(qe)qe.textContent=pool[Math.floor(Math.random()*pool.length)];lastQuoteTheme=theme;}}
 function updateStats(){document.getElementById('menuTotalCount').textContent=state.books.length;document.getElementById('menuReadingCount').textContent=state.books.filter(b=>b.status==='reading').length;document.getElementById('menuFinishedCount').textContent=state.books.filter(b=>b.status==='finished').length;}
-function updateScrollTopBtn(){const btn=document.getElementById('scrollTopBtn');if(btn)btn.classList.toggle('show',activeTab==='library'&&window.scrollY>320);}
+function updateScrollTopBtn(){const btn=document.getElementById('scrollTopBtn');if(!btn)return;btn.classList.toggle('show',activeTab==='library'&&window.scrollY>320);}
 function paintContactShadows(root){root.querySelectorAll('.shelf-unit').forEach(unit=>{const row=unit.querySelector('.shelf-row');const top=unit.querySelector('.shelf-plank-top');if(!row||!top)return;top.querySelectorAll('.contact-shadow').forEach(s=>s.remove());row.querySelectorAll('.shelf-book').forEach(b=>{if((parseInt(b.style.bottom,10)||0)>6)return;const s=document.createElement('div');s.className='contact-shadow';s.style.left=Math.max(0,b.offsetLeft-6)+'px';s.style.width=b.offsetWidth+'px';top.appendChild(s);});});}
 function getBookImageForPose(book,pose){if(pose==='pages')return book.coverUrl||'';if(pose==='back')return book.backCoverUrl||book.coverUrl||'';return book.spineUrl||'';}
 function makeBookEl(book){const pose=normalizePose(book.pose);const el=document.createElement('div');el.className='shelf-book pose-'+pose;el.dataset.bookId=book.id;const sz=bookDimensions(book);el.style.width=sz.width+'px';el.style.height=sz.height+'px';el.style.left=(book.x||0)+'px';el.style.bottom=(book.y||0)+'px';const sc=escapeHtml(book.color||'#2a1c22');const rawUrl=getBookImageForPose(book,pose);const url=rawUrl&&rawUrl.indexOf('http')===0?rawUrl:'';const fallback='<div class="book-spine-fallback" style="--book-accent:'+sc+'"><span class="book-spine-title">'+escapeHtml(book.title)+'</span><span class="book-spine-gold"></span><span class="book-spine-author">'+escapeHtml(book.author||'')+'</span></div>';const inner=url?'<img src="'+escapeHtml(url)+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';"><div class="book-spine-fallback" style="display:none;--book-accent:'+sc+'"><span class="book-spine-title">'+escapeHtml(book.title)+'</span><span class="book-spine-gold"></span><span class="book-spine-author">'+escapeHtml(book.author||'')+'</span></div>':fallback;el.innerHTML='<div class="book-visual" style="--book-accent:'+sc+'">'+inner+'</div>';if(reorderMode){const c=document.createElement('div');c.className='reorder-controls';c.innerHTML='<button type="button" class="reorder-mini-btn" data-move="left" data-id="'+book.id+'">‹</button><button type="button" class="reorder-mini-btn" data-move="right" data-id="'+book.id+'">›</button>';el.appendChild(c);}return el;}
@@ -695,7 +695,6 @@ function openBookForm(book){document.getElementById('formModalTitle').textConten
 function openBookActionModal(id){const b=state.books.find(x=>x.id===id);if(!b)return;currentBookId=id;document.getElementById('actionModalTitle').textContent=b.title;const cur=normalizePose(b.pose);document.querySelectorAll('#poseOptions .pose-chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.pose===cur));document.getElementById('poseOptions').classList.remove('open');document.getElementById('bookActionModal').classList.add('open');}
 async function showSearchResults(query,resultsContainerId,formId){const container=document.getElementById(resultsContainerId);if(!container)return;container.innerHTML='<div style="padding:16px;text-align:center;color:var(--text-muted);">Ищу...</div>';container.classList.remove('hidden');const results=await searchBooks(query);if(!results.length){container.innerHTML='<div style="padding:16px;text-align:center;color:var(--text-dim);">Ничего не найдено</div>';return;}container.innerHTML=results.map((r,i)=>`<div class="search-result-item" data-index="${i}"><img class="search-result-cover" src="${escapeHtml(r.coverUrl||'')}" alt=""><div class="search-result-info"><div class="search-result-title">${escapeHtml(r.title)}</div><div class="search-result-author">${escapeHtml(r.authors||'—')}</div></div></div>`).join('');container.querySelectorAll('.search-result-item').forEach((el,i)=>el.addEventListener('click',()=>{const book=results[i];if(formId==='bookForm'){document.getElementById('titleInput').value=book.title;document.getElementById('authorInput').value=book.authors;document.getElementById('genreInput').value=book.genre;document.getElementById('pagesInput').value=book.pages;document.getElementById('coverUrlInput').value=book.coverUrl;document.getElementById('notesInput').value=book.isbn?'ISBN: '+book.isbn:'';}else{document.getElementById('libTitle').value=book.title;document.getElementById('libAuthor').value=book.authors;document.getElementById('libGenre').value=book.genre;document.getElementById('libPages').value=book.pages;document.getElementById('libCoverUrl').value=book.coverUrl;document.getElementById('libISBN').value=book.isbn;document.getElementById('libYear').value=book.year;document.getElementById('libPublisher').value=book.publisher;}container.classList.add('hidden');showToast('Данные подставлены');}));}
 
-/* Надёжная вставка/очистка URL */
 document.addEventListener('click',async e=>{
   const pBtn=e.target.closest('[data-paste]');
   if(pBtn){
@@ -758,8 +757,7 @@ document.addEventListener('click',async e=>{
   }
 })();
 
-document.getElementById('moodStrip').addEventListener('click',e=>{const c=e.target.closest('.mood-chip');if(!c)return;settings.mood=c.dataset.mood;saveSettings();applyMood(true);});
-document.getElementById('rerollQuoteBtn').addEventListener('click',()=>applyMood(true));
+document.getElementById('rerollQuoteBtn').addEventListener('click',()=>applyTheme(true));
 document.getElementById('enterShelfBtn').addEventListener('click',()=>{if(!settings.woodChosen){settings.woodChosen=true;saveSettings();applyWoodStyle();}document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');applyTheme();applyWoodStyle();renderBookcase();updateScrollTopBtn();});
 document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.view-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');activeTab=tab.dataset.tab;document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));document.getElementById(activeTab+'Panel').classList.remove('hidden');if(activeTab==='settings')renderSettings();if(activeTab==='library')renderLibrary();updateScrollTopBtn();}));
 document.getElementById('scrollTopBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
