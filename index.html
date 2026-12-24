@@ -115,12 +115,13 @@ input,select,textarea{font-family:inherit;}
 .page-input{width:88px;background:rgba(10,7,9,0.65);border:1px solid var(--border-subtle);border-radius:9px;padding:7px 10px;color:var(--text-main);font-size:13px;outline:none;}
 .mini-chip{padding:7px 10px;border-radius:999px;background:rgba(207,167,100,0.1);border:1px solid rgba(207,167,100,0.28);font-size:12px;color:var(--gold);}
 
-/* Chest + анимация самой картинки открытого сундука */
-.chest-section{position:relative;overflow:hidden;border-radius:24px;padding:18px 14px 20px;background:radial-gradient(ellipse 75% 65% at 50% 35%,rgba(242,190,107,0.11),rgba(116,25,40,0.18) 45%,rgba(10,7,9,0.96) 80%);border:1px solid rgba(207,167,100,0.32);box-shadow:0 22px 54px rgba(0,0,0,0.65);}
+/* Chest + кроп-спрайты из chest_open.jpeg */
+.chest-section{position:relative;overflow:visible;border-radius:24px;padding:18px 14px 20px;background:radial-gradient(ellipse 75% 65% at 50% 35%,rgba(242,190,107,0.11),rgba(116,25,40,0.18) 45%,rgba(10,7,9,0.96) 80%);border:1px solid rgba(207,167,100,0.32);box-shadow:0 22px 54px rgba(0,0,0,0.65);}
 .chest-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 10px;}
-.chest-art-wrap{position:relative;width:min(420px,100%);aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,0.8),0 0 0 1px rgba(207,167,100,0.32);background:#120a08;transition:transform .35s cubic-bezier(0.22,1,0.36,1);}
+.chest-art-wrap{position:relative;width:min(420px,100%);aspect-ratio:4/3;border-radius:18px;overflow:visible;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,0.8),0 0 0 1px rgba(207,167,100,0.32);background:#120a08;transition:transform .35s cubic-bezier(0.22,1,0.36,1);}
 .chest-art-wrap:hover{transform:translateY(-2px) scale(1.01);}
 
+.chest-img-container{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;}
 .chest-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 62%;will-change:transform,opacity,filter;transition:opacity .55s ease;}
 .chest-img.closed-state{z-index:1;opacity:1;}
 .chest-img.open-state{z-index:2;opacity:0;pointer-events:none;}
@@ -130,22 +131,35 @@ input,select,textarea{font-family:inherit;}
 .chest-section.opening .chest-img.open-state,
 .chest-section.settled .chest-img.open-state{opacity:1;}
 
-.chest-section.opening .chest-img.open-state{animation:chestImageBurst 1.45s cubic-bezier(0.22,1,0.36,1) forwards;}
-.chest-section.settled .chest-img.open-state{animation:chestImageFloat 4.8s ease-in-out infinite;}
+.chest-section.opening .chest-img.open-state{animation:none;}
+.chest-section.settled.breathing .chest-img.open-state{animation:chestImageFloat 4.8s ease-in-out infinite;}
 
-@keyframes chestImageBurst{
-  0%{transform:scale(0.92) translateY(14px);filter:brightness(0.75) contrast(1.05) saturate(0.95);}
-  28%{transform:scale(1.09) translateY(-10px);filter:brightness(1.28) contrast(1.12) saturate(1.18);}
-  65%{transform:scale(1.04) translateY(-4px);filter:brightness(1.12) contrast(1.06) saturate(1.08);}
-  100%{transform:scale(1) translateY(0);filter:brightness(1) contrast(1) saturate(1);}
-}
 @keyframes chestImageFloat{
   0%,100%{transform:scale(1) translateY(0);}
   50%{transform:scale(1.028) translateY(-4px);}
 }
 
+.chest-sprites-layer{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .35s ease;}
+.chest-section.opening .chest-sprites-layer,
+.chest-section.settled .chest-sprites-layer{opacity:1;}
+
+.letter-sprite{
+  position:absolute;border-radius:6px;
+  background-image:var(--chest-open-url,url('./chest_open.jpeg'));
+  background-repeat:no-repeat;
+  box-shadow:0 10px 24px rgba(0,0,0,0.55);
+  will-change:transform,opacity;
+}
+.chest-section.settled.breathing .letter-sprite{
+  animation:spriteFloat var(--dur,4.2s) ease-in-out var(--delay,0s) infinite;
+}
+@keyframes spriteFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg);}
+  50%{transform:translate3d(var(--dx,6px),var(--dy,-10px),0) rotate(var(--rot,4deg));}
+}
+
 .chest-fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:radial-gradient(circle at 50% 55%,rgba(242,190,107,0.22),rgba(36,18,14,0.95) 68%);border-radius:18px;z-index:0;}
-.chest-art-wrap.img-failed .chest-fallback{display:flex;}
+.chest-img-container.img-failed .chest-fallback{display:flex;}
 .chest-art-vignette{position:absolute;inset:0;pointer-events:none;border-radius:18px;background:radial-gradient(circle at 50% 52%,transparent 42%,rgba(8,5,7,0.65) 100%);z-index:3;}
 .chest-keyhole-glow{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,216,130,0.9) 0%,rgba(242,162,72,0.45) 42%,transparent 72%);filter:blur(8px);opacity:0.6;animation:keyPulse 2.8s ease-in-out infinite;z-index:4;}
 @keyframes keyPulse{0%,100%{opacity:0.45;transform:translate(-50%,-50%) scale(0.9);}50%{opacity:0.9;transform:translate(-50%,-50%) scale(1.2);}}
@@ -437,15 +451,18 @@ input,select,textarea{font-family:inherit;}
           </div>
           <div class="chest-stage">
             <div class="chest-art-wrap" id="chestBox" role="button" tabindex="0" aria-label="Открыть древний сундук">
-              <img id="chestImgClosed" class="chest-img closed-state" src="./chest.jpg" alt="Закрытый сундук" />
-              <img id="chestImgOpen" class="chest-img open-state" src="./chest_open.jpeg" alt="Открытый сундук с письмами" />
-              <div class="chest-fallback">
-                <div class="wax-seal" style="margin:0;">🗝</div>
-                <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber);">Древний сундук</div>
-                <div style="font-size:11.5px;color:var(--text-muted);">Коснись, чтобы открыть</div>
+              <div class="chest-img-container" id="chestImgContainer">
+                <img id="chestImgClosed" class="chest-img closed-state" src="./chest.jpg" alt="Закрытый сундук" />
+                <img id="chestImgOpen" class="chest-img open-state" src="./chest_open.jpeg" alt="Открытый сундук с письмами" />
+                <div class="chest-fallback">
+                  <div class="wax-seal" style="margin:0;">🗝</div>
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber);">Древний сундук</div>
+                  <div style="font-size:11.5px;color:var(--text-muted);">Коснись, чтобы открыть</div>
+                </div>
+                <div class="chest-art-vignette"></div>
+                <div class="chest-keyhole-glow"></div>
               </div>
-              <div class="chest-art-vignette"></div>
-              <div class="chest-keyhole-glow"></div>
+              <div class="chest-sprites-layer" id="chestSpritesLayer" aria-hidden="true"></div>
             </div>
             <div class="chest-hint" id="chestHint">Коснись сундука — он откроется и подарит три письма</div>
           </div>
@@ -614,6 +631,13 @@ input,select,textarea{font-family:inherit;}
 <script>
 const CHEST_CLOSED_CANDIDATES=['./chest.jpg','./bd57c77e43bf9f208a3ed27faaad3bfa.jpg'];
 const CHEST_OPEN_CANDIDATES=['./chest_open.jpeg','./chest_open.jpg','./74ac9dd269c8.jpg'];
+const CHEST_LETTER_CROPS=[
+  {x:56,y:14,w:12,h:15,tx:-18,ty:-26,rot:-10,dur:'3.9s',delay:'0s'},
+  {x:69,y:12,w:13,h:16,tx:14,ty:-34,rot:8,dur:'4.4s',delay:'0.2s'},
+  {x:63,y:31,w:12,h:15,tx:22,ty:-18,rot:12,dur:'4.1s',delay:'0.35s'},
+  {x:78,y:36,w:13,h:16,tx:28,ty:-12,rot:-6,dur:'4.7s',delay:'0.15s'},
+  {x:52,y:42,w:11,h:14,tx:-12,ty:-14,rot:-8,dur:'3.7s',delay:'0.5s'}
+];
 const STORAGE_KEY='nocturne_shelf_v44';
 const SETTINGS_KEY='nocturne_settings_v44';
 const LIBRARY_KEY='nocturne_library_v24';
@@ -634,12 +658,12 @@ const WAX_META=[{wax:'crimson',label:'Рубиновый воск'},{wax:'gold',
 (function initChestArt(){
   const imgClosed=document.getElementById('chestImgClosed');
   const imgOpen=document.getElementById('chestImgOpen');
-  const wrap=document.getElementById('chestBox');
-  if(!imgClosed||!imgOpen||!wrap)return;
+  const container=document.getElementById('chestImgContainer');
+  if(!imgClosed||!imgOpen||!container)return;
 
   let iC=0,iO=0;
   const tryNextClosed=()=>{
-    if(iC>=CHEST_CLOSED_CANDIDATES.length){wrap.classList.add('img-failed');imgClosed.style.opacity='0';return;}
+    if(iC>=CHEST_CLOSED_CANDIDATES.length){container.classList.add('img-failed');imgClosed.style.opacity='0';return;}
     imgClosed.src=CHEST_CLOSED_CANDIDATES[iC++];
   };
   const tryNextOpen=()=>{
@@ -783,16 +807,67 @@ function renderCurrentRead(){
 
 function animateChestOpenImage(){
   const openImg=document.getElementById('chestImgOpen');
-  if(!openImg||!openImg.animate)return;
+  if(!openImg)return Promise.resolve();
   openImg.getAnimations().forEach(a=>a.cancel());
-  openImg.animate(
+  if(!openImg.animate)return Promise.resolve();
+
+  const anim=openImg.animate(
     [
       {transform:'scale(0.92) translateY(14px)',filter:'brightness(0.75) contrast(1.05) saturate(0.95)'},
       {transform:'scale(1.09) translateY(-10px)',filter:'brightness(1.28) contrast(1.12) saturate(1.18)'},
       {transform:'scale(1) translateY(0)',filter:'brightness(1) contrast(1) saturate(1)'}
     ],
-    {duration:1400,easing:'cubic-bezier(0.22,1,0.36,1)'}
+    {duration:1350,easing:'cubic-bezier(0.22,1,0.36,1)',fill:'forwards'}
   );
+  return anim.finished.catch(()=>{});
+}
+
+function buildChestLetterSprites(){
+  const layer=document.getElementById('chestSpritesLayer');
+  const openImg=document.getElementById('chestImgOpen');
+  if(!layer)return[];
+
+  const src=openImg?.currentSrc||openImg?.src||'./chest_open.jpeg';
+  layer.style.setProperty('--chest-open-url',`url("${src}")`);
+  layer.innerHTML='';
+
+  return CHEST_LETTER_CROPS.map(c=>{
+    const el=document.createElement('div');
+    el.className='letter-sprite';
+    el.style.left=`${c.x}%`;
+    el.style.top=`${c.y}%`;
+    el.style.width=`${c.w}%`;
+    el.style.height=`${c.h}%`;
+    const scaleX=100/c.w;
+    el.style.backgroundSize=`${scaleX*100}% auto`;
+    el.style.backgroundPosition=`${(c.x/(100-c.w||1))*100}% ${(c.y/(100-c.h||1))*100}%`;
+    el.style.setProperty('--dx',`${c.tx*0.35}px`);
+    el.style.setProperty('--dy',`${c.ty*0.35}px`);
+    el.style.setProperty('--rot',`${c.rot*0.5}deg`);
+    el.style.setProperty('--dur',c.dur);
+    el.style.setProperty('--delay',c.delay);
+    layer.appendChild(el);
+    return{el,c};
+  });
+}
+
+function animateChestSprites(){
+  const sprites=buildChestLetterSprites();
+  if(!sprites.length)return Promise.resolve();
+
+  const animations=sprites.map(({el,c},i)=>{
+    if(!el.animate)return Promise.resolve();
+    const anim=el.animate(
+      [
+        {transform:'translate3d(-38%,42%,0) scale(0.55) rotate(-18deg)',opacity:0},
+        {transform:`translate3d(${c.tx}px,${c.ty}px,0) scale(1.08) rotate(${c.rot}deg)`,opacity:1,offset:0.72},
+        {transform:'translate3d(0,0,0) scale(1) rotate(0deg)',opacity:1}
+      ],
+      {duration:1250,delay:i*90,easing:'cubic-bezier(0.2,0.9,0.25,1)',fill:'forwards'}
+    );
+    return anim.finished.catch(()=>{});
+  });
+  return Promise.all(animations);
 }
 
 function openChestRitual(){
@@ -810,24 +885,26 @@ function openChestRitual(){
 
   chestBusy=true;
   table.classList.remove('visible');
-  ritual.classList.remove('settled','opening');
+  ritual.classList.remove('settled','breathing','opening');
   void ritual.offsetWidth;
   ritual.classList.add('opening');
-  animateChestOpenImage();
   hint.textContent='Сундук открывается...';
 
   const pool=[...library];
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
   chestLetters=pool.slice(0,3).map((book,idx)=>({book,wax:WAX_META[idx%WAX_META.length],opened:false}));
 
-  setTimeout(()=>{
+  Promise.all([animateChestOpenImage(),animateChestSprites()]).then(()=>{
+    const openImg=document.getElementById('chestImgOpen');
+    if(openImg)openImg.getAnimations().forEach(a=>a.cancel());
+
     ritual.classList.remove('opening');
-    ritual.classList.add('settled');
+    ritual.classList.add('settled','breathing');
     hint.textContent='Три письма на столе — выбери одно, остальные исчезнут';
     renderLettersTable();
     table.classList.add('visible');
     chestBusy=false;
-  },1350);
+  });
 }
 
 function resetChestRitual(){
@@ -836,10 +913,17 @@ function resetChestRitual(){
   spotlightIdx=null;
   chestBusy=false;
   document.getElementById('spotlightBackdrop').classList.remove('show');
+
+  const openImg=document.getElementById('chestImgOpen');
+  if(openImg)openImg.getAnimations().forEach(a=>a.cancel());
+
+  const layer=document.getElementById('chestSpritesLayer');
+  if(layer){layer.querySelectorAll('.letter-sprite').forEach(el=>el.getAnimations().forEach(a=>a.cancel()));layer.innerHTML='';}
+
   const ritual=document.getElementById('chestRitual');
   const table=document.getElementById('lettersTable');
   const hint=document.getElementById('chestHint');
-  if(ritual)ritual.classList.remove('opening','settled');
+  if(ritual)ritual.classList.remove('opening','settled','breathing');
   if(table){table.classList.remove('visible','has-choice');table.innerHTML='';}
   chestLetters=[];
   if(hint)hint.textContent='Коснись сундука — он откроется и подарит три письма';
