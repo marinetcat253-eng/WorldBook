@@ -115,32 +115,43 @@ input,select,textarea{font-family:inherit;}
 .page-input{width:88px;background:rgba(10,7,9,0.65);border:1px solid var(--border-subtle);border-radius:9px;padding:7px 10px;color:var(--text-main);font-size:13px;outline:none;}
 .mini-chip{padding:7px 10px;border-radius:999px;background:rgba(207,167,100,0.1);border:1px solid rgba(207,167,100,0.28);font-size:12px;color:var(--gold);}
 
-/* Chest + Open Animation */
+/* Chest + анимация самой картинки открытого сундука */
 .chest-section{position:relative;overflow:hidden;border-radius:24px;padding:18px 14px 20px;background:radial-gradient(ellipse 75% 65% at 50% 35%,rgba(242,190,107,0.11),rgba(116,25,40,0.18) 45%,rgba(10,7,9,0.96) 80%);border:1px solid rgba(207,167,100,0.32);box-shadow:0 22px 54px rgba(0,0,0,0.65);}
 .chest-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 10px;}
-.chest-art-wrap{position:relative;width:min(380px,100%);aspect-ratio:4/3;border-radius:18px;overflow:visible;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,0.8),0 0 0 1px rgba(207,167,100,0.32);background:radial-gradient(circle at 50% 60%,#3b2016,#120a08);transition:transform .35s cubic-bezier(0.22,1,0.36,1);}
+.chest-art-wrap{position:relative;width:min(420px,100%);aspect-ratio:4/3;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,0.8),0 0 0 1px rgba(207,167,100,0.32);background:#120a08;transition:transform .35s cubic-bezier(0.22,1,0.36,1);}
 .chest-art-wrap:hover{transform:translateY(-2px) scale(1.01);}
 
-.chest-img-container{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;}
-.chest-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s ease, transform .7s cubic-bezier(0.22,1,0.36,1);}
+.chest-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 62%;will-change:transform,opacity,filter;transition:opacity .55s ease;}
 .chest-img.closed-state{z-index:1;opacity:1;}
-.chest-img.open-state{z-index:2;opacity:0;pointer-events:none;transform:scale(1.08);}
+.chest-img.open-state{z-index:2;opacity:0;pointer-events:none;}
 
 .chest-section.opening .chest-img.closed-state,
-.chest-section.settled .chest-img.closed-state{opacity:0;transform:scale(0.95);}
+.chest-section.settled .chest-img.closed-state{opacity:0;}
 .chest-section.opening .chest-img.open-state,
-.chest-section.settled .chest-img.open-state{opacity:1;transform:scale(1);}
+.chest-section.settled .chest-img.open-state{opacity:1;}
+
+.chest-section.opening .chest-img.open-state{animation:chestImageBurst 1.45s cubic-bezier(0.22,1,0.36,1) forwards;}
+.chest-section.settled .chest-img.open-state{animation:chestImageFloat 4.8s ease-in-out infinite;}
+
+@keyframes chestImageBurst{
+  0%{transform:scale(0.92) translateY(14px);filter:brightness(0.75) contrast(1.05) saturate(0.95);}
+  28%{transform:scale(1.09) translateY(-10px);filter:brightness(1.28) contrast(1.12) saturate(1.18);}
+  65%{transform:scale(1.04) translateY(-4px);filter:brightness(1.12) contrast(1.06) saturate(1.08);}
+  100%{transform:scale(1) translateY(0);filter:brightness(1) contrast(1) saturate(1);}
+}
+@keyframes chestImageFloat{
+  0%,100%{transform:scale(1) translateY(0);}
+  50%{transform:scale(1.028) translateY(-4px);}
+}
 
 .chest-fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:radial-gradient(circle at 50% 55%,rgba(242,190,107,0.22),rgba(36,18,14,0.95) 68%);border-radius:18px;z-index:0;}
 .chest-art-wrap.img-failed .chest-fallback{display:flex;}
-.chest-art-vignette{position:absolute;inset:0;pointer-events:none;border-radius:18px;background:radial-gradient(circle at 50% 52%,transparent 40%,rgba(8,5,7,0.68) 100%);z-index:3;}
+.chest-art-vignette{position:absolute;inset:0;pointer-events:none;border-radius:18px;background:radial-gradient(circle at 50% 52%,transparent 42%,rgba(8,5,7,0.65) 100%);z-index:3;}
 .chest-keyhole-glow{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,216,130,0.9) 0%,rgba(242,162,72,0.45) 42%,transparent 72%);filter:blur(8px);opacity:0.6;animation:keyPulse 2.8s ease-in-out infinite;z-index:4;}
 @keyframes keyPulse{0%,100%{opacity:0.45;transform:translate(-50%,-50%) scale(0.9);}50%{opacity:0.9;transform:translate(-50%,-50%) scale(1.2);}}
-
 .chest-section.opening .chest-art-wrap{animation:chestShake 0.55s ease-in-out;}
-.chest-section.opening .chest-keyhole-glow{opacity:1;transform:translate(-50%,-50%) scale(3.2);filter:blur(18px);animation:none;transition:transform .45s ease, opacity .45s ease;}
+.chest-section.opening .chest-keyhole-glow{opacity:1;transform:translate(-50%,-50%) scale(3.2);filter:blur(18px);animation:none;transition:transform .45s ease,opacity .45s ease;}
 .chest-section.settled .chest-keyhole-glow{opacity:0.25;}
-
 @keyframes chestShake{
   0%,100%{transform:rotate(0deg) scale(1);}
   15%{transform:rotate(-2.2deg) scale(1.02);}
@@ -148,35 +159,6 @@ input,select,textarea{font-family:inherit;}
   45%{transform:rotate(-1.5deg) scale(1.02);}
   60%{transform:rotate(1.5deg) scale(1.01);}
   75%{transform:rotate(-0.5deg) scale(1.01);}
-}
-
-/* Вылетающие письма с клапаном и сургучной печатью */
-.flying-letters{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:6;}
-.fly-letter{
-  position:absolute;left:50%;top:48%;width:48px;height:32px;border-radius:2px;
-  background:linear-gradient(155deg,#f3e5cb 0%,#d7be96 65%,#b9986d 100%);
-  border:1px solid rgba(112,72,42,0.55);
-  box-shadow:0 8px 18px rgba(0,0,0,0.72), inset 0 0 8px rgba(130,85,42,0.22);
-  opacity:0;overflow:hidden;
-}
-.fly-letter::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:56%;
-  background:linear-gradient(180deg,rgba(255,248,232,0.85),rgba(196,164,120,0.75));
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  border-bottom:1px solid rgba(112,72,42,0.35);
-}
-.fly-letter::after{
-  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-42%);
-  width:11px;height:11px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#d13347,#7a1220 75%,#45060e);
-  box-shadow:0 2px 4px rgba(0,0,0,0.65);
-}
-.chest-section.opening .fly-letter{animation:flyOut 1.45s cubic-bezier(0.18,0.82,0.28,1) forwards;}
-@keyframes flyOut{
-  0%{opacity:0;transform:translate(-50%,8px) scale(0.25) rotate(0deg);}
-  18%{opacity:1;}
-  82%{opacity:0.95;}
-  100%{opacity:0;transform:translate(calc(-50% + var(--tx,0px)),calc(var(--ty,-160px))) scale(1.18) rotate(var(--rot,35deg));}
 }
 .chest-hint{margin-top:10px;font-size:12.5px;color:var(--text-muted);text-align:center;font-style:italic;font-family:'Cormorant Garamond',serif;}
 
@@ -188,21 +170,24 @@ input,select,textarea{font-family:inherit;}
 .sealed-letter{position:relative;min-height:208px;border-radius:14px;padding:14px;cursor:pointer;background:linear-gradient(160deg,#2d1f1b,#191113 62%,#100b0d);border:1px solid rgba(207,167,100,0.38);box-shadow:0 12px 26px rgba(0,0,0,0.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .28s ease,border-color .25s ease,opacity .35s ease;}
 .sealed-letter:hover{transform:translateY(-4px);border-color:var(--amber);}
 .sealed-letter.discarded{display:none;}
+
+.spotlight-backdrop{position:fixed;inset:0;z-index:90;background:rgba(4,2,5,0.82);backdrop-filter:blur(7px);opacity:0;pointer-events:none;transition:opacity .25s ease;}
+.spotlight-backdrop.show{opacity:1;pointer-events:auto;}
+
 .sealed-letter.zoom-spotlight{
-  position:fixed;inset:0;margin:auto;z-index:85;
-  width:min(340px,88vw);height:fit-content;min-height:270px;
-  border-color:var(--amber);
-  box-shadow:0 28px 90px rgba(0,0,0,0.92),0 0 42px rgba(242,190,107,0.28);
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(1);
+  z-index:95;width:min(340px,90vw);min-height:280px;height:auto;
+  background:linear-gradient(165deg,#38231d,#1e1316 55%,#120b0e);
+  border:1.5px solid var(--amber);
+  box-shadow:0 30px 95px rgba(0,0,0,0.95),0 0 46px rgba(242,190,107,0.34);
   animation:letterZoomInOut 2.4s cubic-bezier(0.22,1,0.36,1) forwards;
 }
 @keyframes letterZoomInOut{
-  0%{transform:scale(0.86);opacity:0.4;}
-  20%{transform:scale(1.08);opacity:1;}
-  78%{transform:scale(1.06);opacity:1;}
-  100%{transform:scale(1);opacity:1;}
+  0%{transform:translate(-50%,-50%) scale(0.84);opacity:0.4;}
+  18%{transform:translate(-50%,-50%) scale(1.08);opacity:1;}
+  80%{transform:translate(-50%,-50%) scale(1.05);opacity:1;}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:1;}
 }
-.spotlight-backdrop{position:fixed;inset:0;z-index:80;background:rgba(4,2,5,0.76);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s ease;}
-.spotlight-backdrop.show{opacity:1;pointer-events:auto;}
 .ribbon-v{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:10px;background:linear-gradient(90deg,#59111e,#b52a42 50%,#4a0d17);opacity:0.9;pointer-events:none;transition:opacity .35s ease;}
 .ribbon-h{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:10px;background:linear-gradient(180deg,#59111e,#b52a42 50%,#4a0d17);opacity:0.9;pointer-events:none;transition:opacity .35s ease;}
 .sealed-letter.opened .ribbon-v,.sealed-letter.opened .ribbon-h{opacity:0.12;}
@@ -213,13 +198,13 @@ input,select,textarea{font-family:inherit;}
 .sealed-label{position:relative;z-index:2;font-size:10.5px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-muted);}
 .letter-content{position:relative;z-index:2;display:flex;gap:12px;align-items:center;width:100%;text-align:left;animation:fadeInUp .35s ease;}
 .sealed-letter.zoom-spotlight .letter-content{flex-direction:column;text-align:center;}
-.sealed-letter.zoom-spotlight .letter-cover{width:128px;}
+.sealed-letter.zoom-spotlight .letter-cover{width:132px;}
 @keyframes fadeInUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-.letter-cover{width:62px;aspect-ratio:2/3;border-radius:7px;overflow:hidden;flex-shrink:0;border:1px solid rgba(207,167,100,0.45);background:var(--bg-elevated);}
+.letter-cover{width:64px;aspect-ratio:2/3;border-radius:7px;overflow:hidden;flex-shrink:0;border:1px solid rgba(207,167,100,0.45);background:var(--bg-elevated);}
 .letter-cover img{width:100%;height:100%;object-fit:cover;display:block;}
-.letter-title{font-family:'Cormorant Garamond',serif;font-size:16.5px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.letter-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .letter-author{font-size:11.5px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.letter-start-btn{margin-top:7px;padding:6px 10px;border-radius:9px;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;font-size:11px;font-weight:600;width:100%;}
+.letter-start-btn{margin-top:8px;padding:7px 12px;border-radius:9px;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;font-size:11.5px;font-weight:600;width:100%;}
 
 .two-col-home{display:grid;grid-template-columns:1fr;gap:16px;align-items:stretch;}
 @media(min-width:720px){.two-col-home{grid-template-columns:0.72fr 1.28fr;}}
@@ -365,7 +350,7 @@ input,select,textarea{font-family:inherit;}
 .btn-primary{width:100%;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));border:1px solid rgba(207,167,100,0.45);color:#fff;border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:600;}
 .btn-secondary{background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--gold);border-radius:14px;padding:12px 14px;font-size:13.5px;}
 .bottom-dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(var(--safe-bottom)+10px);background:linear-gradient(180deg,rgba(11,9,8,0) 0%,rgba(11,9,8,0.99) 100%);display:flex;gap:10px;}
-.toast{position:fixed;left:50%;bottom:calc(76px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);background:var(--bg-elevated);border:1px solid var(--gold);padding:8px 14px;border-radius:999px;font-size:12px;z-index:90;opacity:0;pointer-events:none;transition:all .22s;}
+.toast{position:fixed;left:50%;bottom:calc(76px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);background:var(--bg-elevated);border:1px solid var(--gold);padding:8px 14px;border-radius:999px;font-size:12px;z-index:110;opacity:0;pointer-events:none;transition:all .22s;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 .settings-section{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;}
 .settings-section h3{font-size:18px;color:var(--gold);margin-bottom:12px;}
@@ -452,20 +437,17 @@ input,select,textarea{font-family:inherit;}
           </div>
           <div class="chest-stage">
             <div class="chest-art-wrap" id="chestBox" role="button" tabindex="0" aria-label="Открыть древний сундук">
-              <div class="chest-img-container">
-                <img id="chestImgClosed" class="chest-img closed-state" src="./chest.jpg" alt="Закрытый сундук" />
-                <img id="chestImgOpen" class="chest-img open-state" src="./chest_open.jpeg" alt="Открытый сундук с вылетающими письмами" />
-              </div>
+              <img id="chestImgClosed" class="chest-img closed-state" src="./chest.jpg" alt="Закрытый сундук" />
+              <img id="chestImgOpen" class="chest-img open-state" src="./chest_open.jpeg" alt="Открытый сундук с письмами" />
               <div class="chest-fallback">
                 <div class="wax-seal" style="margin:0;">🗝</div>
                 <div style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber);">Древний сундук</div>
-                <div style="font-size:11.5px;color:var(--text-muted);">Коснись, чтобы открыть и выпустить письма</div>
+                <div style="font-size:11.5px;color:var(--text-muted);">Коснись, чтобы открыть</div>
               </div>
               <div class="chest-art-vignette"></div>
               <div class="chest-keyhole-glow"></div>
-              <div class="flying-letters" id="flyingLetters"></div>
             </div>
-            <div class="chest-hint" id="chestHint">Коснись сундука — крышка откроется, и письма разлетятся по столу</div>
+            <div class="chest-hint" id="chestHint">Коснись сундука — он откроется и подарит три письма</div>
           </div>
           <div class="letters-table" id="lettersTable"></div>
         </div>
@@ -549,7 +531,7 @@ input,select,textarea{font-family:inherit;}
   </div>
 </div>
 
-<div class="spotlight-backdrop" id="spotlightBackdrop"></div>
+<div class="spotlight-backdrop" id="spotlightBackdrop" title="Нажми, чтобы вернуть письмо на стол"></div>
 <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх">↑</button>
 
 <div class="book-detail-modal" id="bookDetailModal">
@@ -799,22 +781,18 @@ function renderCurrentRead(){
   box.querySelectorAll('[data-add-pages]').forEach(btn=>btn.addEventListener('click',()=>commitPage((Number(book.journal?.currentPage)||0)+Number(btn.dataset.addPages))));
 }
 
-function spawnFlyingLetters(){
-  const container=document.getElementById('flyingLetters');
-  container.innerHTML='';
-  const presetVectors=[
-    [-130,-115,-38],[-95,-155,-22],[-55,-175,-12],[0,-185,4],[55,-170,18],[105,-150,32],[145,-105,46],
-    [-150,-65,-52],[-115,-35,-28],[125,-55,35],[155,-15,58],[-70,-120,-18],[70,-125,24],[0,-135,-8]
-  ];
-  presetVectors.forEach(([tx,ty,rot],i)=>{
-    const el=document.createElement('div');
-    el.className='fly-letter';
-    el.style.setProperty('--tx',tx+'px');
-    el.style.setProperty('--ty',ty+'px');
-    el.style.setProperty('--rot',rot+'deg');
-    el.style.animationDelay=(i*0.045).toFixed(2)+'s';
-    container.appendChild(el);
-  });
+function animateChestOpenImage(){
+  const openImg=document.getElementById('chestImgOpen');
+  if(!openImg||!openImg.animate)return;
+  openImg.getAnimations().forEach(a=>a.cancel());
+  openImg.animate(
+    [
+      {transform:'scale(0.92) translateY(14px)',filter:'brightness(0.75) contrast(1.05) saturate(0.95)'},
+      {transform:'scale(1.09) translateY(-10px)',filter:'brightness(1.28) contrast(1.12) saturate(1.18)'},
+      {transform:'scale(1) translateY(0)',filter:'brightness(1) contrast(1) saturate(1)'}
+    ],
+    {duration:1400,easing:'cubic-bezier(0.22,1,0.36,1)'}
+  );
 }
 
 function openChestRitual(){
@@ -832,10 +810,11 @@ function openChestRitual(){
 
   chestBusy=true;
   table.classList.remove('visible');
-  ritual.classList.remove('settled');
+  ritual.classList.remove('settled','opening');
+  void ritual.offsetWidth;
   ritual.classList.add('opening');
-  hint.textContent='Крышка распахивается... письма с сургучом взлетают!';
-  spawnFlyingLetters();
+  animateChestOpenImage();
+  hint.textContent='Сундук открывается...';
 
   const pool=[...library];
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
@@ -844,7 +823,7 @@ function openChestRitual(){
   setTimeout(()=>{
     ritual.classList.remove('opening');
     ritual.classList.add('settled');
-    hint.textContent='Три письма разлетелись — выбери одно, остальные исчезнут';
+    hint.textContent='Три письма на столе — выбери одно, остальные исчезнут';
     renderLettersTable();
     table.classList.add('visible');
     chestBusy=false;
@@ -855,15 +834,23 @@ function resetChestRitual(){
   clearTimeout(spotlightTimer);
   chosenLetterIdx=null;
   spotlightIdx=null;
+  chestBusy=false;
   document.getElementById('spotlightBackdrop').classList.remove('show');
   const ritual=document.getElementById('chestRitual');
   const table=document.getElementById('lettersTable');
   const hint=document.getElementById('chestHint');
-  ritual.classList.remove('opening','settled');
-  table.classList.remove('visible','has-choice');
-  table.innerHTML='';
+  if(ritual)ritual.classList.remove('opening','settled');
+  if(table){table.classList.remove('visible','has-choice');table.innerHTML='';}
   chestLetters=[];
-  hint.textContent='Коснись сундука — крышка откроется, и письма разлетятся по столу';
+  if(hint)hint.textContent='Коснись сундука — он откроется и подарит три письма';
+}
+
+function closeSpotlightEarly(){
+  clearTimeout(spotlightTimer);
+  spotlightIdx=null;
+  document.getElementById('spotlightBackdrop').classList.remove('show');
+  document.getElementById('chestHint').textContent='Выбранное письмо ждёт на столе';
+  renderLettersTable();
 }
 
 function renderLettersTable(){
@@ -890,7 +877,7 @@ function renderLettersTable(){
     return `<div class="${classes.join(' ')}" data-idx="${idx}">
       <div class="ribbon-v"></div><div class="ribbon-h"></div>
       <div class="letter-content">
-        <div class="letter-cover">${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="">`:'<div class="no-cover">📖</div>'}</div>
+        <div class="letter-cover">${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="" onerror="this.parentElement.innerHTML='<div class=no-cover>📖</div>'">`:'<div class="no-cover">📖</div>'}</div>
         <div style="flex:1;min-width:0;">
           <div class="letter-title">${escapeHtml(b.title)}</div>
           <div class="letter-author">${escapeHtml(b.author||'—')}</div>
@@ -907,6 +894,7 @@ function renderLettersTable(){
       if(!item)return;
       if(e.target.closest('[data-start-idx]')){
         e.stopPropagation();
+        closeSpotlightEarly();
         startBookToday(item.book);
         return;
       }
@@ -915,16 +903,11 @@ function renderLettersTable(){
         chosenLetterIdx=idx;
         spotlightIdx=idx;
         document.getElementById('spotlightBackdrop').classList.add('show');
-        document.getElementById('chestHint').textContent='Судьба выбрала «'+item.book.title+'»...';
+        document.getElementById('chestHint').textContent='Книга приближается: «'+item.book.title+'»...';
         renderLettersTable();
 
         clearTimeout(spotlightTimer);
-        spotlightTimer=setTimeout(()=>{
-          spotlightIdx=null;
-          document.getElementById('spotlightBackdrop').classList.remove('show');
-          document.getElementById('chestHint').textContent='Выбранное письмо ждёт на столе';
-          renderLettersTable();
-        },2400);
+        spotlightTimer=setTimeout(()=>closeSpotlightEarly(),2400);
       }
     });
   });
@@ -1043,11 +1026,12 @@ function renderBookcase(){
 }
 
 function switchTab(tab){
+  if(activeTab==='home'&&tab!=='home'){resetChestRitual();}
   activeTab=tab;settings.activeTab=tab;saveSettings();
   document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));
   document.getElementById(tab+'Panel').classList.remove('hidden');
-  if(tab==='home'){renderCurrentRead();renderStreakAndCalendar();}
+  if(tab==='home'){resetChestRitual();renderCurrentRead();renderStreakAndCalendar();}
   if(tab==='settings')renderSettings();
   if(tab==='library')renderLibrary();
   if(tab==='jar')renderJar();
@@ -1107,6 +1091,7 @@ document.getElementById('detailSpineUrlInput').addEventListener('input',e=>{pend
 document.getElementById('chestBox').addEventListener('click',openChestRitual);
 document.getElementById('chestBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openChestRitual();});
 document.getElementById('resetChestBtn').addEventListener('click',resetChestRitual);
+document.getElementById('spotlightBackdrop').addEventListener('click',closeSpotlightEarly);
 
 document.getElementById('startBookFromDetailBtn').addEventListener('click',()=>{
   const b=library.find(x=>x.id===currentBookId);if(!b)return;
@@ -1130,7 +1115,7 @@ document.getElementById('enterShelfBtn').addEventListener('click',()=>{
   document.getElementById('app').classList.remove('hidden');
   switchTab('home');renderBookcase();
 });
-document.getElementById('openMenuBtn').addEventListener('click',()=>{applyTheme(true);updateStats();document.getElementById('welcomeScreen').classList.remove('hidden');document.getElementById('app').classList.add('hidden');});
+document.getElementById('openMenuBtn').addEventListener('click',()=>{resetChestRitual();applyTheme(true);updateStats();document.getElementById('welcomeScreen').classList.remove('hidden');document.getElementById('app').classList.add('hidden');});
 document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>switchTab(tab.dataset.tab)));
 document.querySelectorAll('#librarySubtabs .library-subtab').forEach(t=>t.addEventListener('click',()=>{librarySubtab=t.dataset.subtab;renderLibrary();}));
 document.getElementById('seriesSortSelect').addEventListener('change',e=>{seriesSortMode=e.target.value;renderLibrary();});
