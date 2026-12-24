@@ -115,7 +115,7 @@ input,select,textarea{font-family:inherit;}
 .page-input{width:88px;background:rgba(10,7,9,0.65);border:1px solid var(--border-subtle);border-radius:9px;padding:7px 10px;color:var(--text-main);font-size:13px;outline:none;}
 .mini-chip{padding:7px 10px;border-radius:999px;background:rgba(207,167,100,0.1);border:1px solid rgba(207,167,100,0.28);font-size:12px;color:var(--gold);}
 
-/* Chest + кроп-спрайты из chest_open.jpeg */
+/* Chest + полёт кроп-писем из chest_open.jpeg */
 .chest-section{position:relative;overflow:visible;border-radius:24px;padding:18px 14px 20px;background:radial-gradient(ellipse 75% 65% at 50% 35%,rgba(242,190,107,0.11),rgba(116,25,40,0.18) 45%,rgba(10,7,9,0.96) 80%);border:1px solid rgba(207,167,100,0.32);box-shadow:0 22px 54px rgba(0,0,0,0.65);}
 .chest-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0 10px;}
 .chest-art-wrap{position:relative;width:min(420px,100%);aspect-ratio:4/3;border-radius:18px;overflow:visible;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,0.8),0 0 0 1px rgba(207,167,100,0.32);background:#120a08;transition:transform .35s cubic-bezier(0.22,1,0.36,1);}
@@ -130,7 +130,6 @@ input,select,textarea{font-family:inherit;}
 .chest-section.settled .chest-img.closed-state{opacity:0;}
 .chest-section.opening .chest-img.open-state,
 .chest-section.settled .chest-img.open-state{opacity:1;}
-
 .chest-section.opening .chest-img.open-state{animation:none;}
 .chest-section.settled.breathing .chest-img.open-state{animation:chestImageFloat 4.8s ease-in-out infinite;}
 
@@ -139,23 +138,13 @@ input,select,textarea{font-family:inherit;}
   50%{transform:scale(1.028) translateY(-4px);}
 }
 
-.chest-sprites-layer{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;transition:opacity .35s ease;}
-.chest-section.opening .chest-sprites-layer,
-.chest-section.settled .chest-sprites-layer{opacity:1;}
-
-.letter-sprite{
+.chest-sprites-layer{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible;}
+.letter-flight{
   position:absolute;border-radius:6px;
   background-image:var(--chest-open-url,url('./chest_open.jpeg'));
   background-repeat:no-repeat;
-  box-shadow:0 10px 24px rgba(0,0,0,0.55);
-  will-change:transform,opacity;
-}
-.chest-section.settled.breathing .letter-sprite{
-  animation:spriteFloat var(--dur,4.2s) ease-in-out var(--delay,0s) infinite;
-}
-@keyframes spriteFloat{
-  0%,100%{transform:translate3d(0,0,0) rotate(0deg);}
-  50%{transform:translate3d(var(--dx,6px),var(--dy,-10px),0) rotate(var(--rot,4deg));}
+  box-shadow:0 14px 28px rgba(0,0,0,0.65);
+  opacity:0;will-change:transform,opacity;
 }
 
 .chest-fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;background:radial-gradient(circle at 50% 55%,rgba(242,190,107,0.22),rgba(36,18,14,0.95) 68%);border-radius:18px;z-index:0;}
@@ -631,12 +620,11 @@ input,select,textarea{font-family:inherit;}
 <script>
 const CHEST_CLOSED_CANDIDATES=['./chest.jpg','./bd57c77e43bf9f208a3ed27faaad3bfa.jpg'];
 const CHEST_OPEN_CANDIDATES=['./chest_open.jpeg','./chest_open.jpg','./74ac9dd269c8.jpg'];
-const CHEST_LETTER_CROPS=[
-  {x:56,y:14,w:12,h:15,tx:-18,ty:-26,rot:-10,dur:'3.9s',delay:'0s'},
-  {x:69,y:12,w:13,h:16,tx:14,ty:-34,rot:8,dur:'4.4s',delay:'0.2s'},
-  {x:63,y:31,w:12,h:15,tx:22,ty:-18,rot:12,dur:'4.1s',delay:'0.35s'},
-  {x:78,y:36,w:13,h:16,tx:28,ty:-12,rot:-6,dur:'4.7s',delay:'0.15s'},
-  {x:52,y:42,w:11,h:14,tx:-12,ty:-14,rot:-8,dur:'3.7s',delay:'0.5s'}
+const FLIGHT_LETTERS=[
+  {x:56,y:14,w:12,h:15,fromX:-120,fromY:130,toX:-36,toY:-78,rotFrom:-35,rotTo:18,dur:1700,delay:0},
+  {x:69,y:12,w:13,h:16,fromX:-170,fromY:145,toX:28,toY:-96,rotFrom:-20,rotTo:28,dur:1850,delay:140},
+  {x:63,y:31,w:12,h:15,fromX:-140,fromY:95,toX:54,toY:-52,rotFrom:-45,rotTo:14,dur:1650,delay:240},
+  {x:78,y:36,w:13,h:16,fromX:-220,fromY:85,toX:76,toY:-34,rotFrom:-15,rotTo:22,dur:1900,delay:320}
 ];
 const STORAGE_KEY='nocturne_shelf_v44';
 const SETTINGS_KEY='nocturne_settings_v44';
@@ -822,52 +810,48 @@ function animateChestOpenImage(){
   return anim.finished.catch(()=>{});
 }
 
-function buildChestLetterSprites(){
+function launchChestLettersFlight(){
   const layer=document.getElementById('chestSpritesLayer');
   const openImg=document.getElementById('chestImgOpen');
-  if(!layer)return[];
+  if(!layer)return Promise.resolve();
 
   const src=openImg?.currentSrc||openImg?.src||'./chest_open.jpeg';
   layer.style.setProperty('--chest-open-url',`url("${src}")`);
   layer.innerHTML='';
 
-  return CHEST_LETTER_CROPS.map(c=>{
+  const tasks=FLIGHT_LETTERS.map(c=>{
     const el=document.createElement('div');
-    el.className='letter-sprite';
+    el.className='letter-flight';
     el.style.left=`${c.x}%`;
     el.style.top=`${c.y}%`;
     el.style.width=`${c.w}%`;
     el.style.height=`${c.h}%`;
+
     const scaleX=100/c.w;
     el.style.backgroundSize=`${scaleX*100}% auto`;
     el.style.backgroundPosition=`${(c.x/(100-c.w||1))*100}% ${(c.y/(100-c.h||1))*100}%`;
-    el.style.setProperty('--dx',`${c.tx*0.35}px`);
-    el.style.setProperty('--dy',`${c.ty*0.35}px`);
-    el.style.setProperty('--rot',`${c.rot*0.5}deg`);
-    el.style.setProperty('--dur',c.dur);
-    el.style.setProperty('--delay',c.delay);
     layer.appendChild(el);
-    return{el,c};
-  });
-}
 
-function animateChestSprites(){
-  const sprites=buildChestLetterSprites();
-  if(!sprites.length)return Promise.resolve();
-
-  const animations=sprites.map(({el,c},i)=>{
     if(!el.animate)return Promise.resolve();
+
     const anim=el.animate(
       [
-        {transform:'translate3d(-38%,42%,0) scale(0.55) rotate(-18deg)',opacity:0},
-        {transform:`translate3d(${c.tx}px,${c.ty}px,0) scale(1.08) rotate(${c.rot}deg)`,opacity:1,offset:0.72},
-        {transform:'translate3d(0,0,0) scale(1) rotate(0deg)',opacity:1}
+        {transform:`translate3d(${c.fromX}px,${c.fromY}px,0) scale(0.35) rotate(${c.rotFrom}deg)`,opacity:0},
+        {transform:`translate3d(${c.fromX*0.35}px,${c.fromY*0.25}px,0) scale(0.95) rotate(${c.rotFrom*0.4}deg)`,opacity:1,offset:0.35},
+        {transform:`translate3d(${c.toX}px,${c.toY}px,0) scale(1.12) rotate(${c.rotTo}deg)`,opacity:0.92,offset:0.85},
+        {transform:`translate3d(${c.toX*1.15}px,${c.toY*1.2}px,0) scale(0.88) rotate(${c.rotTo+8}deg)`,opacity:0}
       ],
-      {duration:1250,delay:i*90,easing:'cubic-bezier(0.2,0.9,0.25,1)',fill:'forwards'}
+      {
+        duration:c.dur,
+        delay:c.delay,
+        easing:'cubic-bezier(0.16,0.88,0.32,1)',
+        fill:'forwards'
+      }
     );
     return anim.finished.catch(()=>{});
   });
-  return Promise.all(animations);
+
+  return Promise.all(tasks);
 }
 
 function openChestRitual(){
@@ -894,7 +878,7 @@ function openChestRitual(){
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
   chestLetters=pool.slice(0,3).map((book,idx)=>({book,wax:WAX_META[idx%WAX_META.length],opened:false}));
 
-  Promise.all([animateChestOpenImage(),animateChestSprites()]).then(()=>{
+  Promise.all([animateChestOpenImage(),launchChestLettersFlight()]).then(()=>{
     const openImg=document.getElementById('chestImgOpen');
     if(openImg)openImg.getAnimations().forEach(a=>a.cancel());
 
@@ -918,7 +902,7 @@ function resetChestRitual(){
   if(openImg)openImg.getAnimations().forEach(a=>a.cancel());
 
   const layer=document.getElementById('chestSpritesLayer');
-  if(layer){layer.querySelectorAll('.letter-sprite').forEach(el=>el.getAnimations().forEach(a=>a.cancel()));layer.innerHTML='';}
+  if(layer){layer.querySelectorAll('.letter-flight').forEach(el=>el.getAnimations().forEach(a=>a.cancel()));layer.innerHTML='';}
 
   const ritual=document.getElementById('chestRitual');
   const table=document.getElementById('lettersTable');
