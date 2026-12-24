@@ -20,9 +20,9 @@
   --wood-grain:repeating-linear-gradient(0deg,rgba(255,234,196,0.06) 0px,rgba(255,234,196,0.06) 1px,transparent 1px,transparent 5px),repeating-linear-gradient(0deg,rgba(18,8,2,0.18) 0px,rgba(18,8,2,0.18) 1px,transparent 1px,transparent 9px);
   --spark-color:rgba(201,162,94,0.5);--fairy-tint:rgba(255,196,98,0.09);--fairy-shadow:rgba(0,0,0,0.75);
   --room-bg-url:none;
-  --lamp-glow:0.56;--lamp-flicker:1;
-  --chandelier-opacity:0.42;
-  --window-tint:rgba(36,52,86,0.34);
+  --lamp-glow:0.65;--lamp-flicker:1;
+  --chandelier-opacity:0.45;
+  --window-sky-top:#131b2e;--window-sky-bot:#27344d;
 }
 body[data-theme="morning"]{--spark-color:rgba(218,228,245,0.55);--ambient-bg:radial-gradient(ellipse 75% 55% at 20% 0%,rgba(190,204,228,0.18),transparent 60%),linear-gradient(180deg,#1a1e28 0%,#101218 55%,#0a0b10 100%);}
 body[data-theme="day"]{--spark-color:rgba(235,196,125,0.55);--ambient-bg:radial-gradient(ellipse 80% 55% at 50% -5%,rgba(218,176,108,0.18),transparent 60%),linear-gradient(180deg,#1f1512 0%,#120b0a 55%,#0b0707 100%);}
@@ -88,7 +88,6 @@ input,select,textarea{font-family:inherit;}
 .view-tab{padding:6px 9px;border-radius:9px;font-size:11.5px;font-weight:500;color:var(--text-muted);}
 .view-tab.active{background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;}
 .icon-btn{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);height:34px;padding:0 10px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;}
-.icon-btn.active{border-color:var(--crimson-bright);background:rgba(122,28,43,0.25);color:#ffd6de;}
 .main-content{padding:6px 12px calc(96px + var(--safe-bottom));max-width:940px;margin:0 auto;}
 body.in-nook .main-content{padding:0;max-width:none;height:calc(100dvh - 64px);}
 body.in-nook .bottom-dock{display:none;}
@@ -103,7 +102,6 @@ body.in-nook .bottom-dock{display:none;}
 .shelf-plank-wrap{position:relative;height:36px;margin:0 4px;z-index:6;}
 .shelf-plank-top{position:absolute;top:0;left:0;right:0;height:16px;clip-path:polygon(3.2% 0,96.8% 0,100% 100%,0 100%);background:var(--wood-grain),linear-gradient(180deg,rgba(10,6,2,0.32) 0%,rgba(255,232,190,0.14) 100%),linear-gradient(90deg,rgba(0,0,0,0.22),transparent 18%,transparent 82%,rgba(0,0,0,0.22)),linear-gradient(180deg,var(--plank-top) 0%,var(--plank-front-light) 100%);}
 .shelf-plank-front{position:absolute;top:16px;left:0;right:0;height:20px;border-radius:0 0 5px 5px;background:var(--wood-grain),linear-gradient(180deg,rgba(255,238,204,0.16) 0%,transparent 28%,rgba(0,0,0,0.35) 100%),linear-gradient(180deg,var(--plank-front-light) 0%,var(--plank-front) 55%,var(--plank-dark) 100%);box-shadow:0 12px 22px rgba(0,0,0,0.92),0 26px 46px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,244,218,0.22);}
-.contact-shadow{position:absolute;top:2px;height:9px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(6,4,2,0.78) 0%,rgba(6,4,2,0.35) 50%,transparent 80%);filter:blur(1.5px);pointer-events:none;}
 .fairy-lights-wrap{position:relative;height:28px;margin:0 10px;z-index:4;pointer-events:none;}
 .fairy-wire{position:absolute;top:3px;left:1%;right:1%;height:2px;background:linear-gradient(180deg,#2c2015 0%,#150e08 100%);}
 .fairy-lights{position:absolute;top:2px;left:2%;right:2%;height:20px;display:flex;justify-content:space-around;}
@@ -124,48 +122,73 @@ body.in-nook .bottom-dock{display:none;}
 @keyframes wave{0%,100%{opacity:0.3;}50%{opacity:0.95;}}
 @keyframes candle{0%,100%{opacity:0.65;}50%{opacity:0.95;}}
 
-.shelf-book{position:absolute;bottom:0;cursor:grab;user-select:none;filter:var(--fairy-shadow);transition:transform .22s cubic-bezier(0.22,1,0.36,1),left .18s ease,bottom .18s ease;}
-.shelf-book.dragging{z-index:60;cursor:grabbing;transition:none;transform:scale(1.04);}
+.shelf-book{position:absolute;bottom:0;cursor:pointer;user-select:none;filter:var(--fairy-shadow);transition:transform .22s cubic-bezier(0.22,1,0.36,1);}
+.shelf-book:hover{transform:translateY(-4px);}
 .book-visual{position:relative;width:100%;height:100%;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:5px 8px 16px rgba(0,0,0,0.92),inset 2px 0 4px rgba(255,255,255,0.08),inset -3px 0 7px rgba(0,0,0,0.78);border:1px solid rgba(201,162,94,0.14);background:linear-gradient(145deg,#241217,#100a0f);display:flex;flex-direction:column;justify-content:space-between;}
-.book-visual img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.9) contrast(1.05);}
+.book-visual img{width:100%;height:100%;object-fit:cover;display:block;}
 .book-spine-fallback{width:100%;height:100%;padding:9px 5px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:linear-gradient(90deg,rgba(0,0,0,0.72) 0%,rgba(255,255,255,0.04) 18%,rgba(0,0,0,0.65) 100%),var(--book-accent,#331219);}
 .book-spine-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:12px;line-height:1.1;color:#f2e7e2;writing-mode:vertical-rl;transform:rotate(180deg);max-height:112px;overflow:hidden;}
 .book-spine-gold{width:72%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:4px 0;}
 .book-spine-author{font-size:9px;color:rgba(243,236,232,0.65);writing-mode:vertical-rl;transform:rotate(180deg);max-height:46px;overflow:hidden;}
-.pose-pages .book-spine-title,.pose-pages .book-spine-author,.pose-back .book-spine-title,.pose-back .book-spine-author{writing-mode:horizontal-tb;transform:none;max-height:none;max-width:100%;}
-.pose-lie-spine .book-spine-fallback{flex-direction:row;padding:4px 10px;}
-.pose-lie-spine .book-spine-title,.pose-lie-spine .book-spine-author{writing-mode:horizontal-tb;transform:none;max-height:none;max-width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.pose-lean-left{transform:rotate(-20deg);transform-origin:bottom left;z-index:3;}
-.pose-lean-right{transform:rotate(20deg);transform-origin:bottom right;z-index:3;}
 .empty-shelf{width:100%;padding:34px 16px;text-align:center;color:var(--text-dim);font-size:13px;font-style:italic;border:1px dashed rgba(201,162,94,0.18);border-radius:var(--radius-md);}
 
-/* Full-viewport Living Room ("Читаю") */
+/* Layered 2D Living Room ("Читаю") */
 .nook-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#040305;}
-.room-stage{position:relative;width:100%;height:100%;overflow:hidden;background:#050406;perspective:1200px;}
-.room-depth{position:absolute;inset:-3%;width:106%;height:106%;transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.04);transition:transform .28s ease-out;}
-.room-photo{
+.room-stage{position:relative;width:100%;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1a1315,#050406 85%);}
+.room-backdrop-ref{
   position:absolute;inset:0;background-image:var(--room-bg-url);background-size:cover;background-position:center;
-  filter:brightness(calc(0.32 + var(--lamp-glow) * 0.72)) contrast(calc(1.16 - var(--lamp-glow) * 0.06)) saturate(calc(0.88 + var(--lamp-glow) * 0.28)) sepia(calc(0.08 + var(--lamp-glow) * 0.14));
-  transition:filter .55s ease;
+  opacity:0.16;filter:blur(2px) saturate(0.7);pointer-events:none;
 }
-.room-grain{position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:radial-gradient(rgba(255,244,225,0.6) 0.5px,transparent 0.6px);background-size:3px 3px;mix-blend-mode:overlay;}
-.room-window-wash{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:var(--window-tint);transition:background .6s ease;}
-.room-lamp-light{
-  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+.room-layer{position:absolute;inset:-2.5%;width:105%;height:105%;pointer-events:none;transition:transform .28s ease-out;}
+.room-layer-back{transform:translate3d(calc(var(--px,0px)*0.45),calc(var(--py,0px)*0.45),0) scale(1.02);}
+.room-layer-mid{transform:translate3d(calc(var(--px,0px)*0.9),calc(var(--py,0px)*0.9),0) scale(1.03);}
+.room-layer-front{transform:translate3d(calc(var(--px,0px)*1.35),calc(var(--py,0px)*1.35),0) scale(1.04);}
+.room-svg{width:100%;height:100%;display:block;}
+.room-weather{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;}
+.room-light-lamp{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;z-index:4;
   opacity:calc(var(--lamp-glow) * var(--lamp-flicker));
-  background:radial-gradient(circle 42% at 62% 56%,rgba(255,198,118,0.62),rgba(214,126,48,0.22) 48%,transparent 76%),radial-gradient(ellipse 34% 38% at 44% 64%,rgba(255,172,88,0.26),transparent 72%),radial-gradient(circle 18% at 62% 50%,rgba(255,232,188,0.45),transparent 65%);
+  background:
+    radial-gradient(ellipse 36% 42% at 73% 54%,rgba(255,198,116,0.58),rgba(204,116,42,0.22) 55%,transparent 82%),
+    radial-gradient(ellipse 30% 24% at 44% 67%,rgba(255,180,96,0.26),transparent 78%);
   transition:opacity .45s ease;
 }
-.room-chandelier-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:var(--chandelier-opacity);background:radial-gradient(ellipse 52% 34% at 50% 18%,rgba(255,214,142,0.38),transparent 72%);transition:opacity .5s ease;}
-.room-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 68% 64% at 52% 50%,transparent 28%,rgba(4,2,5,calc(0.9 - var(--lamp-glow) * 0.34)) 100%);transition:background .55s ease;}
-.room-weather{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85;}
-.room-hotspot{position:absolute;border-radius:14px;background:transparent;z-index:10;transition:box-shadow .2s ease,background .2s ease;}
-.room-hotspot:hover,.room-hotspot:focus-visible{outline:none;background:rgba(255,216,154,0.06);box-shadow:inset 0 0 0 1px rgba(201,162,94,0.32);}
-.room-stage.calibrating .room-hotspot{border:1.5px dashed rgba(201,162,94,0.92);background:rgba(201,162,94,0.16);cursor:move;}
-.room-stage.calibrating .room-hotspot::after,.room-hotspot:hover::after{opacity:1;}
-.room-hotspot::after{content:attr(data-hint);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 9px;border-radius:999px;font-size:10.5px;white-space:nowrap;background:rgba(12,9,12,0.88);border:1px solid rgba(201,162,94,0.45);color:#f5e6d3;opacity:0;pointer-events:none;transition:opacity .18s ease;}
-.calib-bar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:20;display:none;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(16,12,16,0.94);border:1px solid var(--gold);font-size:12px;}
-.room-stage.calibrating .calib-bar{display:flex;}
+.room-light-chandelier{
+  position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;z-index:3;
+  opacity:var(--chandelier-opacity);
+  background:radial-gradient(ellipse 46% 28% at 50% 18%,rgba(255,214,142,0.34),transparent 74%);
+  transition:opacity .5s ease;
+}
+.room-vignette{
+  position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(ellipse 72% 66% at 50% 50%,transparent 35%,rgba(3,2,4,calc(0.86 - var(--lamp-glow)*0.25)) 100%);
+}
+.room-hit{
+  position:absolute;z-index:10;border-radius:14px;background:transparent;
+  transition:box-shadow .2s ease,background .2s ease;
+}
+.room-hit:hover,.room-hit:focus-visible{
+  outline:none;background:rgba(255,214,146,0.08);
+  box-shadow:inset 0 0 0 1px rgba(201,162,94,0.45);
+}
+.room-hit::after{
+  content:attr(data-hint);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);
+  padding:4px 10px;border-radius:999px;font-size:11px;white-space:nowrap;
+  background:rgba(14,10,13,0.92);border:1px solid rgba(201,162,94,0.5);color:#f5e6d3;
+  opacity:0;pointer-events:none;transition:opacity .18s ease;
+}
+.room-hit:hover::after{opacity:1;}
+.room-hud{
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:15;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  pointer-events:none;
+}
+.room-hud-pill{
+  pointer-events:auto;
+  padding:6px 12px;border-radius:999px;font-size:11.5px;
+  background:rgba(16,12,16,0.82);border:1px solid rgba(201,162,94,0.34);
+  color:#f3ece8;backdrop-filter:blur(8px);
+}
 
 /* Library & Jar & Modals */
 .library-container{padding:16px 0;}
@@ -216,7 +239,7 @@ body.in-nook .bottom-dock{display:none;}
 .jar-token img{width:100%;height:100%;object-fit:cover;}
 .jar-caption{margin-top:8px;font-size:11px;color:var(--text-muted);display:flex;gap:10px;}
 .jar-caption strong{color:var(--gold);}
-.jar-cabinet .shelf-plank-wrap{margin:10px 0 6px;}
+.jar-cabinet .shelf-plank-wrap{position:relative;height:36px;margin:10px 0 6px;}
 
 .scroll-top-btn{position:fixed;right:16px;bottom:calc(78px + var(--safe-bottom));z-index:45;width:44px;height:44px;border-radius:50%;background:rgba(24,19,21,0.94);border:1px solid var(--gold);color:var(--gold);font-size:20px;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:all .22s;}
 .scroll-top-btn.show{opacity:1;pointer-events:auto;}
@@ -230,9 +253,8 @@ body.in-nook .bottom-dock{display:none;}
 .book-detail-info{flex:1;min-width:0;}
 .book-detail-title{font-size:21px;font-weight:600;margin-bottom:6px;}
 .book-detail-author{font-size:14px;color:var(--gold);margin-bottom:10px;}
-.book-detail-meta{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--text-muted);}
 .journal-box{margin-top:14px;padding:14px;border-radius:14px;background:var(--bg-card);border:1px solid rgba(201,162,94,0.28);}
-.journal-box h3{font-size:17px;color:var(--gold);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.journal-box h3{font-size:17px;color:var(--gold);margin-bottom:10px;}
 .check-inline{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:10px;cursor:pointer;}
 .check-inline input{accent-color:var(--crimson-bright);width:16px;height:16px;}
 
@@ -245,8 +267,7 @@ body.in-nook .bottom-dock{display:none;}
 .close-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border-subtle);background:var(--bg-card);color:var(--text-muted);}
 .form-group{margin-bottom:12px;}
 .form-label{display:block;font-size:12px;color:var(--gold);margin-bottom:5px;}
-.form-input,.form-select,.form-textarea{width:100%;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:10px 12px;color:var(--text-main);font-size:13.5px;outline:none;}
-.form-textarea{min-height:76px;resize:vertical;}
+.form-input,.form-select{width:100%;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:10px 12px;color:var(--text-main);font-size:13.5px;outline:none;}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .btn-primary{width:100%;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));border:1px solid rgba(201,162,94,0.45);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:600;}
 .btn-secondary{background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--gold);border-radius:14px;padding:13px 14px;font-size:14px;}
@@ -268,7 +289,6 @@ body.in-nook .bottom-dock{display:none;}
 .theme-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
 .theme-option{padding:8px 14px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-muted);font-size:12px;}
 .theme-option.active{border-color:var(--gold);background:rgba(201,162,94,0.16);color:var(--gold);}
-.storage-keys-box{font-family:monospace;font-size:11px;color:var(--text-muted);background:var(--bg-elevated);border-radius:10px;padding:10px;margin-top:8px;max-height:150px;overflow-y:auto;}
 .reading-card{display:flex;gap:10px;align-items:center;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:9px;margin-bottom:8px;}
 .reading-thumb{width:42px;aspect-ratio:2/3;border-radius:5px;overflow:hidden;flex-shrink:0;background:var(--bg-elevated);}
 .reading-thumb img{width:100%;height:100%;object-fit:cover;}
@@ -374,25 +394,121 @@ body.in-nook .bottom-dock{display:none;}
     <section class="tab-panel hidden" id="nookPanel" style="height:100%;">
       <div class="nook-wrap">
         <div class="room-stage" id="roomStage">
-          <div class="room-depth" id="roomDepth">
-            <div class="room-photo"></div>
-            <div class="room-grain"></div>
-            <div class="room-window-wash"></div>
-            <div class="room-chandelier-light"></div>
-            <div class="room-lamp-light"></div>
-            <canvas class="room-weather" id="roomWeatherCanvas"></canvas>
-            <div class="room-vignette"></div>
-            <button type="button" class="room-hotspot" data-hs="lamp" id="hsLamp" data-hint="Лампа"></button>
-            <button type="button" class="room-hotspot" data-hs="chandelier" id="hsChandelier" data-hint="Люстра"></button>
-            <button type="button" class="room-hotspot" data-hs="windowL" data-action="weather" data-hint="Окно"></button>
-            <button type="button" class="room-hotspot" data-hs="windowR" data-action="weather" data-hint="Окно"></button>
-            <button type="button" class="room-hotspot" data-hs="book" id="hsBook" data-hint="Книга"></button>
-            <button type="button" class="room-hotspot" data-hs="table" id="hsTable" data-hint="Подарки"></button>
-            <button type="button" class="room-hotspot" data-hs="painting" id="hsPainting" data-hint="Банка"></button>
+          <div class="room-backdrop-ref"></div>
+
+          <!-- Layer 0: Weather strictly clipped inside window panes -->
+          <canvas class="room-weather" id="roomWeatherCanvas"></canvas>
+
+          <!-- Layer 1: Walls, arched windows, curtains, painting, parquet -->
+          <div class="room-layer room-layer-back">
+            <svg class="room-svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#191114"/>
+                  <stop offset="65%" stop-color="#23161b"/>
+                  <stop offset="100%" stop-color="#120b0e"/>
+                </linearGradient>
+                <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2a1a12"/>
+                  <stop offset="100%" stop-color="#110a07"/>
+                </linearGradient>
+                <linearGradient id="curtainGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3c0f19"/>
+                  <stop offset="50%" stop-color="#5e1726"/>
+                  <stop offset="100%" stop-color="#280910"/>
+                </linearGradient>
+              </defs>
+              <!-- Room box -->
+              <rect x="0" y="0" width="1200" height="565" fill="url(#wallGrad)"/>
+              <polygon points="0,565 1200,565 1200,760 0,760" fill="url(#floorGrad)"/>
+              <!-- Wainscoting / wall molding -->
+              <rect x="45" y="65" width="1110" height="465" fill="none" stroke="rgba(201,162,94,0.14)" stroke-width="2"/>
+              <rect x="0" y="555" width="1200" height="14" fill="#180e11"/>
+              <!-- Rug -->
+              <ellipse cx="600" cy="665" rx="490" ry="72" fill="#2b1218" stroke="rgba(201,162,94,0.26)" stroke-width="2"/>
+              <ellipse cx="600" cy="665" rx="445" ry="54" fill="none" stroke="rgba(201,162,94,0.14)" stroke-width="1.5"/>
+
+              <!-- Left Window Frame (cutout for weather canvas) -->
+              <path d="M120,520 L120,235 A115,115 0 0,1 350,235 L350,520 Z" fill="none" stroke="#3b261d" stroke-width="14"/>
+              <line x1="235" y1="120" x2="235" y2="520" stroke="#3b261d" stroke-width="8"/>
+              <line x1="120" y1="265" x2="350" y2="265" stroke="#3b261d" stroke-width="7"/>
+              <line x1="120" y1="390" x2="350" y2="390" stroke="#3b261d" stroke-width="7"/>
+              <rect x="108" y="518" width="254" height="18" rx="3" fill="#2b1b14"/>
+              <!-- Left curtain -->
+              <path d="M82,95 Q115,310 76,556 L138,556 Q146,315 128,95 Z" fill="url(#curtainGrad)"/>
+
+              <!-- Right Window Frame -->
+              <path d="M850,520 L850,235 A115,115 0 0,1 1080,235 L1080,520 Z" fill="none" stroke="#3b261d" stroke-width="14"/>
+              <line x1="965" y1="120" x2="965" y2="520" stroke="#3b261d" stroke-width="8"/>
+              <line x1="850" y1="265" x2="1080" y2="265" stroke="#3b261d" stroke-width="7"/>
+              <line x1="850" y1="390" x2="1080" y2="390" stroke="#3b261d" stroke-width="7"/>
+              <rect x="838" y="518" width="254" height="18" rx="3" fill="#2b1b14"/>
+              <!-- Right curtain -->
+              <path d="M1118,95 Q1085,310 1124,556 L1062,556 Q1054,315 1072,95 Z" fill="url(#curtainGrad)"/>
+
+              <!-- Painting (Jar portal) -->
+              <rect x="475" y="150" width="250" height="190" rx="6" fill="#171014" stroke="#8a6534" stroke-width="10"/>
+              <circle cx="600" cy="245" r="46" fill="rgba(201,162,94,0.12)" stroke="rgba(235,196,125,0.45)" stroke-width="2"/>
+              <text x="600" y="324" text-anchor="middle" fill="rgba(227,199,147,0.7)" font-family="Cormorant Garamond,serif" font-size="18" font-style="italic">Банка воспоминаний</text>
+            </svg>
           </div>
-          <div class="calib-bar">
-            <span>Перетащи рамки на предметы</span>
-            <button type="button" class="pill-btn finish" id="calibDoneBtn" style="margin:0;">Готово</button>
+
+          <!-- Layer 2: Chandelier, armchair, side table, lamp, open book -->
+          <div class="room-layer room-layer-mid">
+            <svg class="room-svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <!-- Chandelier -->
+              <line x1="600" y1="0" x2="600" y2="105" stroke="#8d6d3b" stroke-width="3"/>
+              <ellipse cx="600" cy="116" rx="95" ry="18" fill="none" stroke="#c9a25e" stroke-width="4"/>
+              <circle cx="525" cy="108" r="7" fill="#ffe7b3"/>
+              <circle cx="575" cy="102" r="7" fill="#ffe7b3"/>
+              <circle cx="625" cy="102" r="7" fill="#ffe7b3"/>
+              <circle cx="675" cy="108" r="7" fill="#ffe7b3"/>
+
+              <!-- Armchair (left-center) -->
+              <path d="M360,445 Q360,360 465,360 Q570,360 570,445 L585,565 L345,565 Z" fill="#46131d" stroke="#24080e" stroke-width="3"/>
+              <rect x="372" y="505" width="186" height="62" rx="14" fill="#5e1927"/>
+              <rect x="330" y="472" width="54" height="106" rx="18" fill="#360d16"/>
+              <rect x="546" y="472" width="54" height="106" rx="18" fill="#360d16"/>
+              <rect x="358" y="576" width="18" height="32" rx="4" fill="#23140e"/>
+              <rect x="554" y="576" width="18" height="32" rx="4" fill="#23140e"/>
+
+              <!-- Side table + lamp + gifts -->
+              <rect x="655" y="520" width="230" height="16" rx="5" fill="#4a2e1b"/>
+              <rect x="682" y="536" width="14" height="82" fill="#2b190f"/>
+              <rect x="844" y="536" width="14" height="82" fill="#2b190f"/>
+              <!-- Desk/table lamp -->
+              <rect x="802" y="506" width="44" height="14" rx="4" fill="#8b6b38"/>
+              <rect x="819" y="410" width="10" height="98" fill="#6f5328"/>
+              <polygon points="776,412 872,412 852,350 796,350" fill="#581a24" stroke="#c9a25e" stroke-width="2"/>
+              <polygon points="784,412 864,412 848,360 800,360" fill="rgba(255,214,142,0.32)"/>
+              <!-- Gifts on table -->
+              <circle cx="712" cy="508" r="12" fill="#9f2238"/>
+              <rect x="742" y="496" width="28" height="24" rx="4" fill="#2f1f18" stroke="#c9a25e" stroke-width="1.5"/>
+
+              <!-- Open book on lap/table -->
+              <path d="M445,535 Q490,522 532,536 L532,575 Q490,562 445,575 Z" fill="#efe4d0" stroke="#5c4328" stroke-width="2"/>
+              <path d="M619,535 Q576,522 532,536 L532,575 Q576,562 619,575 Z" fill="#e6d8c0" stroke="#5c4328" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <!-- Atmospheric light overlays -->
+          <div class="room-light-chandelier"></div>
+          <div class="room-light-lamp"></div>
+          <div class="room-vignette"></div>
+
+          <!-- Interactive hotspots -->
+          <button type="button" class="room-hit" id="hsLamp" style="left:64%;top:45%;width:10%;height:24%;" data-hint="Лампа (3 режима)"></button>
+          <button type="button" class="room-hit" id="hsChandelier" style="left:43%;top:6%;width:14%;height:14%;" data-hint="Люстра"></button>
+          <button type="button" class="room-hit" data-action="weather" style="left:10%;top:16%;width:19%;height:53%;" data-hint="Погода за окном"></button>
+          <button type="button" class="room-hit" data-action="weather" style="left:71%;top:16%;width:19%;height:53%;" data-hint="Погода за окном"></button>
+          <button type="button" class="room-hit" id="hsBook" style="left:37%;top:68%;width:15%;height:11%;" data-hint="Открытая книга"></button>
+          <button type="button" class="room-hit" id="hsTable" style="left:56%;top:64%;width:10%;height:13%;" data-hint="Подарки"></button>
+          <button type="button" class="room-hit" id="hsPainting" style="left:40%;top:19%;width:20%;height:26%;" data-hint="Банка воспоминаний"></button>
+
+          <div class="room-hud">
+            <button type="button" class="room-hud-pill" id="hudLampBtn">💡 Лампа</button>
+            <button type="button" class="room-hud-pill" id="hudWeatherBtn">🌧 Дождь</button>
+            <button type="button" class="room-hud-pill" id="hudReadingBtn">📖 Читаю сейчас</button>
           </div>
         </div>
       </div>
@@ -434,7 +550,7 @@ body.in-nook .bottom-dock{display:none;}
 <div class="book-detail-modal" id="bookDetailModal">
   <div class="book-detail-content">
     <button type="button" class="book-detail-close" id="closeBookDetail">✕</button>
-    <div class="book-detail-header"><div class="book-detail-cover" id="bookDetailCover"></div><div class="book-detail-info"><h2 class="book-detail-title" id="bookDetailTitle"></h2><div class="book-detail-author" id="bookDetailAuthor"></div><div class="book-detail-meta" id="bookDetailMeta"></div></div></div>
+    <div class="book-detail-header"><div class="book-detail-cover" id="bookDetailCover"></div><div class="book-detail-info"><h2 class="book-detail-title" id="bookDetailTitle"></h2><div class="book-detail-author" id="bookDetailAuthor"></div></div></div>
     <div class="journal-box">
       <h3><span>Карточка итогов</span></h3>
       <label class="check-inline"><input type="checkbox" id="detailFinishedCheck"/><span>Прочитано (в «Банке воспоминаний»)</span></label>
@@ -473,19 +589,17 @@ body.in-nook .bottom-dock{display:none;}
 
 <div class="toast" id="toast"></div>
 <script>
-const STORAGE_KEY='nocturne_shelf_v35';
-const SETTINGS_KEY='nocturne_settings_v35';
-const LIBRARY_KEY='nocturne_library_v19';
+const STORAGE_KEY='nocturne_shelf_v36';
+const SETTINGS_KEY='nocturne_settings_v36';
+const LIBRARY_KEY='nocturne_library_v20';
 const ROOM_BG_KEY='nocturne_room_bg_v1';
 const JAR_CAPACITY=10;
-const DEFAULT_HOTSPOTS={lamp:{l:56,t:38,w:16,h:24},chandelier:{l:38,t:4,w:24,h:22},windowL:{l:10,t:15,w:16,h:55},windowR:{l:74,t:15,w:16,h:55},book:{l:38,t:54,w:18,h:15},table:{l:55,t:62,w:20,h:18},painting:{l:46,t:28,w:12,h:16}};
-const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное',tags:[]},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези',tags:[]}],books:[],readingSession:[],artifacts:[]};
-const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false,activeTab:'shelf',activeReadingId:null,roomBgUrl:'',lampLevel:1,chandelierOn:true,weather:'rain',hotspots:structuredClone(DEFAULT_HOTSPOTS)};
-const LAMP_LEVELS=[{glow:0,label:'Лампа выключена'},{glow:0.56,label:'Лампа: средний свет'},{glow:1.0,label:'Лампа: яркий свет'}];
+const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное'},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези'}],books:[],readingSession:[]};
+const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false,activeTab:'shelf',roomBgUrl:'',lampLevel:1,chandelierOn:true,weather:'rain'};
+const LAMP_LEVELS=[{glow:0,label:'Лампа выключена'},{glow:0.65,label:'Лампа: мягкий свет'},{glow:1.0,label:'Лампа: яркий свет'}];
 const WEATHER_MODES=['night','rain','snow','morning'];
-const WEATHER_LABELS={night:'Ночь за окном',rain:'Дождь за окном',snow:'Снегопад за окном',morning:'Утро за окном'};
+const WEATHER_LABELS={night:'Ночь',rain:'Дождь',snow:'Снегопад',morning:'Утро'};
 const WOOD_PALETTES={oak:'Тёплый дуб',walnut:'Тёмный орех',ebony:'Эбеновое дерево',ash:'Ясень',mahogany:'Красное дерево',cherry:'Вишня'};
-const POSES=['stand','pages','back','lie-spine','lean-left','lean-right'];
 const FAIRY_COLORS={amber:'🕯 Янтарный','warm-white':'🤍 Тёплый белый',ruby:'🔴 Рубиновый','stained-glass':'💎 Витраж',off:'⚫ Выключено'};
 const FAIRY_MODES={steady:'● Постоянно',breath:'~ Дыхание',twinkle:'✦ Мерцание',wave:'〰 Волна',candle:'🕯 Свеча'};
 const QUOTES={
@@ -495,15 +609,22 @@ const QUOTES={
   night:['«Он не пытался стать для неё спасением — он просто сделал так, чтобы ей больше не от кого было спасаться».','«Некоторые проклятия выглядят настолько притягательно, что ты добровольно произносишь их вслух».']
 };
 
+function pluralVolumes(n){
+  const abs=Math.abs(Number(n)||0);
+  const mod100=abs%100;
+  if(mod100>=11&&mod100<=14)return abs+' томов';
+  const mod10=abs%10;
+  if(mod10===1)return abs+' том';
+  if(mod10>=2&&mod10<=4)return abs+' тома';
+  return abs+' томов';
+}
 function escapeHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function cleanCoverUrl(u){if(!u)return '';return String(u).trim().replace(/^http:/i,'https:');}
-function normalizeTitle(t){return String(t||'').replace(/\u00A0/g,' ').replace(/[«»“”"]/g,'').replace(/\s+/g,' ').trim();}
 function bookUniqueKey(b){return ((b.title||'').toLowerCase().replace(/[«»“”"']/g,'').replace(/\s+/g,' ').trim())+'|'+((b.author||'').toLowerCase().trim());}
-function defaultJournal(b){const prev=b&&b.journal?b.journal:{};const endDate=prev.endDate||'';return{startDate:prev.startDate||'',endDate,finished:prev.finished!=null?Boolean(prev.finished):Boolean(endDate),stars:Number(prev.stars||0)||0,emotions:Object.assign({love:0,plot:0,glass:0,chemistry:0,humor:0,tension:0},prev.emotions||{})};}
-function scanLegacyStorage(){const found={shelfKeys:[],libraryKeys:[],allCounts:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!/nocturne/i.test(k))continue;try{const p=JSON.parse(localStorage.getItem(k));if(p&&Array.isArray(p.books)&&Array.isArray(p.shelves)){found.shelfKeys.push(k);found.allCounts[k]='полки:'+p.shelves.length+', книг:'+p.books.length;}else if(Array.isArray(p)){found.libraryKeys.push(k);found.allCounts[k]='библиотека:'+p.length;}}catch(_){}}return found;}
+function defaultJournal(b){const prev=b&&b.journal?b.journal:{};return{finished:Boolean(prev.finished||prev.endDate)};}
 function loadState(){try{const r=localStorage.getItem(STORAGE_KEY);return r?Object.assign(structuredClone(DEFAULT_STATE),JSON.parse(r)):structuredClone(DEFAULT_STATE);}catch{return structuredClone(DEFAULT_STATE);}}
 function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
-function loadSettings(){try{const r=localStorage.getItem(SETTINGS_KEY);if(!r)return structuredClone(DEFAULT_SETTINGS);const p=JSON.parse(r);return Object.assign(structuredClone(DEFAULT_SETTINGS),p,{hotspots:Object.assign(structuredClone(DEFAULT_HOTSPOTS),p.hotspots||{})});}catch{return structuredClone(DEFAULT_SETTINGS);}}
+function loadSettings(){try{const r=localStorage.getItem(SETTINGS_KEY);return r?Object.assign(structuredClone(DEFAULT_SETTINGS),JSON.parse(r)):structuredClone(DEFAULT_SETTINGS);}catch{return structuredClone(DEFAULT_SETTINGS);}}
 function saveSettings(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}
 function loadLibrary(){try{const r=localStorage.getItem(LIBRARY_KEY);const p=JSON.parse(r||'[]');return Array.isArray(p)?p:[];}catch{return[];}}
 function saveLibrary(){localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));}
@@ -511,24 +632,30 @@ function saveLibrary(){localStorage.setItem(LIBRARY_KEY,JSON.stringify(library))
 let state=loadState();
 let library=loadLibrary().map(b=>({...b,journal:defaultJournal(b)}));
 let settings=loadSettings();
-settings.lampLevel=1;
-let activeTab=settings.activeTab||'shelf';
-let librarySubtab='all';let seriesSortMode='volume-asc';let librarySearchQuery='';let currentBookId=null;let calibrating=false;let selectedPickId=null;
+let activeTab='shelf';
+let librarySubtab='all';let seriesSortMode='volume-asc';let librarySearchQuery='';let currentBookId=null;let selectedPickId=null;
 
 function getRoomBg(){try{return localStorage.getItem(ROOM_BG_KEY)||settings.roomBgUrl||'';}catch(_){return settings.roomBgUrl||'';}}
-function setRoomBg(val){const cleaned=val&&val.startsWith('data:')?val:cleanCoverUrl(val||'');settings.roomBgUrl=cleaned.startsWith('data:')?'':cleaned;saveSettings();try{if(cleaned)localStorage.setItem(ROOM_BG_KEY,cleaned);else localStorage.removeItem(ROOM_BG_KEY);}catch(_){showToast('Файл великоват для кэша, но применён');}applyRoomBg();}
-function applyRoomBg(){const bg=getRoomBg();document.documentElement.style.setProperty('--room-bg-url',bg?`url("${bg.replace(/"/g,'')}")`:'linear-gradient(180deg,#1a1416 0%,#0b080a 100%)');}
+function setRoomBg(val){const cleaned=val&&val.startsWith('data:')?val:cleanCoverUrl(val||'');settings.roomBgUrl=cleaned.startsWith('data:')?'':cleaned;saveSettings();try{if(cleaned)localStorage.setItem(ROOM_BG_KEY,cleaned);else localStorage.removeItem(ROOM_BG_KEY);}catch(_){showToast('Файл великоват для кэша');}applyRoomBg();}
+function applyRoomBg(){const bg=getRoomBg();document.documentElement.style.setProperty('--room-bg-url',bg?`url("${bg.replace(/"/g,'')}")`:'none');}
 function compressImageFile(file,maxW=1440,quality=0.86){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const scale=Math.min(1,maxW/img.width);const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',quality));};img.onerror=reject;img.src=reader.result;};reader.onerror=reject;reader.readAsDataURL(file);});}
-function applyHotspots(){const hs=settings.hotspots||DEFAULT_HOTSPOTS;document.querySelectorAll('.room-hotspot').forEach(el=>{const p=hs[el.dataset.hs];if(!p)return;el.style.left=p.l+'%';el.style.top=p.t+'%';el.style.width=p.w+'%';el.style.height=p.h+'%';});}
-function applyRoomAtmosphere(){const lvl=LAMP_LEVELS[settings.lampLevel]||LAMP_LEVELS[1];document.documentElement.style.setProperty('--lamp-glow',String(lvl.glow));document.documentElement.style.setProperty('--chandelier-opacity',settings.chandelierOn?'0.44':'0');const tints={night:'rgba(34,48,84,0.34)',rain:'rgba(42,60,92,0.40)',snow:'rgba(165,190,224,0.28)',morning:'rgba(232,196,154,0.24)'};document.documentElement.style.setProperty('--window-tint',tints[settings.weather||'rain']||tints.night);}
-function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2400);}
+
+function applyRoomAtmosphere(){
+  const lvl=LAMP_LEVELS[settings.lampLevel]||LAMP_LEVELS[1];
+  document.documentElement.style.setProperty('--lamp-glow',String(lvl.glow));
+  document.documentElement.style.setProperty('--chandelier-opacity',settings.chandelierOn?'0.45':'0');
+  const sky={night:['#0d1424','#1e2c44'],rain:['#111926','#253447'],snow:['#2a364a','#4d6078'],morning:['#3b3546','#8b6f69']}[settings.weather||'rain']||['#0d1424','#1e2c44'];
+  document.documentElement.style.setProperty('--window-sky-top',sky[0]);
+  document.documentElement.style.setProperty('--window-sky-bot',sky[1]);
+  const wBtn=document.getElementById('hudWeatherBtn');
+  if(wBtn)wBtn.textContent='🪟 '+(WEATHER_LABELS[settings.weather||'rain']);
+}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2300);}
 function detectTimePeriod(){const h=new Date().getHours();if(h>=5&&h<12)return'morning';if(h>=12&&h<17)return'day';if(h>=17&&h<23)return'evening';return'night';}
-function normalizePose(p){return POSES.includes(p)?p:'stand';}
 function seedOf(id){return String(id).split('').reduce((a,c)=>a+c.charCodeAt(0),0);}
-function bookDimensions(book){const p=normalizePose(book.pose);if(p==='pages'||p==='back'){const h=118+(seedOf(book.id)%22);return{width:Math.round(h*0.68),height:h};}if(p==='lie-spine')return{width:136,height:28};const s=seedOf(book.id);return{width:28+(s%14),height:142+((s*7)%44)};}
+function bookDimensions(book){const s=seedOf(book.id);return{width:28+(s%14),height:142+((s*7)%44)};}
 function extractVolumeNumber(book){for(const src of [book.title,book.series]){const m=String(src||'').match(/(?:том|кн\.?|книга|vol\.?|book|#|№)\s*(\d+(?:[.,]\d+)?)/i);if(m)return parseFloat(m[1].replace(',','.'));}return Number.POSITIVE_INFINITY;}
 function sortSeriesBooks(books,mode=seriesSortMode){return [...books].sort((a,b)=>{if(mode==='title-asc')return a.title.localeCompare(b.title,'ru');if(mode==='year-asc')return (parseInt(a.year,10)||9999)-(parseInt(b.year,10)||9999);const va=extractVolumeNumber(a),vb=extractVolumeNumber(b);return mode==='volume-desc'?vb-va:va-vb;});}
-function exportBackup(){const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),state,library,settings,roomBg:getRoomBg()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nocturne-shelf-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('Резервная копия скачана');}
 
 function applyWoodStyle(){
   document.body.dataset.wood=settings.wood||'oak';
@@ -548,7 +675,7 @@ function applyTheme(pickRandomQuote=false){
   document.querySelectorAll('#themePills .theme-pill').forEach(b=>b.classList.toggle('active',b.dataset.mode===settings.theme));
   if(pickRandomQuote){const pool=QUOTES[theme]||QUOTES.night;document.getElementById('welcomeQuote').textContent=pool[Math.floor(Math.random()*pool.length)];}
 }
-function getFinishedBooksForJar(){const u=new Map();library.forEach(b=>{const j=b.journal||{};if(j.finished||j.endDate){const k=bookUniqueKey(b);if(!u.has(k))u.set(k,b);}});return Array.from(u.values());}
+function getFinishedBooksForJar(){const u=new Map();library.forEach(b=>{if(b.journal&&b.journal.finished){const k=bookUniqueKey(b);if(!u.has(k))u.set(k,b);}});return Array.from(u.values());}
 function updateStats(){document.getElementById('menuTotalCount').textContent=state.books.length;document.getElementById('menuReadingCount').textContent=(state.readingSession||[]).length;document.getElementById('menuFinishedCount').textContent=getFinishedBooksForJar().length;}
 function updateScrollTopBtn(){document.getElementById('scrollTopBtn').classList.toggle('show',activeTab==='library'&&window.scrollY>320);}
 
@@ -563,7 +690,7 @@ function renderLibrary(){
     grid.classList.add('hidden');seriesList.classList.remove('hidden');
     const groups=new Map();list.forEach(b=>{const name=(b.series||'').trim();if(!name)return;if(!groups.has(name))groups.set(name,[]);groups.get(name).push(b);});
     if(!groups.size){seriesList.innerHTML='<div class="library-empty">Серий пока нет.</div>';return;}
-    seriesList.innerHTML=Array.from(groups.entries()).map(([name,books])=>{const sorted=sortSeriesBooks(books,seriesSortMode);return `<div class="series-card"><div class="series-card-header"><div class="series-card-title">${escapeHtml(name)}</div><span class="series-card-badge">${sorted.length} том.</span></div><div class="series-books-row">${sorted.map(b=>`<div class="series-mini-book" data-id="${escapeHtml(b.id)}"><div class="series-mini-cover">${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="" loading="lazy">`:'<div class="no-cover">📖</div>'}</div><div class="series-mini-title">${escapeHtml(b.title)}</div></div>`).join('')}</div></div>`;}).join('');
+    seriesList.innerHTML=Array.from(groups.entries()).map(([name,books])=>{const sorted=sortSeriesBooks(books,seriesSortMode);return `<div class="series-card"><div class="series-card-header"><div class="series-card-title">${escapeHtml(name)}</div><span class="series-card-badge">${pluralVolumes(sorted.length)}</span></div><div class="series-books-row">${sorted.map(b=>`<div class="series-mini-book" data-id="${escapeHtml(b.id)}"><div class="series-mini-cover">${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="" loading="lazy">`:'<div class="no-cover">📖</div>'}</div><div class="series-mini-title">${escapeHtml(b.title)}</div></div>`).join('')}</div></div>`;}).join('');
     seriesList.querySelectorAll('.series-mini-book').forEach(el=>el.addEventListener('click',()=>openBookDetailByLibId(el.dataset.id)));
     return;
   }
@@ -582,29 +709,46 @@ function renderJar(){
 }
 function renderSettings(){
   const container=document.getElementById('settingsContainer');if(!container)return;
-  const scan=scanLegacyStorage();const keysLines=Object.entries(scan.allCounts).map(([k,v])=>escapeHtml(k)+' → '+escapeHtml(v)).join('<br>')||'Ключей Nocturne не найдено';
   container.innerHTML=`
     <div class="settings-section"><h3>Комната «Читаю»</h3>
-      <div class="settings-row"><div><div>Картинка комнаты</div><div class="settings-row-desc">Загрузить свой арт или вставить ссылку</div></div><div style="display:flex;gap:8px;"><button type="button" class="btn-secondary" id="uploadRoomBgBtn" style="padding:9px 12px;">🖼 Загрузить</button><button type="button" class="btn-secondary" id="setRoomBgBtn" style="padding:9px 12px;">🔗 Ссылка</button></div></div>
-      <div class="settings-row"><div><div>Калибровать зоны</div><div class="settings-row-desc">Подвинуть рамки лампы, окон и книги под свой арт</div></div><button type="button" class="btn-primary" id="startCalibBtn" style="width:auto;padding:9px 14px;">Настроить</button></div>
+      <div class="settings-row"><div><div>Подложка-референс</div><div class="settings-row-desc">Опционально: мягко просвечивает за слоями комнаты</div></div><div style="display:flex;gap:8px;"><button type="button" class="btn-secondary" id="uploadRoomBgBtn" style="padding:9px 12px;">🖼 Загрузить</button><button type="button" class="btn-secondary" id="clearRoomBgBtn" style="padding:9px 12px;">Сбросить</button></div></div>
     </div>
     <div class="settings-section"><h3>Дерево полок</h3><div class="wood-options" id="settingsWoodGrid">${Object.entries(WOOD_PALETTES).map(([k,label])=>`<button type="button" class="wood-option-s ${settings.wood===k?'active':''}" data-wood="${k}">${escapeHtml(label)}</button>`).join('')}</div></div>
-    <div class="settings-section"><h3>Гирлянда</h3><div class="theme-options" id="fairyColorGrid">${Object.entries(FAIRY_COLORS).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyColor||'amber')===k?'active':''}" data-fcolor="${k}">${escapeHtml(label)}</button>`).join('')}</div><div class="theme-options" id="fairyModeGrid" style="margin-top:10px;">${Object.entries(FAIRY_MODES).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyMode||'twinkle')===k?'active':''}" data-fmode="${k}">${escapeHtml(label)}</button>`).join('')}</div></div>
-    <div class="settings-section"><h3>Данные и резервная копия</h3>
-      <div class="settings-row"><div><div>Экспорт резервной копии</div><div class="settings-row-desc">В библиотеке: ${library.length}, на полках: ${state.books.length}</div></div><button type="button" class="btn-secondary" id="settingsExportBtn" style="padding:9px 12px;">Скачать JSON</button></div>
-      <div class="storage-keys-box">${keysLines}</div>
-    </div>`;
+    <div class="settings-section"><h3>Гирлянда</h3><div class="theme-options" id="fairyColorGrid">${Object.entries(FAIRY_COLORS).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyColor||'amber')===k?'active':''}" data-fcolor="${k}">${escapeHtml(label)}</button>`).join('')}</div><div class="theme-options" id="fairyModeGrid" style="margin-top:10px;">${Object.entries(FAIRY_MODES).map(([k,label])=>`<button type="button" class="theme-option ${(settings.fairyMode||'twinkle')===k?'active':''}" data-fmode="${k}">${escapeHtml(label)}</button>`).join('')}</div></div>`;
   document.getElementById('uploadRoomBgBtn').addEventListener('click',()=>document.getElementById('roomBgFileInput').click());
-  document.getElementById('setRoomBgBtn').addEventListener('click',()=>{const url=prompt('Ссылка на картинку комнаты:',getRoomBg().startsWith('data:')?'':getRoomBg());if(url===null)return;setRoomBg(url);showToast('Фон комнаты обновлён');});
-  document.getElementById('startCalibBtn').addEventListener('click',()=>{switchTab('nook');calibrating=true;document.getElementById('roomStage').classList.add('calibrating');});
-  document.getElementById('settingsExportBtn').addEventListener('click',exportBackup);
+  document.getElementById('clearRoomBgBtn').addEventListener('click',()=>{setRoomBg('');showToast('Подложка сброшена');});
   document.getElementById('settingsWoodGrid').addEventListener('click',e=>{const b=e.target.closest('[data-wood]');if(!b)return;settings.wood=b.dataset.wood;settings.woodChosen=true;saveSettings();applyWoodStyle();renderBookcase();renderJar();renderSettings();});
   document.getElementById('fairyColorGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fcolor]');if(!b)return;settings.fairyColor=b.dataset.fcolor;saveSettings();applyFairyStyle();renderBookcase();renderSettings();});
   document.getElementById('fairyModeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fmode]');if(!b)return;settings.fairyMode=b.dataset.fmode;saveSettings();renderBookcase();renderSettings();});
 }
 
-function makeBookEl(book){const pose=normalizePose(book.pose);const el=document.createElement('div');el.className='shelf-book pose-'+pose;el.dataset.bookId=book.id;const sz=bookDimensions(book);el.style.width=sz.width+'px';el.style.height=sz.height+'px';el.style.left=(book.x||0)+'px';el.style.bottom=(book.y||0)+'px';const url=pose==='pages'?(book.coverUrl||''):(book.spineUrl||'');const fb='<div class="book-spine-fallback"><span class="book-spine-title">'+escapeHtml(book.title)+'</span><span class="book-spine-gold"></span><span class="book-spine-author">'+escapeHtml(book.author||'')+'</span></div>';el.innerHTML='<div class="book-visual">'+(url?`<img src="${escapeHtml(url)}" alt="" loading="lazy">`:fb)+'</div>';el.addEventListener('click',()=>{const libMatch=library.find(x=>bookUniqueKey(x)===bookUniqueKey(book));if(libMatch)openBookDetailByLibId(libMatch.id);else showToast(book.title);});return el;}
-function renderBookcase(){const bc=document.getElementById('bookcase'),frag=document.createDocumentFragment();state.shelves.forEach(shelf=>{const books=state.books.filter(b=>b.shelfId===shelf.id);const unit=document.createElement('section');unit.className='shelf-unit';const label=document.createElement('div');label.className='shelf-label';label.innerHTML='<span>'+escapeHtml(shelf.title)+'</span><span>'+books.length+' том.</span>';const row=document.createElement('div');row.className='shelf-row';if(!books.length)row.innerHTML='<div class="empty-shelf">Полка ждёт свои первые истории...</div>';else{let cur=22;books.forEach(b=>{if(b.x==null){b.x=cur;cur+=bookDimensions(b).width+8;}row.appendChild(makeBookEl(b));});}const plank=document.createElement('div');plank.className='shelf-plank-wrap';plank.innerHTML='<div class="shelf-plank-top"></div><div class="shelf-plank-front"></div>';const lw=document.createElement('div');lw.className='fairy-lights-wrap';lw.innerHTML='<div class="fairy-wire"></div>';const lights=document.createElement('div');lights.className='fairy-lights';lights.dataset.mode=settings.fairyMode||'twinkle';lights.dataset.color=settings.fairyColor||'amber';for(let k=0;k<16;k++){const d=document.createElement('div');d.className='fairy-light';lights.appendChild(d);}lw.appendChild(lights);unit.append(label,row,plank,lw);frag.appendChild(unit);});bc.innerHTML='';bc.appendChild(frag);}
+function makeBookEl(book){
+  const el=document.createElement('div');el.className='shelf-book';
+  const sz=bookDimensions(book);el.style.width=sz.width+'px';el.style.height=sz.height+'px';
+  el.style.left=(book.x||0)+'px';el.style.bottom='0px';
+  const fb='<div class="book-spine-fallback"><span class="book-spine-title">'+escapeHtml(book.title)+'</span><span class="book-spine-gold"></span><span class="book-spine-author">'+escapeHtml(book.author||'')+'</span></div>';
+  el.innerHTML='<div class="book-visual">'+(book.coverUrl?`<img src="${escapeHtml(book.coverUrl)}" alt="" loading="lazy">`:fb)+'</div>';
+  el.addEventListener('click',()=>{const libMatch=library.find(x=>bookUniqueKey(x)===bookUniqueKey(book));if(libMatch)openBookDetailByLibId(libMatch.id);else showToast(book.title);});
+  return el;
+}
+function renderBookcase(){
+  const bc=document.getElementById('bookcase'),frag=document.createDocumentFragment();
+  state.shelves.forEach(shelf=>{
+    const books=state.books.filter(b=>b.shelfId===shelf.id);
+    const unit=document.createElement('section');unit.className='shelf-unit';
+    const label=document.createElement('div');label.className='shelf-label';
+    label.innerHTML='<span>'+escapeHtml(shelf.title)+'</span><span>'+pluralVolumes(books.length)+'</span>';
+    const row=document.createElement('div');row.className='shelf-row';
+    if(!books.length)row.innerHTML='<div class="empty-shelf">Полка ждёт свои первые истории...</div>';
+    else{let cur=22;books.forEach(b=>{if(b.x==null){b.x=cur;cur+=bookDimensions(b).width+8;}row.appendChild(makeBookEl(b));});}
+    const plank=document.createElement('div');plank.className='shelf-plank-wrap';plank.innerHTML='<div class="shelf-plank-top"></div><div class="shelf-plank-front"></div>';
+    const lw=document.createElement('div');lw.className='fairy-lights-wrap';lw.innerHTML='<div class="fairy-wire"></div>';
+    const lights=document.createElement('div');lights.className='fairy-lights';lights.dataset.mode=settings.fairyMode||'twinkle';lights.dataset.color=settings.fairyColor||'amber';
+    for(let k=0;k<16;k++){const d=document.createElement('div');d.className='fairy-light';lights.appendChild(d);}
+    lw.appendChild(lights);unit.append(label,row,plank,lw);frag.appendChild(unit);
+  });
+  bc.innerHTML='';bc.appendChild(frag);
+}
 
 function switchTab(tab){
   activeTab=tab;settings.activeTab=tab;saveSettings();
@@ -615,7 +759,7 @@ function switchTab(tab){
   if(tab==='settings')renderSettings();
   if(tab==='library')renderLibrary();
   if(tab==='jar')renderJar();
-  if(tab==='nook'){applyHotspots();applyRoomAtmosphere();}
+  if(tab==='nook')applyRoomAtmosphere();
   updateScrollTopBtn();
 }
 
@@ -651,35 +795,78 @@ function openBookDetailByLibId(id){
   document.getElementById('bookDetailModal').classList.add('open');
 }
 
+/* Layered 2D room: parallax + weather clipped inside BOTH arched window paths */
 (function initRoomScene(){
-  const stage=document.getElementById('roomStage'),depth=document.getElementById('roomDepth'),canvas=document.getElementById('roomWeatherCanvas');
-  const setTilt=(nx,ny)=>{depth.style.setProperty('--px',(nx*16).toFixed(1)+'px');depth.style.setProperty('--py',(ny*12).toFixed(1)+'px');};
-  stage.addEventListener('mousemove',e=>{if(calibrating)return;const r=stage.getBoundingClientRect();setTilt((e.clientX-r.left)/r.width-0.5,(e.clientY-r.top)/r.height-0.5);});
+  const stage=document.getElementById('roomStage'),canvas=document.getElementById('roomWeatherCanvas');
+  const setTilt=(nx,ny)=>{
+    stage.style.setProperty('--px',(nx*18).toFixed(1)+'px');
+    stage.style.setProperty('--py',(ny*12).toFixed(1)+'px');
+  };
+  stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect();setTilt((e.clientX-r.left)/r.width-0.5,(e.clientY-r.top)/r.height-0.5);});
   stage.addEventListener('mouseleave',()=>setTilt(0,0));
+
   const ctx=canvas.getContext('2d');
-  const drops=Array.from({length:64},()=>({x:Math.random(),y:Math.random(),len:0.06+Math.random()*0.07,spd:0.01+Math.random()*0.014,r:1+Math.random()*1.8}));
+  const drops=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),spd:0.011+Math.random()*0.014,r:1.1+Math.random()*1.8}));
+  const dust=Array.from({length:22},()=>({x:Math.random(),y:Math.random(),r:0.8+Math.random()*1.5,vx:(Math.random()-0.5)*0.0005,vy:-0.0004-Math.random()*0.0006}));
+
+  function buildWindowPaths(w,h){
+    // Matches SVG viewBox 1200x760 with slice mapping
+    const scale=Math.max(w/1200,h/760);
+    const ox=(w-1200*scale)/2, oy=(h-760*scale)/2;
+    const toPt=(x,y)=>[ox+x*scale, oy+y*scale];
+    const rects=[
+      {x:120,y:120,w:230,h:400},
+      {x:850,y:120,w:230,h:400}
+    ];
+    return rects.map(rc=>{
+      const [x,y]=toPt(rc.x,rc.y);
+      return {x,y,w:rc.w*scale,h:rc.h*scale};
+    });
+  }
+
   const tick=()=>{
     if(activeTab==='nook'){
       const lvl=LAMP_LEVELS[settings.lampLevel]||LAMP_LEVELS[1];
-      const flick=lvl.glow>0?(1+Math.sin(Date.now()*0.008)*0.05+Math.cos(Date.now()*0.019)*0.03):0;
+      const flick=lvl.glow>0?(1+Math.sin(Date.now()*0.007)*0.04+Math.cos(Date.now()*0.017)*0.025):0;
       document.documentElement.style.setProperty('--lamp-flicker',flick.toFixed(3));
       const w=canvas.width=stage.clientWidth||400,h=canvas.height=stage.clientHeight||500;
       ctx.clearRect(0,0,w,h);
+
       const mode=settings.weather||'rain';
-      const hs=settings.hotspots||DEFAULT_HOTSPOTS;
-      if(mode==='rain'||mode==='snow'){
-        for(const z of [hs.windowL,hs.windowR]){
-          const zx=z.l/100*w,zy=z.t/100*h,zw=z.w/100*w,zh=z.h/100*h;
-          ctx.save();ctx.beginPath();ctx.rect(zx,zy,zw,zh);ctx.clip();
+      const wins=buildWindowPaths(w,h);
+      for(const z of wins){
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(z.x,z.y,z.w,z.h,[z.w/2,z.w/2,2,2]);
+        ctx.clip();
+        const g=ctx.createLinearGradient(0,z.y,0,z.y+z.h);
+        g.addColorStop(0,getComputedStyle(document.documentElement).getPropertyValue('--window-sky-top').trim()||'#0d1424');
+        g.addColorStop(1,getComputedStyle(document.documentElement).getPropertyValue('--window-sky-bot').trim()||'#1e2c44');
+        ctx.fillStyle=g;ctx.fillRect(z.x,z.y,z.w,z.h);
+
+        if(mode==='rain'||mode==='snow'){
           for(const d of drops){
             d.y+=d.spd*(mode==='snow'?0.35:1);
             if(d.y>1.05){d.y=-0.05;d.x=Math.random();}
-            const px=zx+d.x*zw,py=zy+d.y*zh;
-            if(mode==='rain'){ctx.strokeStyle='rgba(205,224,250,0.42)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-1.5,py+d.len*zh*0.5);ctx.stroke();}
-            else{ctx.fillStyle='rgba(235,244,255,0.75)';ctx.beginPath();ctx.arc(px,py,d.r,0,Math.PI*2);ctx.fill();}
+            const px=z.x+d.x*z.w,py=z.y+d.y*z.h;
+            if(mode==='rain'){
+              ctx.strokeStyle='rgba(210,228,252,0.48)';ctx.lineWidth=1.1;
+              ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-2,py+18);ctx.stroke();
+            }else{
+              ctx.fillStyle='rgba(238,246,255,0.82)';
+              ctx.beginPath();ctx.arc(px,py,d.r,0,Math.PI*2);ctx.fill();
+            }
           }
-          ctx.restore();
         }
+        ctx.restore();
+      }
+
+      // Soft dust motes in the room
+      ctx.fillStyle='rgba(255,216,154,0.28)';
+      for(const p of dust){
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.y<0)p.y=1;if(p.x<0)p.x=1;if(p.x>1)p.x=0;
+        ctx.beginPath();ctx.arc(p.x*w,p.y*h,p.r,0,Math.PI*2);ctx.fill();
       }
     }
     requestAnimationFrame(tick);
@@ -687,29 +874,24 @@ function openBookDetailByLibId(id){
   tick();
 })();
 
-(function initCalibration(){
-  let dragEl=null,sx=0,sy=0,ol=0,ot=0;
-  document.querySelectorAll('.room-hotspot').forEach(el=>{
-    const start=e=>{if(!calibrating)return;e.preventDefault();e.stopPropagation();dragEl=el;const pt=e.touches?e.touches[0]:e;sx=pt.clientX;sy=pt.clientY;ol=parseFloat(el.style.left)||0;ot=parseFloat(el.style.top)||0;};
-    el.addEventListener('mousedown',start);el.addEventListener('touchstart',start,{passive:false});
-  });
-  const move=e=>{if(!dragEl)return;const pt=e.touches?e.touches[0]:e;const st=document.getElementById('roomDepth').getBoundingClientRect();const nl=Math.max(0,Math.min(92,ol+(pt.clientX-sx)/st.width*100));const nt=Math.max(0,Math.min(92,ot+(pt.clientY-sy)/st.height*100));dragEl.style.left=nl+'%';dragEl.style.top=nt+'%';settings.hotspots[dragEl.dataset.hs].l=Math.round(nl*10)/10;settings.hotspots[dragEl.dataset.hs].t=Math.round(nt*10)/10;};
-  const end=()=>{if(dragEl){dragEl=null;saveSettings();}};
-  document.addEventListener('mousemove',move);document.addEventListener('touchmove',move,{passive:false});document.addEventListener('mouseup',end);document.addEventListener('touchend',end);
-  document.getElementById('calibDoneBtn').addEventListener('click',()=>{calibrating=false;document.getElementById('roomStage').classList.remove('calibrating');saveSettings();showToast('Позиции сохранены');});
-})();
+const cycleLamp=()=>{settings.lampLevel=((settings.lampLevel||0)+1)%LAMP_LEVELS.length;saveSettings();applyRoomAtmosphere();showToast(LAMP_LEVELS[settings.lampLevel].label);};
+const cycleWeather=()=>{const idx=WEATHER_MODES.indexOf(settings.weather||'rain');settings.weather=WEATHER_MODES[(idx+1)%WEATHER_MODES.length];saveSettings();applyRoomAtmosphere();showToast('Погода: '+WEATHER_LABELS[settings.weather]);};
+const openReadingSheet=()=>{selectedPickId=null;document.getElementById('readingPickSearch').value='';renderReadingModalLists();renderReadingPickList();document.getElementById('startReadingModal').classList.add('open');};
 
-document.getElementById('hsLamp').addEventListener('click',()=>{if(calibrating)return;settings.lampLevel=((settings.lampLevel||0)+1)%LAMP_LEVELS.length;saveSettings();applyRoomAtmosphere();showToast(LAMP_LEVELS[settings.lampLevel].label);});
-document.getElementById('hsChandelier').addEventListener('click',()=>{if(calibrating)return;settings.chandelierOn=!settings.chandelierOn;saveSettings();applyRoomAtmosphere();showToast(settings.chandelierOn?'Люстра включена':'Люстра приглушена');});
-document.querySelectorAll('[data-action="weather"]').forEach(el=>el.addEventListener('click',()=>{if(calibrating)return;const idx=WEATHER_MODES.indexOf(settings.weather||'rain');settings.weather=WEATHER_MODES[(idx+1)%WEATHER_MODES.length];saveSettings();applyRoomAtmosphere();showToast(WEATHER_LABELS[settings.weather]);}));
-document.getElementById('hsBook').addEventListener('click',()=>{if(calibrating)return;selectedPickId=null;document.getElementById('readingPickSearch').value='';renderReadingModalLists();renderReadingPickList();document.getElementById('startReadingModal').classList.add('open');});
-document.getElementById('hsTable').addEventListener('click',()=>{if(calibrating)return;renderReadingModalLists();renderReadingPickList();document.getElementById('startReadingModal').classList.add('open');});
-document.getElementById('hsPainting').addEventListener('click',()=>{if(calibrating)return;switchTab('jar');});
+document.getElementById('hsLamp').addEventListener('click',cycleLamp);
+document.getElementById('hudLampBtn').addEventListener('click',cycleLamp);
+document.getElementById('hudWeatherBtn').addEventListener('click',cycleWeather);
+document.getElementById('hudReadingBtn').addEventListener('click',openReadingSheet);
+document.getElementById('hsChandelier').addEventListener('click',()=>{settings.chandelierOn=!settings.chandelierOn;saveSettings();applyRoomAtmosphere();showToast(settings.chandelierOn?'Люстра включена':'Люстра приглушена');});
+document.querySelectorAll('[data-action="weather"]').forEach(el=>el.addEventListener('click',cycleWeather));
+document.getElementById('hsBook').addEventListener('click',openReadingSheet);
+document.getElementById('hsTable').addEventListener('click',openReadingSheet);
+document.getElementById('hsPainting').addEventListener('click',()=>switchTab('jar'));
 document.getElementById('confirmStartReadingBtn').addEventListener('click',()=>{const book=library.find(b=>b.id===selectedPickId);if(!book){showToast('Выбери книгу из списка');return;}state.readingSession.push({id:'sess-'+Date.now(),title:book.title,coverUrl:book.coverUrl||''});saveState();updateStats();renderReadingModalLists();showToast('Добавлено в «Читаю сейчас»');});
 document.getElementById('readingPickSearch').addEventListener('input',renderReadingPickList);
 
-document.getElementById('roomBgFileInput').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{setRoomBg(await compressImageFile(f,1440,0.86));showToast('Арт комнаты загружен');}catch(_){showToast('Не удалось загрузить картинку');}});
-document.getElementById('enterShelfBtn').addEventListener('click',()=>{settings.woodChosen=true;saveSettings();applyWoodStyle();document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');switchTab(activeTab);renderBookcase();});
+document.getElementById('roomBgFileInput').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{setRoomBg(await compressImageFile(f,1440,0.86));showToast('Подложка загружена');}catch(_){showToast('Не удалось загрузить картинку');}});
+document.getElementById('enterShelfBtn').addEventListener('click',()=>{settings.woodChosen=true;saveSettings();applyWoodStyle();document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');switchTab('shelf');renderBookcase();});
 document.getElementById('openMenuBtn').addEventListener('click',()=>{applyTheme(true);updateStats();document.getElementById('welcomeScreen').classList.remove('hidden');document.getElementById('app').classList.add('hidden');document.body.classList.remove('in-nook');});
 document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>switchTab(tab.dataset.tab)));
 document.querySelectorAll('#librarySubtabs .library-subtab').forEach(t=>t.addEventListener('click',()=>{librarySubtab=t.dataset.subtab;renderLibrary();}));
@@ -719,11 +901,11 @@ document.getElementById('closeBookDetail').addEventListener('click',()=>document
 document.getElementById('saveJournalBtn').addEventListener('click',()=>{const b=library.find(x=>x.id===currentBookId);if(!b)return;b.journal.finished=document.getElementById('detailFinishedCheck').checked;b.series=document.getElementById('detailSeriesInput').value.trim();saveLibrary();updateStats();renderLibrary();renderJar();document.getElementById('bookDetailModal').classList.remove('open');showToast('Сохранено');});
 document.getElementById('closeFormModal').addEventListener('click',()=>document.getElementById('bookFormModal').classList.remove('open'));
 document.getElementById('openAddBookBtn').addEventListener('click',()=>{const sel=document.getElementById('shelfSelect');sel.innerHTML=state.shelves.map(s=>`<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`).join('');document.getElementById('bookFormModal').classList.add('open');});
-document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('titleInput').value.trim();if(!title)return;const book={id:'bk-'+Date.now(),title,author:document.getElementById('authorInput').value.trim(),series:document.getElementById('seriesInput').value.trim(),status:document.getElementById('statusInput').value,shelfId:document.getElementById('shelfSelect').value,coverUrl:cleanCoverUrl(document.getElementById('coverUrlInput').value),pose:'stand'};state.books.push(book);if(!library.some(x=>bookUniqueKey(x)===bookUniqueKey(book))){library.push({id:'lib-'+Date.now(),title:book.title,author:book.author,series:book.series,coverUrl:book.coverUrl,journal:defaultJournal({finished:book.status==='finished'})});saveLibrary();}saveState();updateStats();renderBookcase();document.getElementById('bookFormModal').classList.remove('open');e.target.reset();showToast('Книга добавлена на полку');});
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('titleInput').value.trim();if(!title)return;const book={id:'bk-'+Date.now(),title,author:document.getElementById('authorInput').value.trim(),series:document.getElementById('seriesInput').value.trim(),status:document.getElementById('statusInput').value,shelfId:document.getElementById('shelfSelect').value,coverUrl:cleanCoverUrl(document.getElementById('coverUrlInput').value)};state.books.push(book);if(!library.some(x=>bookUniqueKey(x)===bookUniqueKey(book))){library.push({id:'lib-'+Date.now(),title:book.title,author:book.author,series:book.series,coverUrl:book.coverUrl,journal:defaultJournal({finished:book.status==='finished'})});saveLibrary();}saveState();updateStats();renderBookcase();document.getElementById('bookFormModal').classList.remove('open');e.target.reset();showToast('Книга добавлена на полку');});
 document.getElementById('addLibraryBookBtn').addEventListener('click',()=>document.getElementById('libraryBookModal').classList.add('open'));
 document.getElementById('closeLibraryBookModal').addEventListener('click',()=>document.getElementById('libraryBookModal').classList.remove('open'));
 document.getElementById('libraryBookForm').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('libTitle').value.trim();if(!title)return;library.push({id:'lib-'+Date.now(),title,author:document.getElementById('libAuthor').value.trim(),series:document.getElementById('libSeries').value.trim(),coverUrl:cleanCoverUrl(document.getElementById('libCoverUrl').value),journal:defaultJournal({})});saveLibrary();updateStats();renderLibrary();document.getElementById('libraryBookModal').classList.remove('open');e.target.reset();showToast('Добавлено в библиотеку');});
-document.getElementById('addShelfBtn').addEventListener('click',()=>{const n=prompt('✦ Назовите новую полку:');if(!n||!n.trim())return;state.shelves.push({id:'shelf-'+Date.now(),title:n.trim(),tags:[]});saveState();renderBookcase();showToast('Полка добавлена');});
+document.getElementById('addShelfBtn').addEventListener('click',()=>{const n=prompt('✦ Назовите новую полку:');if(!n||!n.trim())return;state.shelves.push({id:'shelf-'+Date.now(),title:n.trim()});saveState();renderBookcase();showToast('Полка добавлена');});
 document.getElementById('librarySearch').addEventListener('input',e=>{librarySearchQuery=e.target.value;renderLibrary();});
 document.getElementById('welcomeWoodRow').addEventListener('click',e=>{const b=e.target.closest('.wood-option');if(!b)return;settings.wood=b.dataset.wood;saveSettings();applyWoodStyle();});
 document.getElementById('themePills').addEventListener('click',e=>{const p=e.target.closest('.theme-pill');if(!p)return;settings.theme=p.dataset.mode;saveSettings();applyTheme(true);});
@@ -732,7 +914,7 @@ window.addEventListener('scroll',updateScrollTopBtn,{passive:true});
 
 (function initDust(){const canvas=document.getElementById('dustCanvas'),screen=document.getElementById('welcomeScreen');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0;const resize=()=>{w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;};resize();window.addEventListener('resize',resize);const particles=Array.from({length:24},()=>({x:Math.random()*w,y:Math.random()*h,r:0.9+Math.random()*2,vx:(Math.random()-0.5)*0.2,vy:-0.12-Math.random()*0.22,a:0.2+Math.random()*0.55}));const tick=()=>{if(!screen.classList.contains('hidden')){ctx.clearRect(0,0,w,h);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--spark-color').trim()||'rgba(201,162,94,0.5)';for(const p of particles){p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;ctx.globalAlpha=p.a*(0.65+0.35*Math.sin(Date.now()*0.002+p.x));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}requestAnimationFrame(tick);};tick();})();
 
-applyTheme(true);applyWoodStyle();applyFairyStyle();applyRoomBg();applyHotspots();applyRoomAtmosphere();updateStats();
+applyTheme(true);applyWoodStyle();applyFairyStyle();applyRoomBg();applyRoomAtmosphere();updateStats();
 setInterval(()=>applyTheme(false),60000);
 </script>
 </body>
