@@ -113,33 +113,110 @@ input,select,textarea{font-family:inherit;}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
 .section-head h2{font-size:23px;font-weight:600;color:var(--gold);}
 
-/* Tarot shuffle + spread */
-.tarot-stage{position:relative;min-height:250px;}
-.tarot-deck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-@media(max-width:520px){.tarot-deck{gap:8px;}}
-.tarot-card{position:relative;aspect-ratio:2/3.25;border-radius:14px;perspective:900px;cursor:pointer;transition:transform .35s ease,opacity .35s ease;}
-.tarot-stage.shuffling .tarot-card:nth-child(1){animation:shuffleLeft .55s ease-in-out infinite alternate;}
-.tarot-stage.shuffling .tarot-card:nth-child(2){animation:shuffleMid .55s ease-in-out infinite alternate;}
-.tarot-stage.shuffling .tarot-card:nth-child(3){animation:shuffleRight .55s ease-in-out infinite alternate;}
-@keyframes shuffleLeft{0%{transform:translateX(0) rotate(0deg);}100%{transform:translateX(78%) rotate(11deg);}}
-@keyframes shuffleMid{0%{transform:scale(1);}100%{transform:scale(1.06) translateY(-6px);}}
-@keyframes shuffleRight{0%{transform:translateX(0) rotate(0deg);}100%{transform:translateX(-78%) rotate(-11deg);}}
-.tarot-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .68s cubic-bezier(0.22,1,0.36,1);}
-.tarot-card.flipped .tarot-inner{transform:rotateY(180deg);}
-.tarot-card.chosen{transform:translateY(-6px) scale(1.02);}
-.tarot-card.chosen .tarot-face{border-color:var(--gold);box-shadow:0 12px 32px rgba(166,38,59,0.38);}
-.tarot-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,94,0.42);}
-.tarot-back{background:radial-gradient(circle at 50% 50%,rgba(166,38,59,0.42),rgba(16,10,14,0.97) 72%),repeating-linear-gradient(45deg,rgba(201,162,94,0.06) 0 2px,transparent 2px 10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;}
-.tarot-sigil{width:44px;height:44px;border-radius:50%;border:1px solid rgba(235,196,125,0.58);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#f5dfb8;}
-.tarot-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(243,236,232,0.74);}
-.tarot-front{transform:rotateY(180deg);background:#140e12;display:flex;flex-direction:column;}
-.tarot-front img{width:100%;height:66%;object-fit:cover;display:block;}
-.tarot-front-noimg{height:66%;display:grid;place-items:center;background:linear-gradient(160deg,#34121b,#140b0e);font-size:28px;}
-.tarot-caption{padding:7px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4px;}
-.tarot-title{font-family:'Cormorant Garamond',serif;font-size:13.5px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.tarot-start-btn{width:100%;padding:5px 6px;border-radius:8px;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;font-size:10.5px;font-weight:600;}
+/* Ancient Chest -> Flying Letters -> 3 Sealed Envelopes */
+.chest-ritual{
+  position:relative;overflow:hidden;border-radius:18px;padding:18px 12px 16px;
+  background:radial-gradient(ellipse 80% 70% at 50% 25%,rgba(166,38,59,0.22),rgba(10,7,9,0.92) 72%);
+  border:1px solid rgba(201,162,94,0.24);
+}
+.chest-stage{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:146px;margin-bottom:14px;
+}
+.chest-glow{
+  position:absolute;width:160px;height:80px;border-radius:999px;
+  background:radial-gradient(circle,rgba(245,180,92,0.55),rgba(166,38,59,0.22) 60%,transparent 75%);
+  filter:blur(14px);opacity:0;transform:scale(0.6);transition:all .5s ease;pointer-events:none;
+}
+.chest-ritual.opening .chest-glow,
+.chest-ritual.settled .chest-glow{opacity:1;transform:scale(1.25);}
 
-/* Streak + Calendar with book starts */
+.chest-box{
+  position:relative;width:148px;height:88px;cursor:pointer;z-index:2;
+  transition:transform .25s ease;
+}
+.chest-box:hover{transform:translateY(-2px);}
+.chest-lid{
+  position:absolute;top:0;left:0;right:0;height:38px;border-radius:16px 16px 6px 6px;
+  background:linear-gradient(180deg,#4c2b1d,#26130d 72%,#170b08);
+  border:1px solid rgba(201,162,94,0.48);transform-origin:bottom center;
+  transition:transform .65s cubic-bezier(0.22,1,0.36,1);
+  box-shadow:0 6px 16px rgba(0,0,0,0.65);
+}
+.chest-lid::before,.chest-lid::after{
+  content:"";position:absolute;top:0;bottom:0;width:12px;
+  background:linear-gradient(180deg,#e2be76,#7f5922);opacity:0.85;
+}
+.chest-lid::before{left:22px;}.chest-lid::after{right:22px;}
+.chest-base{
+  position:absolute;bottom:0;left:4px;right:4px;height:56px;border-radius:6px 6px 14px 14px;
+  background:linear-gradient(180deg,#371e14,#1b0e0a 75%,#110806);
+  border:1px solid rgba(201,162,94,0.42);
+  box-shadow:inset 0 10px 18px rgba(0,0,0,0.85),0 12px 26px rgba(0,0,0,0.75);
+}
+.chest-lock{
+  position:absolute;top:29px;left:50%;transform:translateX(-50%);width:22px;height:26px;border-radius:6px;
+  background:linear-gradient(145deg,#edd08a,#8a6125);border:1px solid rgba(255,240,200,0.6);z-index:3;
+}
+.chest-ritual.opening .chest-lid,
+.chest-ritual.settled .chest-lid{transform:rotateX(-68deg) translateY(-10px);}
+
+.flying-letters{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:4;}
+.fly-letter{
+  position:absolute;left:50%;top:58%;width:34px;height:22px;border-radius:3px;
+  background:linear-gradient(135deg,#e9dcc7,#b99d78);border:1px solid rgba(122,28,43,0.75);
+  box-shadow:0 6px 14px rgba(0,0,0,0.55);opacity:0;
+}
+.chest-ritual.opening .fly-letter{animation:flyOut 1.05s cubic-bezier(0.18,0.85,0.32,1) forwards;}
+@keyframes flyOut{
+  0%{opacity:0;transform:translate(-50%,0) scale(0.5) rotate(0deg);}
+  18%{opacity:1;}
+  100%{opacity:0;transform:translate(calc(-50% + var(--tx,0px)),calc(var(--ty,-130px))) scale(1.05) rotate(var(--rot,25deg));}
+}
+.chest-hint{margin-top:10px;font-size:12px;color:var(--text-muted);letter-spacing:0.04em;}
+
+/* 3 Sealed Envelopes on Table */
+.letters-table{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease;
+}
+.letters-table.visible{opacity:1;transform:translateY(0);}
+@media(max-width:600px){.letters-table{grid-template-columns:1fr;}}
+
+.sealed-letter{
+  position:relative;min-height:208px;border-radius:16px;padding:14px;cursor:pointer;
+  background:linear-gradient(160deg,#2c1e19,#191113 62%,#110c0e);
+  border:1px solid rgba(201,162,94,0.34);
+  box-shadow:0 12px 26px rgba(0,0,0,0.55);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
+  transition:transform .28s ease,border-color .25s ease;
+}
+.sealed-letter:hover{transform:translateY(-4px);border-color:var(--gold);}
+.ribbon-v{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:10px;background:linear-gradient(90deg,#5a111e,#b52a42 50%,#4d0d18);opacity:0.88;pointer-events:none;transition:opacity .35s ease;}
+.ribbon-h{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:10px;background:linear-gradient(180deg,#5a111e,#b52a42 50%,#4d0d18);opacity:0.88;pointer-events:none;transition:opacity .35s ease;}
+.sealed-letter.opened .ribbon-v,.sealed-letter.opened .ribbon-h{opacity:0.14;}
+
+.wax-seal-btn{
+  position:relative;z-index:2;width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;font-weight:700;color:#fae7cb;
+  border:1px solid rgba(245,215,165,0.65);box-shadow:0 6px 18px rgba(0,0,0,0.65);
+  transition:transform .3s ease,filter .3s ease;
+}
+.wax-seal-btn[data-wax="crimson"]{background:radial-gradient(circle at 35% 30%,#cf354e,#6c1020 75%,#36050d);}
+.wax-seal-btn[data-wax="gold"]{background:radial-gradient(circle at 35% 30%,#e2bc6d,#8d6423 75%,#452f0c);}
+.wax-seal-btn[data-wax="obsidian"]{background:radial-gradient(circle at 35% 30%,#564b54,#231c22 75%,#100c10);}
+.sealed-letter.opened .wax-seal-btn{transform:scale(0.72);filter:brightness(0.7);}
+.sealed-label{position:relative;z-index:2;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);}
+
+.letter-content{position:relative;z-index:2;display:flex;gap:11px;align-items:center;width:100%;text-align:left;animation:fadeInUp .35s ease;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.letter-cover{width:62px;aspect-ratio:2/3;border-radius:7px;overflow:hidden;flex-shrink:0;border:1px solid rgba(201,162,94,0.45);background:var(--bg-elevated);}
+.letter-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.letter-title{font-family:'Cormorant Garamond',serif;font-size:16.5px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.letter-author{font-size:11.5px;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.letter-start-btn{margin-top:7px;padding:6px 10px;border-radius:9px;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;font-size:11px;font-weight:600;width:100%;}
+
+/* Streak + Calendar */
 .two-col-home{display:grid;grid-template-columns:1fr;gap:14px;}
 @media(min-width:720px){.two-col-home{grid-template-columns:0.82fr 1.18fr;}}
 .streak-box{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:rgba(122,28,43,0.16);border:1px solid rgba(166,38,59,0.38);margin-bottom:12px;}
@@ -366,11 +443,21 @@ input,select,textarea{font-family:inherit;}
 
         <div class="section-card">
           <div class="section-head">
-            <h2>Расклад из трёх карт</h2>
-            <button type="button" class="btn-secondary" id="shuffleTarotBtn" style="padding:7px 12px;font-size:12px;">✦ Перетасовать</button>
+            <h2>Сундук с письмами</h2>
+            <button type="button" class="btn-secondary" id="resetChestBtn" style="padding:7px 12px;font-size:12px;">✦ Закрыть сундук</button>
           </div>
-          <div class="tarot-stage" id="tarotStage">
-            <div class="tarot-deck" id="tarotDeck"></div>
+          <div class="chest-ritual" id="chestRitual">
+            <div class="chest-stage">
+              <div class="chest-glow"></div>
+              <div class="flying-letters" id="flyingLetters"></div>
+              <div class="chest-box" id="chestBox" role="button" tabindex="0" aria-label="Открыть древний сундук">
+                <div class="chest-lid"></div>
+                <div class="chest-lock"></div>
+                <div class="chest-base"></div>
+              </div>
+              <div class="chest-hint" id="chestHint">Нажми на сундук, чтобы выпустить письма</div>
+            </div>
+            <div class="letters-table" id="lettersTable"></div>
           </div>
         </div>
 
@@ -506,9 +593,9 @@ input,select,textarea{font-family:inherit;}
 
 <div class="toast" id="toast"></div>
 <script>
-const STORAGE_KEY='nocturne_shelf_v38';
-const SETTINGS_KEY='nocturne_settings_v38';
-const LIBRARY_KEY='nocturne_library_v22';
+const STORAGE_KEY='nocturne_shelf_v39';
+const SETTINGS_KEY='nocturne_settings_v39';
+const LIBRARY_KEY='nocturne_library_v23';
 const JAR_CAPACITY=10;
 const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное'},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези'}],books:[],readingDays:[],bestStreak:0,currentBookId:null,bookStarts:{}};
 const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false,activeTab:'home'};
@@ -521,6 +608,11 @@ const QUOTES={
   evening:['«Не всякое падение ведёт в бездну; порой это единственный способ оказаться в его руках».','«Тьма не обязательно хочет тебя сломать — иногда она просто хочет, чтобы ты перестала её бояться».'],
   night:['«Он не пытался стать для неё спасением — он просто сделал так, чтобы ей больше не от кого было спасаться».','«Некоторые проклятия выглядят настолько притягательно, что ты добровольно произносишь их вслух».']
 };
+const WAX_META=[
+  {wax:'crimson',label:'Рубиновый воск'},
+  {wax:'gold',label:'Золотой воск'},
+  {wax:'obsidian',label:'Тёмный воск'}
+];
 
 function pluralVolumes(n){const abs=Math.abs(Number(n)||0);const m100=abs%100;if(m100>=11&&m100<=14)return abs+' томов';const m10=abs%10;if(m10===1)return abs+' том';if(m10>=2&&m10<=4)return abs+' тома';return abs+' томов';}
 function escapeHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -555,7 +647,7 @@ let settings=loadSettings();
 let activeTab='home';
 let librarySubtab='all';let seriesSortMode='volume-asc';let librarySearchQuery='';let currentBookId=null;
 let calDate=new Date();let selectedDayKey=toDayKey();
-let tarotCards=[];let isShuffling=false;
+let chestLetters=[];let chestBusy=false;
 
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2300);}
 function detectTimePeriod(){const h=new Date().getHours();if(h>=5&&h<12)return'morning';if(h>=12&&h<17)return'day';if(h>=17&&h<23)return'evening';return'night';}
@@ -616,7 +708,7 @@ function renderCurrentRead(){
   const box=document.getElementById('currentReadCard');
   const book=getCurrentBook();
   if(!book){
-    box.innerHTML='<div class="current-read-body"><div class="current-read-eyebrow">Сейчас читаю</div><div class="current-read-title">Пока нет выбранной книги</div><div class="current-read-author">Добавь том в библиотеку или вытяни карту из расклада ниже.</div></div>';
+    box.innerHTML='<div class="current-read-body"><div class="current-read-eyebrow">Сейчас читаю</div><div class="current-read-title">Пока нет выбранной книги</div><div class="current-read-author">Добавь том в библиотеку или открой сундук с письмами ниже.</div></div>';
     return;
   }
   const total=Math.max(0,Number(book.journal?.totalPages)||0);
@@ -654,63 +746,100 @@ function renderCurrentRead(){
   document.getElementById('homeOpenBookBtn').addEventListener('click',()=>openBookDetailByLibId(book.id));
 }
 
-function dealTarot(){
-  if(isShuffling)return;
-  const stage=document.getElementById('tarotStage');
+function spawnFlyingLetters(){
+  const container=document.getElementById('flyingLetters');
+  container.innerHTML='';
+  const count=16;
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');
+    el.className='fly-letter';
+    const tx=(Math.random()-0.5)*290;
+    const ty=-75-Math.random()*115;
+    const rot=(Math.random()-0.5)*130;
+    el.style.setProperty('--tx',tx.toFixed(0)+'px');
+    el.style.setProperty('--ty',ty.toFixed(0)+'px');
+    el.style.setProperty('--rot',rot.toFixed(0)+'deg');
+    el.style.animationDelay=(i*0.035).toFixed(2)+'s';
+    container.appendChild(el);
+  }
+}
+
+function openChestRitual(){
+  if(chestBusy)return;
+  if(!library.length){showToast('Сначала добавь книги в библиотеку');return;}
+  const ritual=document.getElementById('chestRitual');
+  const table=document.getElementById('lettersTable');
+  const hint=document.getElementById('chestHint');
+
+  chestBusy=true;
+  table.classList.remove('visible');
+  ritual.classList.remove('settled');
+  ritual.classList.add('opening');
+  hint.textContent='Сундук открывается... письма разлетаются по столу';
+  spawnFlyingLetters();
+
   const pool=[...library];
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  const nextCards=pool.slice(0,3).map(b=>({book:b,flipped:false,chosen:false}));
-  if(!nextCards.length){tarotCards=[];renderTarot();return;}
-  isShuffling=true;
-  stage.classList.add('shuffling');
+  chestLetters=pool.slice(0,3).map((book,idx)=>({book,wax:WAX_META[idx%WAX_META.length],opened:false}));
+
   setTimeout(()=>{
-    tarotCards=nextCards;
-    stage.classList.remove('shuffling');
-    isShuffling=false;
-    renderTarot();
-  },620);
+    ritual.classList.remove('opening');
+    ritual.classList.add('settled');
+    hint.textContent='На столе осталось три письма — сломай печать на одном';
+    renderLettersTable();
+    table.classList.add('visible');
+    chestBusy=false;
+  },980);
 }
-function renderTarot(){
-  const deck=document.getElementById('tarotDeck');
-  if(!library.length){
-    deck.innerHTML='<div class="library-empty" style="grid-column:1/-1;">Добавь книги в библиотеку, чтобы тасовать расклад.</div>';
-    return;
-  }
-  if(!tarotCards.length){
-    const pool=[...library].slice(0,3);
-    tarotCards=pool.map(b=>({book:b,flipped:false,chosen:false}));
-  }
-  deck.innerHTML=tarotCards.map((item,idx)=>{
+
+function resetChestRitual(){
+  const ritual=document.getElementById('chestRitual');
+  const table=document.getElementById('lettersTable');
+  const hint=document.getElementById('chestHint');
+  ritual.classList.remove('opening','settled');
+  table.classList.remove('visible');
+  table.innerHTML='';
+  chestLetters=[];
+  hint.textContent='Нажми на сундук, чтобы выпустить письма';
+}
+
+function renderLettersTable(){
+  const table=document.getElementById('lettersTable');
+  table.innerHTML=chestLetters.map((item,idx)=>{
     const b=item.book;
-    return `<div class="tarot-card ${item.flipped?'flipped':''} ${item.chosen?'chosen':''}" data-idx="${idx}">
-      <div class="tarot-inner">
-        <div class="tarot-face tarot-back">
-          <div class="tarot-sigil">✦</div>
-          <div class="tarot-label">Карта ${idx+1}</div>
-        </div>
-        <div class="tarot-face tarot-front">
-          ${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="">`:'<div class="tarot-front-noimg">📖</div>'}
-          <div class="tarot-caption">
-            <div class="tarot-title">${escapeHtml(b.title)}</div>
-            <button type="button" class="tarot-start-btn" data-start-idx="${idx}">Начать читать</button>
-          </div>
+    if(!item.opened){
+      return `<div class="sealed-letter" data-idx="${idx}">
+        <div class="ribbon-v"></div><div class="ribbon-h"></div>
+        <div class="wax-seal-btn" data-wax="${item.wax.wax}">N</div>
+        <div class="sealed-label">Письмо ${idx+1} · ${item.wax.label}</div>
+      </div>`;
+    }
+    return `<div class="sealed-letter opened" data-idx="${idx}">
+      <div class="ribbon-v"></div><div class="ribbon-h"></div>
+      <div class="letter-content">
+        <div class="letter-cover">${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="">`:'<div class="no-cover">📖</div>'}</div>
+        <div style="flex:1;min-width:0;">
+          <div class="letter-title">${escapeHtml(b.title)}</div>
+          <div class="letter-author">${escapeHtml(b.author||'—')}</div>
+          <button type="button" class="letter-start-btn" data-start-idx="${idx}">Начать читать</button>
         </div>
       </div>
     </div>`;
   }).join('');
-  deck.querySelectorAll('.tarot-card').forEach(el=>{
+
+  table.querySelectorAll('.sealed-letter').forEach(el=>{
     el.addEventListener('click',e=>{
       const idx=Number(el.dataset.idx);
-      const card=tarotCards[idx];
-      if(!card)return;
+      const item=chestLetters[idx];
+      if(!item)return;
       if(e.target.closest('[data-start-idx]')){
         e.stopPropagation();
-        startBookToday(card.book);
+        startBookToday(item.book);
         return;
       }
-      if(!card.flipped){
-        tarotCards.forEach((c,i)=>{if(i===idx){c.flipped=true;c.chosen=true;}else c.chosen=false;});
-        renderTarot();
+      if(!item.opened){
+        item.opened=true;
+        renderLettersTable();
       }
     });
   });
@@ -851,6 +980,10 @@ function openBookDetailByLibId(id){
   document.getElementById('bookDetailModal').classList.add('open');
 }
 
+document.getElementById('chestBox').addEventListener('click',openChestRitual);
+document.getElementById('chestBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openChestRitual();});
+document.getElementById('resetChestBtn').addEventListener('click',resetChestRitual);
+
 document.getElementById('startBookFromDetailBtn').addEventListener('click',()=>{
   const b=library.find(x=>x.id===currentBookId);if(!b)return;
   startBookToday(b);
@@ -866,7 +999,6 @@ document.getElementById('markReadTodayBtn').addEventListener('click',()=>{
 });
 document.getElementById('prevMonthBtn').addEventListener('click',()=>{calDate=new Date(calDate.getFullYear(),calDate.getMonth()-1,1);renderStreakAndCalendar();});
 document.getElementById('nextMonthBtn').addEventListener('click',()=>{calDate=new Date(calDate.getFullYear(),calDate.getMonth()+1,1);renderStreakAndCalendar();});
-document.getElementById('shuffleTarotBtn').addEventListener('click',dealTarot);
 
 document.getElementById('enterShelfBtn').addEventListener('click',()=>{
   settings.woodChosen=true;saveSettings();applyWoodStyle();
@@ -912,7 +1044,7 @@ document.getElementById('libraryBookForm').addEventListener('submit',e=>{
   e.preventDefault();const title=document.getElementById('libTitle').value.trim();if(!title)return;
   const totalPages=Math.max(0,Number(document.getElementById('libTotalPages').value)||0);
   library.push({id:'lib-'+Date.now(),title,author:document.getElementById('libAuthor').value.trim(),series:document.getElementById('libSeries').value.trim(),coverUrl:cleanCoverUrl(document.getElementById('libCoverUrl').value),journal:defaultJournal({totalPages,currentPage:0})});
-  saveLibrary();updateStats();renderLibrary();renderTarot();
+  saveLibrary();updateStats();renderLibrary();
   document.getElementById('libraryBookModal').classList.remove('open');e.target.reset();showToast('Добавлено в библиотеку');
 });
 document.getElementById('addShelfBtn').addEventListener('click',()=>{const n=prompt('✦ Назовите новую полку:');if(!n||!n.trim())return;state.shelves.push({id:'shelf-'+Date.now(),title:n.trim()});saveState();renderBookcase();showToast('Полка добавлена');});
@@ -924,7 +1056,7 @@ window.addEventListener('scroll',updateScrollTopBtn,{passive:true});
 
 (function initDust(){const canvas=document.getElementById('dustCanvas'),screen=document.getElementById('welcomeScreen');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0;const resize=()=>{w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;};resize();window.addEventListener('resize',resize);const particles=Array.from({length:24},()=>({x:Math.random()*w,y:Math.random()*h,r:0.9+Math.random()*2,vx:(Math.random()-0.5)*0.2,vy:-0.12-Math.random()*0.22,a:0.2+Math.random()*0.55}));const tick=()=>{if(!screen.classList.contains('hidden')){ctx.clearRect(0,0,w,h);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--spark-color').trim()||'rgba(201,162,94,0.5)';for(const p of particles){p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;ctx.globalAlpha=p.a*(0.65+0.35*Math.sin(Date.now()*0.002+p.x));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}requestAnimationFrame(tick);};tick();})();
 
-applyTheme(true);applyWoodStyle();applyFairyStyle();updateStats();renderCurrentRead();renderStreakAndCalendar();renderTarot();
+applyTheme(true);applyWoodStyle();applyFairyStyle();updateStats();renderCurrentRead();renderStreakAndCalendar();
 setInterval(()=>applyTheme(false),60000);
 </script>
 </body>
