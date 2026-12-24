@@ -88,88 +88,74 @@ input,select,textarea{font-family:inherit;}
 
 /* Home ("Главная") */
 .home-wrap{display:flex;flex-direction:column;gap:14px;padding-top:6px;}
-.home-hero{
-  position:relative;overflow:hidden;border-radius:22px;padding:20px;
-  border:1px solid rgba(201,162,94,0.25);
-  background:radial-gradient(ellipse 80% 90% at 85% 15%,rgba(166,38,59,0.28),transparent 62%),linear-gradient(145deg,#181014,#0d090b);
-}
+.home-hero{position:relative;overflow:hidden;border-radius:22px;padding:20px;border:1px solid rgba(201,162,94,0.25);background:radial-gradient(ellipse 80% 90% at 85% 15%,rgba(166,38,59,0.28),transparent 62%),linear-gradient(145deg,#181014,#0d090b);}
 .home-hero-sub{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
 .home-hero-title{font-size:clamp(30px,7vw,44px);font-weight:600;line-height:1.05;}
 .home-hero-title em{font-style:italic;color:#f3b5c0;}
 .home-hero-meta{margin-top:8px;font-size:12.5px;color:var(--text-muted);}
 
-.current-read-card{
-  display:flex;gap:16px;align-items:center;flex-wrap:wrap;
-  background:var(--bg-card);border:1px solid rgba(201,162,94,0.28);border-radius:20px;padding:16px;
-  box-shadow:0 16px 40px rgba(0,0,0,0.45);
-}
-.current-read-cover{
-  width:88px;aspect-ratio:2/3;border-radius:10px;overflow:hidden;flex-shrink:0;
-  border:1px solid rgba(201,162,94,0.35);background:var(--bg-elevated);
-}
+.current-read-card{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--bg-card);border:1px solid rgba(201,162,94,0.28);border-radius:20px;padding:16px;box-shadow:0 16px 40px rgba(0,0,0,0.45);}
+.current-read-cover{width:92px;aspect-ratio:2/3;border-radius:10px;overflow:hidden;flex-shrink:0;border:1px solid rgba(201,162,94,0.35);background:var(--bg-elevated);}
 .current-read-cover img{width:100%;height:100%;object-fit:cover;display:block;}
 .current-read-body{flex:1;min-width:220px;}
 .current-read-eyebrow{font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
 .current-read-title{font-size:24px;font-weight:600;line-height:1.15;}
 .current-read-author{font-size:13px;color:var(--text-muted);margin-top:3px;}
-.progress-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;margin-bottom:6px;font-size:12.5px;}
-.progress-pct{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;margin-bottom:6px;font-size:12.5px;gap:8px;flex-wrap:wrap;}
+.progress-pct{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--gold);}
 .progress-track{width:100%;height:8px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;border:1px solid rgba(201,162,94,0.2);}
 .progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--crimson),var(--crimson-bright),var(--gold));transition:width .35s ease;}
-.progress-controls{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;}
-.progress-controls input[type="range"]{flex:1;min-width:120px;accent-color:var(--crimson-bright);}
+.page-update-row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;}
+.page-input{width:92px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:10px;padding:7px 10px;color:var(--text-main);font-size:13px;outline:none;}
+.mini-chip{padding:7px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);font-size:12px;color:var(--gold);}
 
 .section-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:16px;}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
 .section-head h2{font-size:23px;font-weight:600;color:var(--gold);}
 
-/* Tarot randomizer */
+/* Tarot shuffle + spread */
+.tarot-stage{position:relative;min-height:250px;}
 .tarot-deck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
 @media(max-width:520px){.tarot-deck{gap:8px;}}
-.tarot-card{
-  position:relative;aspect-ratio:2/3.2;border-radius:14px;perspective:900px;cursor:pointer;
-}
-.tarot-inner{
-  position:relative;width:100%;height:100%;transform-style:preserve-3d;
-  transition:transform .65s cubic-bezier(0.22,1,0.36,1);
-}
+.tarot-card{position:relative;aspect-ratio:2/3.25;border-radius:14px;perspective:900px;cursor:pointer;transition:transform .35s ease,opacity .35s ease;}
+.tarot-stage.shuffling .tarot-card:nth-child(1){animation:shuffleLeft .55s ease-in-out infinite alternate;}
+.tarot-stage.shuffling .tarot-card:nth-child(2){animation:shuffleMid .55s ease-in-out infinite alternate;}
+.tarot-stage.shuffling .tarot-card:nth-child(3){animation:shuffleRight .55s ease-in-out infinite alternate;}
+@keyframes shuffleLeft{0%{transform:translateX(0) rotate(0deg);}100%{transform:translateX(78%) rotate(11deg);}}
+@keyframes shuffleMid{0%{transform:scale(1);}100%{transform:scale(1.06) translateY(-6px);}}
+@keyframes shuffleRight{0%{transform:translateX(0) rotate(0deg);}100%{transform:translateX(-78%) rotate(-11deg);}}
+.tarot-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .68s cubic-bezier(0.22,1,0.36,1);}
 .tarot-card.flipped .tarot-inner{transform:rotateY(180deg);}
-.tarot-face{
-  position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden;
-  border:1px solid rgba(201,162,94,0.42);
-}
-.tarot-back{
-  background:
-    radial-gradient(circle at 50% 50%,rgba(166,38,59,0.38),rgba(16,10,14,0.96) 72%),
-    repeating-linear-gradient(45deg,rgba(201,162,94,0.06) 0 2px,transparent 2px 10px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;
-}
-.tarot-sigil{width:42px;height:42px;border-radius:50%;border:1px solid rgba(235,196,125,0.55);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#f5dfb8;}
-.tarot-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(243,236,232,0.72);}
+.tarot-card.chosen{transform:translateY(-6px) scale(1.02);}
+.tarot-card.chosen .tarot-face{border-color:var(--gold);box-shadow:0 12px 32px rgba(166,38,59,0.38);}
+.tarot-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden;border:1px solid rgba(201,162,94,0.42);}
+.tarot-back{background:radial-gradient(circle at 50% 50%,rgba(166,38,59,0.42),rgba(16,10,14,0.97) 72%),repeating-linear-gradient(45deg,rgba(201,162,94,0.06) 0 2px,transparent 2px 10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;}
+.tarot-sigil{width:44px;height:44px;border-radius:50%;border:1px solid rgba(235,196,125,0.58);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#f5dfb8;}
+.tarot-label{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(243,236,232,0.74);}
 .tarot-front{transform:rotateY(180deg);background:#140e12;display:flex;flex-direction:column;}
-.tarot-front img{width:100%;height:72%;object-fit:cover;display:block;}
-.tarot-front-noimg{height:72%;display:grid;place-items:center;background:linear-gradient(160deg,#34121b,#140b0e);font-size:28px;}
-.tarot-caption{padding:8px;flex:1;display:flex;flex-direction:column;justify-content:center;}
-.tarot-title{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.tarot-author{font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tarot-front img{width:100%;height:66%;object-fit:cover;display:block;}
+.tarot-front-noimg{height:66%;display:grid;place-items:center;background:linear-gradient(160deg,#34121b,#140b0e);font-size:28px;}
+.tarot-caption{padding:7px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4px;}
+.tarot-title{font-family:'Cormorant Garamond',serif;font-size:13.5px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.tarot-start-btn{width:100%;padding:5px 6px;border-radius:8px;background:linear-gradient(135deg,var(--crimson-bright),var(--crimson));color:#fff;font-size:10.5px;font-weight:600;}
 
-/* Streak + Calendar */
+/* Streak + Calendar with book starts */
 .two-col-home{display:grid;grid-template-columns:1fr;gap:14px;}
-@media(min-width:720px){.two-col-home{grid-template-columns:0.85fr 1.15fr;}}
+@media(min-width:720px){.two-col-home{grid-template-columns:0.82fr 1.18fr;}}
 .streak-box{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:rgba(122,28,43,0.16);border:1px solid rgba(166,38,59,0.38);margin-bottom:12px;}
 .streak-flame{font-size:34px;line-height:1;filter:drop-shadow(0 0 12px rgba(224,78,96,0.55));}
 .streak-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;line-height:1;color:var(--gold);}
 .streak-sub{font-size:12px;color:var(--text-muted);}
 .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:10.5px;color:var(--text-dim);margin-bottom:6px;}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
-.cal-day{
-  aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-size:12px;background:var(--bg-elevated);border:1px solid rgba(255,255,255,0.04);position:relative;
-}
-.cal-day.empty{background:transparent;border-color:transparent;}
-.cal-day.read{background:rgba(166,38,59,0.28);border-color:rgba(201,162,94,0.55);color:#fff;font-weight:600;}
+.cal-day{min-height:46px;border-radius:9px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:11.5px;background:var(--bg-elevated);border:1px solid rgba(255,255,255,0.04);cursor:pointer;}
+.cal-day.empty{background:transparent;border-color:transparent;cursor:default;}
+.cal-day.read{background:rgba(166,38,59,0.24);border-color:rgba(201,162,94,0.45);color:#fff;font-weight:600;}
 .cal-day.today{box-shadow:inset 0 0 0 1.5px var(--gold);}
-.cal-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);margin-top:2px;}
+.cal-starts{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;}
+.cal-mini-cover{width:14px;height:20px;border-radius:2px;object-fit:cover;border:1px solid rgba(235,196,125,0.65);}
+.cal-dot-badge{font-size:9px;padding:0 4px;border-radius:999px;background:rgba(201,162,94,0.25);color:var(--gold);}
+.cal-day-detail{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);}
 
 /* Shelves */
 .bookcase{position:relative;background:linear-gradient(180deg,#15100c 0%,#1a140f 45%,#120d0a 100%);border-radius:12px;padding:18px 10px 30px;box-shadow:inset 0 0 65px rgba(0,0,0,0.9),0 14px 36px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.04);}
@@ -296,9 +282,6 @@ input,select,textarea{font-family:inherit;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 .settings-section{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;}
 .settings-section h3{font-size:18px;color:var(--gold);margin-bottom:12px;}
-.settings-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);gap:10px;flex-wrap:wrap;}
-.settings-row:last-child{border-bottom:none;}
-.settings-row-desc{font-size:11px;color:var(--text-muted);margin-top:2px;}
 .wood-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;}
 .wood-option-s{padding:10px;border-radius:10px;border:1px solid var(--border-subtle);background:var(--bg-elevated);font-size:12px;}
 .wood-option-s.active{border-color:var(--gold);background:rgba(201,162,94,0.16);}
@@ -383,10 +366,12 @@ input,select,textarea{font-family:inherit;}
 
         <div class="section-card">
           <div class="section-head">
-            <h2>Расклад судьбы из библиотеки</h2>
+            <h2>Расклад из трёх карт</h2>
             <button type="button" class="btn-secondary" id="shuffleTarotBtn" style="padding:7px 12px;font-size:12px;">✦ Перетасовать</button>
           </div>
-          <div class="tarot-deck" id="tarotDeck"></div>
+          <div class="tarot-stage" id="tarotStage">
+            <div class="tarot-deck" id="tarotDeck"></div>
+          </div>
         </div>
 
         <div class="two-col-home">
@@ -414,6 +399,7 @@ input,select,textarea{font-family:inherit;}
               <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
             </div>
             <div class="cal-grid" id="calendarGrid"></div>
+            <div class="cal-day-detail" id="calDayDetail">Нажми на день, чтобы увидеть начатые книги.</div>
           </div>
         </div>
       </div>
@@ -478,9 +464,15 @@ input,select,textarea{font-family:inherit;}
     <div class="journal-box">
       <h3><span>Карточка итогов</span></h3>
       <label class="check-inline"><input type="checkbox" id="detailFinishedCheck"/><span>Прочитано (в «Банке воспоминаний»)</span></label>
-      <div class="form-group"><label class="form-label" for="detailProgressInput">Прогресс чтения (%)</label><input type="number" min="0" max="100" class="form-input" id="detailProgressInput"/></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label" for="detailCurrentPageInput">Прочитано страниц</label><input type="number" min="0" class="form-input" id="detailCurrentPageInput"/></div>
+        <div class="form-group"><label class="form-label" for="detailTotalPagesInput">Всего страниц</label><input type="number" min="0" class="form-input" id="detailTotalPagesInput"/></div>
+      </div>
       <div class="form-group"><label class="form-label" for="detailSeriesInput">Серия</label><input type="text" class="form-input" id="detailSeriesInput"/></div>
-      <button type="button" class="btn-primary" id="saveJournalBtn">Сохранить</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="startBookFromDetailBtn" style="flex:1;">Начать читать сегодня</button>
+        <button type="button" class="btn-primary" id="saveJournalBtn" style="flex:1;">Сохранить</button>
+      </div>
     </div>
   </div>
 </div>
@@ -492,8 +484,8 @@ input,select,textarea{font-family:inherit;}
     <form id="bookForm">
       <div class="form-group"><label class="form-label" for="titleInput">Название *</label><input type="text" class="form-input" id="titleInput" required/></div>
       <div class="grid-2"><div class="form-group"><label class="form-label" for="authorInput">Автор</label><input type="text" class="form-input" id="authorInput"/></div><div class="form-group"><label class="form-label" for="seriesInput">Серия</label><input type="text" class="form-input" id="seriesInput"/></div></div>
-      <div class="grid-2"><div class="form-group"><label class="form-label" for="statusInput">Статус</label><select class="form-select" id="statusInput"><option value="want">В планах</option><option value="reading">Читаю сейчас</option><option value="finished">Прочитано</option></select></div><div class="form-group"><label class="form-label" for="shelfSelect">Полка</label><select class="form-select" id="shelfSelect"></select></div></div>
-      <div class="form-group"><label class="form-label" for="coverUrlInput">URL обложки</label><input type="url" class="form-input" id="coverUrlInput"/></div>
+      <div class="grid-2"><div class="form-group"><label class="form-label" for="totalPagesInput">Всего страниц</label><input type="number" min="0" class="form-input" id="totalPagesInput" placeholder="например: 420"/></div><div class="form-group"><label class="form-label" for="shelfSelect">Полка</label><select class="form-select" id="shelfSelect"></select></div></div>
+      <div class="grid-2"><div class="form-group"><label class="form-label" for="statusInput">Статус</label><select class="form-select" id="statusInput"><option value="want">В планах</option><option value="reading">Читаю сейчас</option><option value="finished">Прочитано</option></select></div><div class="form-group"><label class="form-label" for="coverUrlInput">URL обложки</label><input type="url" class="form-input" id="coverUrlInput"/></div></div>
       <button type="submit" class="btn-primary">Сохранить</button>
     </form>
   </div>
@@ -506,7 +498,7 @@ input,select,textarea{font-family:inherit;}
     <form id="libraryBookForm">
       <div class="form-group"><label class="form-label">Название *</label><input type="text" class="form-input" id="libTitle" required/></div>
       <div class="grid-2"><div class="form-group"><label class="form-label">Автор</label><input type="text" class="form-input" id="libAuthor"/></div><div class="form-group"><label class="form-label">Серия</label><input type="text" class="form-input" id="libSeries"/></div></div>
-      <div class="form-group"><label class="form-label">URL обложки</label><input type="url" class="form-input" id="libCoverUrl"/></div>
+      <div class="grid-2"><div class="form-group"><label class="form-label">Всего страниц</label><input type="number" min="0" class="form-input" id="libTotalPages" placeholder="например: 380"/></div><div class="form-group"><label class="form-label">URL обложки</label><input type="url" class="form-input" id="libCoverUrl"/></div></div>
       <button type="submit" class="btn-primary">Добавить</button>
     </form>
   </div>
@@ -514,11 +506,11 @@ input,select,textarea{font-family:inherit;}
 
 <div class="toast" id="toast"></div>
 <script>
-const STORAGE_KEY='nocturne_shelf_v37';
-const SETTINGS_KEY='nocturne_settings_v37';
-const LIBRARY_KEY='nocturne_library_v21';
+const STORAGE_KEY='nocturne_shelf_v38';
+const SETTINGS_KEY='nocturne_settings_v38';
+const LIBRARY_KEY='nocturne_library_v22';
 const JAR_CAPACITY=10;
-const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное'},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези'}],books:[],readingDays:[],bestStreak:0,currentBookId:null};
+const DEFAULT_STATE={shelves:[{id:'shelf-1',title:'Верхняя полка • Избранное'},{id:'shelf-2',title:'Средняя полка • Тёмное фэнтези'}],books:[],readingDays:[],bestStreak:0,currentBookId:null,bookStarts:{}};
 const DEFAULT_SETTINGS={wood:'oak',theme:'auto',fairyMode:'twinkle',fairyColor:'amber',woodChosen:false,activeTab:'home'};
 const WOOD_PALETTES={oak:'Тёплый дуб',walnut:'Тёмный орех',ebony:'Эбеновое дерево',ash:'Ясень',mahogany:'Красное дерево',cherry:'Вишня'};
 const FAIRY_COLORS={amber:'🕯 Янтарный','warm-white':'🤍 Тёплый белый',ruby:'🔴 Рубиновый','stained-glass':'💎 Витраж',off:'⚫ Выключено'};
@@ -534,7 +526,8 @@ function pluralVolumes(n){const abs=Math.abs(Number(n)||0);const m100=abs%100;if
 function escapeHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function cleanCoverUrl(u){if(!u)return '';return String(u).trim().replace(/^http:/i,'https:');}
 function bookUniqueKey(b){return ((b.title||'').toLowerCase().replace(/[«»“”"']/g,'').replace(/\s+/g,' ').trim())+'|'+((b.author||'').toLowerCase().trim());}
-function defaultJournal(b){const prev=b&&b.journal?b.journal:{};return{finished:Boolean(prev.finished||prev.endDate),progress:Math.max(0,Math.min(100,Number(prev.progress)||0))};}
+function defaultJournal(b){const prev=b&&b.journal?b.journal:{};const totalPages=Math.max(0,Number(b?.totalPages??prev.totalPages)||0);const currentPage=Math.max(0,Number(prev.currentPage)||0);return{finished:Boolean(prev.finished||prev.endDate),totalPages,currentPage};}
+function calcBookPercent(b){const total=Number(b?.journal?.totalPages)||0;const cur=Number(b?.journal?.currentPage)||0;if(b?.journal?.finished)return 100;if(total<=0)return 0;return Math.max(0,Math.min(100,Math.round((cur/total)*100)));}
 function toDayKey(d=new Date()){const shifted=new Date(d.getTime()-3*3600*1000);return shifted.toISOString().slice(0,10);}
 
 function migrateLegacyIfEmpty(key,predicate){
@@ -556,12 +549,13 @@ function loadLibrary(){try{const r=localStorage.getItem(LIBRARY_KEY);const p=JSO
 function saveLibrary(){localStorage.setItem(LIBRARY_KEY,JSON.stringify(library));}
 
 let state=loadState();
+if(!state.bookStarts||typeof state.bookStarts!=='object')state.bookStarts={};
 let library=loadLibrary().map(b=>({...b,journal:defaultJournal(b)}));
 let settings=loadSettings();
 let activeTab='home';
 let librarySubtab='all';let seriesSortMode='volume-asc';let librarySearchQuery='';let currentBookId=null;
-let calDate=new Date();
-let tarotCards=[];
+let calDate=new Date();let selectedDayKey=toDayKey();
+let tarotCards=[];let isShuffling=false;
 
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>t.classList.remove('show'),2300);}
 function detectTimePeriod(){const h=new Date().getHours();if(h>=5&&h<12)return'morning';if(h>=12&&h<17)return'day';if(h>=17&&h<23)return'evening';return'night';}
@@ -592,58 +586,103 @@ function applyTheme(pickRandomQuote=false){
   if(pickRandomQuote){const pool=QUOTES[theme]||QUOTES.night;document.getElementById('welcomeQuote').textContent=pool[Math.floor(Math.random()*pool.length)];}
 }
 function getFinishedBooksForJar(){const u=new Map();library.forEach(b=>{if(b.journal&&b.journal.finished){const k=bookUniqueKey(b);if(!u.has(k))u.set(k,b);}});return Array.from(u.values());}
-function updateStats(){document.getElementById('menuTotalCount').textContent=state.books.length;const reading=library.filter(b=>!b.journal?.finished&&(b.journal?.progress||0)>0).length;document.getElementById('menuReadingCount').textContent=reading;document.getElementById('menuFinishedCount').textContent=getFinishedBooksForJar().length;}
+function updateStats(){document.getElementById('menuTotalCount').textContent=state.books.length;const reading=library.filter(b=>!b.journal?.finished&&(b.journal?.currentPage||0)>0).length;document.getElementById('menuReadingCount').textContent=reading;document.getElementById('menuFinishedCount').textContent=getFinishedBooksForJar().length;}
 function updateScrollTopBtn(){document.getElementById('scrollTopBtn').classList.toggle('show',activeTab==='library'&&window.scrollY>320);}
+
+function recordReadingDay(dayKey=toDayKey()){
+  if(!Array.isArray(state.readingDays))state.readingDays=[];
+  if(!state.readingDays.includes(dayKey)){state.readingDays.push(dayKey);saveState();}
+}
+function startBookToday(book){
+  if(!book)return;
+  const dayKey=toDayKey();
+  state.currentBookId=book.id;
+  if(!Array.isArray(state.bookStarts[dayKey]))state.bookStarts[dayKey]=[];
+  if(!state.bookStarts[dayKey].includes(book.id))state.bookStarts[dayKey].push(book.id);
+  recordReadingDay(dayKey);
+  selectedDayKey=dayKey;
+  saveState();
+  updateStats();
+  renderCurrentRead();
+  renderStreakAndCalendar();
+  showToast('Начато сегодня: '+book.title);
+}
 
 function getCurrentBook(){
   if(state.currentBookId){const found=library.find(b=>b.id===state.currentBookId);if(found)return found;}
-  return library.find(b=>!b.journal?.finished&&(b.journal?.progress||0)>0)||library[0]||null;
+  return library.find(b=>!b.journal?.finished&&(b.journal?.currentPage||0)>0)||library[0]||null;
 }
 function renderCurrentRead(){
   const box=document.getElementById('currentReadCard');
   const book=getCurrentBook();
   if(!book){
-    box.innerHTML='<div class="current-read-body"><div class="current-read-eyebrow">Сейчас читаю</div><div class="current-read-title">Пока нет выбранной книги</div><div class="current-read-author">Добавь том в библиотеку или вытяни карту судьбы ниже.</div></div>';
+    box.innerHTML='<div class="current-read-body"><div class="current-read-eyebrow">Сейчас читаю</div><div class="current-read-title">Пока нет выбранной книги</div><div class="current-read-author">Добавь том в библиотеку или вытяни карту из расклада ниже.</div></div>';
     return;
   }
-  const pct=Math.max(0,Math.min(100,Number(book.journal?.progress)||0));
+  const total=Math.max(0,Number(book.journal?.totalPages)||0);
+  const cur=Math.max(0,Number(book.journal?.currentPage)||0);
+  const pct=calcBookPercent(book);
   box.innerHTML=`
     <div class="current-read-cover">${book.coverUrl?`<img src="${escapeHtml(book.coverUrl)}" alt="">`:'<div class="no-cover">📖</div>'}</div>
     <div class="current-read-body">
       <div class="current-read-eyebrow">Сейчас читаю</div>
       <div class="current-read-title">${escapeHtml(book.title)}</div>
       <div class="current-read-author">${escapeHtml(book.author||'Автор не указан')}</div>
-      <div class="progress-row"><span>Прогресс</span><span class="progress-pct">${pct}%</span></div>
+      <div class="progress-row">
+        <span>${total>0?`Страница ${cur} из ${total}`:'Укажи число страниц в карточке'}</span>
+        <span class="progress-pct">${pct}%</span>
+      </div>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <div class="progress-controls">
-        <input type="range" min="0" max="100" value="${pct}" id="homeProgressRange"/>
-        <button type="button" class="btn-secondary" id="homeOpenBookBtn" style="padding:7px 12px;font-size:12px;">Карточка</button>
+      <div class="page-update-row">
+        <input type="number" min="0" ${total>0?`max="${total}"`:''} value="${cur}" class="page-input" id="homePageInput" aria-label="До какой страницы дочитала"/>
+        <button type="button" class="btn-secondary" id="savePageBtn" style="padding:7px 12px;font-size:12px;">Записать</button>
+        <button type="button" class="mini-chip" data-add-pages="10">+10</button>
+        <button type="button" class="mini-chip" data-add-pages="25">+25</button>
+        <button type="button" class="mini-chip" id="homeOpenBookBtn">Карточка</button>
       </div>
     </div>`;
-  document.getElementById('homeProgressRange').addEventListener('input',e=>{
-    const v=Number(e.target.value);
-    book.journal.progress=v;
-    if(v>=100)book.journal.finished=true;
-    saveLibrary();renderCurrentRead();updateStats();renderJar();
-  });
+  const commitPage=(val)=>{
+    const t=Math.max(0,Number(book.journal?.totalPages)||0);
+    const next=t>0?Math.max(0,Math.min(t,val)):Math.max(0,val);
+    book.journal.currentPage=next;
+    if(t>0&&next>=t)book.journal.finished=true;
+    recordReadingDay(toDayKey());
+    saveLibrary();renderCurrentRead();renderStreakAndCalendar();updateStats();renderJar();
+  };
+  document.getElementById('savePageBtn').addEventListener('click',()=>commitPage(Number(document.getElementById('homePageInput').value)||0));
+  box.querySelectorAll('[data-add-pages]').forEach(btn=>btn.addEventListener('click',()=>commitPage((Number(book.journal?.currentPage)||0)+Number(btn.dataset.addPages))));
   document.getElementById('homeOpenBookBtn').addEventListener('click',()=>openBookDetailByLibId(book.id));
 }
 
 function dealTarot(){
+  if(isShuffling)return;
+  const stage=document.getElementById('tarotStage');
   const pool=[...library];
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  tarotCards=pool.slice(0,3).map(b=>({book:b,flipped:false}));
-  renderTarot();
+  const nextCards=pool.slice(0,3).map(b=>({book:b,flipped:false,chosen:false}));
+  if(!nextCards.length){tarotCards=[];renderTarot();return;}
+  isShuffling=true;
+  stage.classList.add('shuffling');
+  setTimeout(()=>{
+    tarotCards=nextCards;
+    stage.classList.remove('shuffling');
+    isShuffling=false;
+    renderTarot();
+  },620);
 }
 function renderTarot(){
   const deck=document.getElementById('tarotDeck');
   if(!library.length){
-    deck.innerHTML='<div class="library-empty" style="grid-column:1/-1;">Добавь книги в библиотеку, чтобы раскладывать карты судьбы.</div>';
+    deck.innerHTML='<div class="library-empty" style="grid-column:1/-1;">Добавь книги в библиотеку, чтобы тасовать расклад.</div>';
     return;
+  }
+  if(!tarotCards.length){
+    const pool=[...library].slice(0,3);
+    tarotCards=pool.map(b=>({book:b,flipped:false,chosen:false}));
   }
   deck.innerHTML=tarotCards.map((item,idx)=>{
     const b=item.book;
-    return `<div class="tarot-card ${item.flipped?'flipped':''}" data-idx="${idx}">
+    return `<div class="tarot-card ${item.flipped?'flipped':''} ${item.chosen?'chosen':''}" data-idx="${idx}">
       <div class="tarot-inner">
         <div class="tarot-face tarot-back">
           <div class="tarot-sigil">✦</div>
@@ -653,19 +692,26 @@ function renderTarot(){
           ${b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="">`:'<div class="tarot-front-noimg">📖</div>'}
           <div class="tarot-caption">
             <div class="tarot-title">${escapeHtml(b.title)}</div>
-            <div class="tarot-author">${escapeHtml(b.author||'—')}</div>
+            <button type="button" class="tarot-start-btn" data-start-idx="${idx}">Начать читать</button>
           </div>
         </div>
       </div>
     </div>`;
   }).join('');
   deck.querySelectorAll('.tarot-card').forEach(el=>{
-    el.addEventListener('click',()=>{
+    el.addEventListener('click',e=>{
       const idx=Number(el.dataset.idx);
       const card=tarotCards[idx];
       if(!card)return;
-      if(!card.flipped){card.flipped=true;renderTarot();showToast('Выпало: '+card.book.title);}
-      else{state.currentBookId=card.book.id;saveState();renderCurrentRead();showToast('Сделано текущим чтением');}
+      if(e.target.closest('[data-start-idx]')){
+        e.stopPropagation();
+        startBookToday(card.book);
+        return;
+      }
+      if(!card.flipped){
+        tarotCards.forEach((c,i)=>{if(i===idx){c.flipped=true;c.chosen=true;}else c.chosen=false;});
+        renderTarot();
+      }
     });
   });
 }
@@ -674,12 +720,16 @@ function calcStreak(){
   const days=new Set(state.readingDays||[]);
   let streak=0;
   const cursor=new Date(new Date().getTime()-3*3600*1000);
-  while(days.has(cursor.toISOString().slice(0,10))){
-    streak++;
-    cursor.setUTCDate(cursor.getUTCDate()-1);
-  }
+  while(days.has(cursor.toISOString().slice(0,10))){streak++;cursor.setUTCDate(cursor.getUTCDate()-1);}
   if(streak>(state.bestStreak||0)){state.bestStreak=streak;saveState();}
   return{streak,best:state.bestStreak||0};
+}
+function renderCalDayDetail(key){
+  const detail=document.getElementById('calDayDetail');
+  const ids=(state.bookStarts&&state.bookStarts[key])||[];
+  const books=ids.map(id=>library.find(b=>b.id===id)).filter(Boolean);
+  if(!books.length){detail.textContent=`${key}: отмеченных стартов книг нет.`;return;}
+  detail.innerHTML=`<strong style="color:var(--gold);">${escapeHtml(key)} — начато книг:</strong> ` + books.map(b=>escapeHtml(b.title)).join(', ');
 }
 function renderStreakAndCalendar(){
   const {streak,best}=calcStreak();
@@ -698,9 +748,16 @@ function renderStreakAndCalendar(){
     const key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const isRead=readSet.has(key);
     const isToday=key===todayKey;
-    cells.push(`<div class="cal-day ${isRead?'read':''} ${isToday?'today':''}">${d}${isRead?'<span class="cal-dot"></span>':''}</div>`);
+    const startIds=(state.bookStarts&&state.bookStarts[key])||[];
+    const startBooks=startIds.map(id=>library.find(b=>b.id===id)).filter(Boolean);
+    const thumbs=startBooks.slice(0,2).map(b=>b.coverUrl?`<img class="cal-mini-cover" src="${escapeHtml(b.coverUrl)}" alt="">`:`<span class="cal-dot-badge">★</span>`).join('');
+    const extra=startBooks.length>2?`<span class="cal-dot-badge">+${startBooks.length-2}</span>`:'';
+    cells.push(`<div class="cal-day ${isRead?'read':''} ${isToday?'today':''}" data-day="${key}"><span>${d}</span><div class="cal-starts">${thumbs}${extra}</div></div>`);
   }
-  document.getElementById('calendarGrid').innerHTML=cells.join('');
+  const grid=document.getElementById('calendarGrid');
+  grid.innerHTML=cells.join('');
+  grid.querySelectorAll('[data-day]').forEach(el=>el.addEventListener('click',()=>{selectedDayKey=el.dataset.day;renderCalDayDetail(selectedDayKey);}));
+  renderCalDayDetail(selectedDayKey);
 }
 
 function renderLibrary(){
@@ -788,11 +845,18 @@ function openBookDetailByLibId(id){
   document.getElementById('bookDetailAuthor').textContent=b.author||'—';
   document.getElementById('bookDetailCover').innerHTML=b.coverUrl?`<img src="${escapeHtml(b.coverUrl)}" alt="">`:'<div class="no-cover">📖</div>';
   document.getElementById('detailFinishedCheck').checked=Boolean(b.journal?.finished);
-  document.getElementById('detailProgressInput').value=Number(b.journal?.progress)||0;
+  document.getElementById('detailCurrentPageInput').value=Number(b.journal?.currentPage)||0;
+  document.getElementById('detailTotalPagesInput').value=Number(b.journal?.totalPages)||0;
   document.getElementById('detailSeriesInput').value=b.series||'';
   document.getElementById('bookDetailModal').classList.add('open');
 }
 
+document.getElementById('startBookFromDetailBtn').addEventListener('click',()=>{
+  const b=library.find(x=>x.id===currentBookId);if(!b)return;
+  startBookToday(b);
+  document.getElementById('bookDetailModal').classList.remove('open');
+  switchTab('home');
+});
 document.getElementById('markReadTodayBtn').addEventListener('click',()=>{
   const key=toDayKey();
   if(!Array.isArray(state.readingDays))state.readingDays=[];
@@ -808,7 +872,7 @@ document.getElementById('enterShelfBtn').addEventListener('click',()=>{
   settings.woodChosen=true;saveSettings();applyWoodStyle();
   document.getElementById('welcomeScreen').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
-  switchTab('home');renderBookcase();dealTarot();
+  switchTab('home');renderBookcase();
 });
 document.getElementById('openMenuBtn').addEventListener('click',()=>{applyTheme(true);updateStats();document.getElementById('welcomeScreen').classList.remove('hidden');document.getElementById('app').classList.add('hidden');});
 document.querySelectorAll('.view-tab').forEach(tab=>tab.addEventListener('click',()=>switchTab(tab.dataset.tab)));
@@ -817,9 +881,13 @@ document.getElementById('seriesSortSelect').addEventListener('change',e=>{series
 document.getElementById('closeBookDetail').addEventListener('click',()=>document.getElementById('bookDetailModal').classList.remove('open'));
 document.getElementById('saveJournalBtn').addEventListener('click',()=>{
   const b=library.find(x=>x.id===currentBookId);if(!b)return;
-  b.journal.finished=document.getElementById('detailFinishedCheck').checked;
-  b.journal.progress=Math.max(0,Math.min(100,Number(document.getElementById('detailProgressInput').value)||0));
-  if(b.journal.finished&&b.journal.progress<100)b.journal.progress=100;
+  const totalPages=Math.max(0,Number(document.getElementById('detailTotalPagesInput').value)||0);
+  let currentPage=Math.max(0,Number(document.getElementById('detailCurrentPageInput').value)||0);
+  if(totalPages>0&&currentPage>totalPages)currentPage=totalPages;
+  const finished=document.getElementById('detailFinishedCheck').checked;
+  b.journal.totalPages=totalPages;
+  b.journal.currentPage=finished&&totalPages>0?totalPages:currentPage;
+  b.journal.finished=finished;
   b.series=document.getElementById('detailSeriesInput').value.trim();
   saveLibrary();updateStats();renderCurrentRead();renderLibrary();renderJar();
   document.getElementById('bookDetailModal').classList.remove('open');showToast('Сохранено');
@@ -829,11 +897,12 @@ document.getElementById('openAddBookBtn').addEventListener('click',()=>{const se
 document.getElementById('bookForm').addEventListener('submit',e=>{
   e.preventDefault();const title=document.getElementById('titleInput').value.trim();if(!title)return;
   const status=document.getElementById('statusInput').value;
+  const totalPages=Math.max(0,Number(document.getElementById('totalPagesInput').value)||0);
   const book={id:'bk-'+Date.now(),title,author:document.getElementById('authorInput').value.trim(),series:document.getElementById('seriesInput').value.trim(),status,shelfId:document.getElementById('shelfSelect').value,coverUrl:cleanCoverUrl(document.getElementById('coverUrlInput').value)};
   state.books.push(book);
   let libEntry=library.find(x=>bookUniqueKey(x)===bookUniqueKey(book));
-  if(!libEntry){libEntry={id:'lib-'+Date.now(),title:book.title,author:book.author,series:book.series,coverUrl:book.coverUrl,journal:defaultJournal({finished:status==='finished',progress:status==='finished'?100:status==='reading'?25:0})};library.push(libEntry);saveLibrary();}
-  if(status==='reading')state.currentBookId=libEntry.id;
+  if(!libEntry){libEntry={id:'lib-'+Date.now(),title:book.title,author:book.author,series:book.series,coverUrl:book.coverUrl,journal:defaultJournal({finished:status==='finished',totalPages,currentPage:status==='finished'?totalPages:0})};library.push(libEntry);saveLibrary();}
+  if(status==='reading')startBookToday(libEntry);
   saveState();updateStats();renderBookcase();renderCurrentRead();
   document.getElementById('bookFormModal').classList.remove('open');e.target.reset();showToast('Книга добавлена на полку');
 });
@@ -841,8 +910,9 @@ document.getElementById('addLibraryBookBtn').addEventListener('click',()=>docume
 document.getElementById('closeLibraryBookModal').addEventListener('click',()=>document.getElementById('libraryBookModal').classList.remove('open'));
 document.getElementById('libraryBookForm').addEventListener('submit',e=>{
   e.preventDefault();const title=document.getElementById('libTitle').value.trim();if(!title)return;
-  library.push({id:'lib-'+Date.now(),title,author:document.getElementById('libAuthor').value.trim(),series:document.getElementById('libSeries').value.trim(),coverUrl:cleanCoverUrl(document.getElementById('libCoverUrl').value),journal:defaultJournal({})});
-  saveLibrary();updateStats();renderLibrary();dealTarot();
+  const totalPages=Math.max(0,Number(document.getElementById('libTotalPages').value)||0);
+  library.push({id:'lib-'+Date.now(),title,author:document.getElementById('libAuthor').value.trim(),series:document.getElementById('libSeries').value.trim(),coverUrl:cleanCoverUrl(document.getElementById('libCoverUrl').value),journal:defaultJournal({totalPages,currentPage:0})});
+  saveLibrary();updateStats();renderLibrary();renderTarot();
   document.getElementById('libraryBookModal').classList.remove('open');e.target.reset();showToast('Добавлено в библиотеку');
 });
 document.getElementById('addShelfBtn').addEventListener('click',()=>{const n=prompt('✦ Назовите новую полку:');if(!n||!n.trim())return;state.shelves.push({id:'shelf-'+Date.now(),title:n.trim()});saveState();renderBookcase();showToast('Полка добавлена');});
@@ -854,7 +924,7 @@ window.addEventListener('scroll',updateScrollTopBtn,{passive:true});
 
 (function initDust(){const canvas=document.getElementById('dustCanvas'),screen=document.getElementById('welcomeScreen');if(!canvas)return;const ctx=canvas.getContext('2d');let w=0,h=0;const resize=()=>{w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;};resize();window.addEventListener('resize',resize);const particles=Array.from({length:24},()=>({x:Math.random()*w,y:Math.random()*h,r:0.9+Math.random()*2,vx:(Math.random()-0.5)*0.2,vy:-0.12-Math.random()*0.22,a:0.2+Math.random()*0.55}));const tick=()=>{if(!screen.classList.contains('hidden')){ctx.clearRect(0,0,w,h);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--spark-color').trim()||'rgba(201,162,94,0.5)';for(const p of particles){p.x+=p.vx;p.y+=p.vy;if(p.y<-10){p.y=h+10;p.x=Math.random()*w;}if(p.x<-10)p.x=w+10;if(p.x>w+10)p.x=-10;ctx.globalAlpha=p.a*(0.65+0.35*Math.sin(Date.now()*0.002+p.x));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}}requestAnimationFrame(tick);};tick();})();
 
-applyTheme(true);applyWoodStyle();applyFairyStyle();updateStats();renderCurrentRead();renderStreakAndCalendar();dealTarot();
+applyTheme(true);applyWoodStyle();applyFairyStyle();updateStats();renderCurrentRead();renderStreakAndCalendar();renderTarot();
 setInterval(()=>applyTheme(false),60000);
 </script>
 </body>
